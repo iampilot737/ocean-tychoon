@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <link rel="icon" href="data:," />
+    <title>Ocean Tycoon</title>
+  </head>
+  <body>
+    <main id="menu">
+      <div class="brand">
+        <div class="crest">
+          <svg viewBox="0 0 48 48">
+            <circle cx="24" cy="8" r="5" />
+            <path
+              d="M24 14V42M14 19H34M4 29Q24 56 44 29M4 36V28L11 30M37 30L44 28V36"
+            />
+          </svg>
+        </div>
+        <h1><span>OCEAN</span><span>TYCOON</span></h1>
+      </div>
+      <button id="start">
+        <svg viewBox="0 0 24 24">
+          <path d="M6 4L20 12L6 20Z" fill="currentColor" /></svg
+        ><span>Single Player</span>
+      </button>
+      <div id="saveNote" hidden role="status"></div>
+      <button id="multiplayer">
+        <svg viewBox="0 0 28 24">
+          <circle cx="10" cy="7" r="4" />
+          <path d="M2 21v-2a8 7 0 0 1 16 0v2M18 3a4 4 0 0 1 0 8m2 3q6 1 6 7" />
+        </svg>
+        <span data-text="Multiplayer"></span>
+      </button>
+      <button id="roomInfo" hidden></button>
+      <button class="invite" id="pauseInvite" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round">
+          <path
+            d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"
+          />
+        </svg>
+        <span data-text="Copy Invite Link" aria-live="polite"></span>
+      </button>
+      <button id="controls">
+        <svg viewBox="0 0 28 24">
+          <rect x="1" y="4" width="26" height="16" rx="3" />
+          <path d="M6 9h.2M11 9h.2M16 9h.2M21 9h.2M9 15h10" /></svg
+        ><span data-text="Controls">Controls</span>
+      </button>
+      <button id="languages">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4" ry="10" />
+          <path d="M2 12h20" />
+        </svg>
+        <span data-text="Languages">Languages</span>
+      </button>
+      <button id="character">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="7" r="4.5" />
+          <path d="M3 21a9 7 0 0 1 18 0Z" />
+        </svg>
+        <span data-text="Character">Character</span>
+      </button>
+      <button id="pauseBag" hidden>
+        🎒 <span data-text="Inventory"></span>
+      </button>
+      <button id="leaveRoom" data-text="Leave room" hidden></button>
+    </main>
+    <nav>
+      <button id="openSettings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M10 2h4l.6 2.6 2 .9 2.4-1.4 2.4 3.8-2 1.9v4.4l2 1.9-2.4 3.8-2.4-1.4-2 .9L14 22h-4l-.6-2.6-2-.9L5 19.9l-2.4-3.8 2-1.9V9.8l-2-1.9L5 4.1l2.4 1.4 2-.9Z"
+          />
+          <circle cx="12" cy="12" r="3.2" /></svg
+        ><span data-text="Settings"></span>
+      </button>
+      <button id="audio" aria-label="Toggle sound">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor" />
+          <path id="waves" d="M16 9Q19 12 16 15M19 5Q26 12 19 19" />
+        </svg></button
+      ><button id="full" aria-label="Toggle fullscreen">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 9V4H9M15 4H20V9M4 15V20H9M15 20H20V15" />
+        </svg>
+      </button>
+    </nav>
+    <footer>
+      <span data-text="PHASE 1">PHASE 1</span> &nbsp; • &nbsp; V0.1.0
+    </footer>
+    <dialog>
+      <h2 data-text="Controls">Controls</h2>
+      <section></section>
+      <button id="back" data-text="Back">Back</button>
+    </dialog>
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <h2 id="settingsTitle" data-text="Settings"></h2>
+      <div id="preferences">
+        <label class="settingRange"
+          ><span data-text="Look sensitivity"></span
+          ><output for="sensitivity"></output>
+          <input
+            type="range"
+            name="sensitivity"
+            id="sensitivity"
+            min="25"
+            max="250"
+            step="5"
+            data-unit="%" /></label
+        ><label class="settingRange"
+          ><span data-text="Field of view"></span><output for="fov"></output>
+          <input
+            type="range"
+            name="fov"
+            id="fov"
+            min="60"
+            max="100"
+            step="1"
+            data-unit="°" /></label
+        ><label class="settingToggle"
+          ><span data-text="Invert vertical look"></span
+          ><input type="checkbox" name="invert"
+        /></label>
+        <label class="settingToggle"
+          ><span data-text="Sound"></span
+          ><input type="checkbox" name="sound" /></label
+        ><label class="settingRange"
+          ><span data-text="Music volume"></span><output for="music"></output>
+          <input
+            type="range"
+            name="music"
+            id="music"
+            min="0"
+            max="100"
+            step="1"
+            data-unit="%" /></label
+        ><label class="settingRange"
+          ><span data-text="Effects volume"></span
+          ><output for="effects"></output>
+          <input
+            type="range"
+            name="effects"
+            id="effects"
+            min="0"
+            max="100"
+            step="1"
+            data-unit="%"
+        /></label>
+        <label class="quality"
+          ><span data-text="Graphics quality"></span>
+          <select name="quality">
+            <option value="auto" data-text="Automatic"></option>
+            <option value="performance" data-text="Performance"></option>
+            <option value="high" data-text="High"></option></select
+        ></label>
+      </div>
+      <p
+        id="settingsWarning"
+        hidden
+        role="status"
+        data-text="Settings will only apply until you reload."
+      ></p>
+      <div class="settingActions">
+        <button id="resetSettings" data-text="Reset settings"></button>
+        <button id="closeSettings" data-text="Done"></button>
+      </div>
+    </dialog>
+    <dialog id="languageMenu" aria-labelledby="languagesTitle">
+      <h2 id="languagesTitle" data-text="Languages"></h2>
+      <button lang="zh-Hans" data-lang="zh-Hans">简体中文</button>
+      <button lang="en-GB" data-lang="en-GB">English (UK)</button>
+      <button lang="ms" data-lang="ms">Bahasa Melayu</button>
+      <button id="languageBack" data-text="Back"></button>
+    </dialog>
+    <dialog id="wardrobe" aria-labelledby="characterTitle">
+      <h2 id="characterTitle" data-text="Character"></h2>
+      <div class="editor">
+        <div class="portrait">
+          <canvas id="portrait" width="460" height="640"></canvas
+          ><small data-text="Drag to rotate"></small>
+        </div>
+        <div>
+          <label for="playerName" data-text="Name"></label>
+          <input id="playerName" autocomplete="off" maxlength="20" dir="auto" />
+          <div id="colours"></div>
+        </div>
+      </div>
+      <button id="done" data-text="Done"></button>
+    </dialog>
+    <dialog id="craft">
+      <div id="craftTabs">
+        <button id="craftingTab" data-text="Crafting">Crafting</button>
+        <button id="buildingTab" data-text="Building">Building</button>
+      </div>
+      <div id="materials"></div>
+      <button hidden id="removeMode" data-text="Remove building"></button>
+      <div id="recipes"></div>
+      <button id="closeCraft" data-text="Back to raft">Back to raft</button>
+    </dialog>
+    <dialog id="storage" aria-labelledby="storageName">
+      <h2 id="storageName" data-text="Storage chest"></h2>
+      <label
+        ><input type="checkbox" id="stack" />
+        <span data-text="Move whole stack"></span
+      ></label>
+      <div class="storageHead">
+        <span data-text="Item"></span><span data-text="In bag"></span
+        ><span data-text="In chest"></span>
+      </div>
+      <div id="chestItems"></div>
+      <button id="closeChest" data-text="Back to raft"></button>
+    </dialog>
+    <dialog id="inventory" aria-labelledby="bagTitle">
+      <h2 id="bagTitle">🎒 <span data-text="Inventory"></span></h2>
+      <div id="supplies"></div>
+      <div class="meal">
+        <span id="mealIcon"
+          ><svg class="grilled" viewBox="0 0 52 42" aria-hidden="true">
+            <path
+              fill="#e17424"
+              d="M16 23 3 14 5 24 3 33 16 26M21 14 27 6 36 15M27 32 35 39 37 30"
+            />
+            <path fill="#ffb047" d="M11 24Q30 2 50 23 35 44 11 24" />
+            <path
+              d="M22 17l-4 8m11-10-6 13m13-12-6 14"
+              style="stroke: #9e4825; stroke-width: 3"
+            />
+            <circle cx="41" cy="21" r="2.4" fill="#4a271a" />
+            <path
+              d="M14 12q4-4 0-8M22 10q4-4 0-8"
+              style="stroke: #fff9d4; stroke-width: 2"
+            /></svg
+        ></span>
+        <span data-text="Cooked fish"></span> <strong id="mealCount"></strong
+        ><small data-text="Eat with slot 6"></small>
+      </div>
+      <div class="equipment">
+        <span>🛡️</span>
+        <div>
+          <strong data-text="Scrap armour"></strong
+          ><small id="armourStatus"></small>
+        </div>
+        <button id="equipArmour"></button>
+      </div>
+      <button id="closeBag" data-text="Back"></button>
+    </dialog>
+    <dialog id="games" aria-labelledby="gamesTitle">
+      <h2 id="gamesTitle" data-text="Single Player"></h2>
+      <p id="slotStatus" role="status" data-text="Choose a game"></p>
+      <div id="soloSlots" class="slots"></div>
+      <button id="closeGames" data-text="Back"></button>
+    </dialog>
+    <dialog
+      id="deleteGame"
+      aria-labelledby="deleteTitle"
+      aria-describedby="deleteWarning"
+    >
+      <h2 id="deleteTitle"></h2>
+      <p
+        id="deleteWarning"
+        data-text="This permanently removes this raft and all its supplies from this browser."
+      ></p>
+      <p id="deleteError" role="alert" hidden></p>
+      <div class="deleteActions">
+        <button id="cancelDelete" data-text="Cancel" autofocus></button>
+        <button id="confirmDelete" data-text="Delete"></button>
+      </div>
+    </dialog>
+    <dialog id="online" aria-labelledby="roomTitle">
+      <h2 id="roomTitle" data-text="Multiplayer"></h2>
+      <div id="roomForm">
+        <p data-text="Share a raft with 2–4 players"></p>
+        <div id="roomSlots" class="slots"></div>
+        <button id="createBattle" class="sunny">⚔️ <span data-text="Battle Mode"></span></button>
+<small data-text="2–4 players • Separate rafts • Last survivor wins"></small>
+<div class="divider" data-text="Or join a crew"></div>
+        <form id="joinForm">
+          <label for="roomCode" data-text="Room code"></label>
+          <input
+            id="roomCode"
+            placeholder="ABC234"
+            maxlength="8"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+          />
+          <button id="joinRoom" data-text="Join room"></button>
+        </form>
+      </div>
+      <div id="lobby" hidden>
+        <button class="invite" id="copyInvite">
+          <svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round">
+            <path
+              d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"
+            />
+          </svg>
+          <span data-text="Copy Invite Link" aria-live="polite"></span>
+        </button>
+        <p class="divider" data-text="Or share the room code"></p>
+        <button class="copyCode" id="copyCode"></button>
+        <small id="copyHint" data-text="Click to copy"></small>
+        <p id="crewCount"></p>
+        <button class="sunny" id="sail" data-text="Set sail"></button>
+        <p id="lobbyHint" data-text="Friends can join while you play"></p>
+      </div>
+      <p id="roomError" role="status" aria-live="polite"></p>
+      <button id="backRoom" data-text="Back"></button>
+    </dialog>
+    <dialog id="manualInvite" aria-labelledby="inviteTitle">
+      <h2 data-text="Copy Invite Link" id="inviteTitle"></h2>
+      <label
+        for="inviteURL"
+        data-text="Copy this link and send it to your friends."
+      ></label>
+      <input id="inviteURL" readonly spellcheck="false" />
+      <button id="closeInvite" data-text="Done"></button>
+    </dialog>
+    <div id="hud" hidden>
+      <div id="touchDeck" hidden>
+        <div id="quickBar">
+          <button id="mobileRod" hidden>🎣</button>
+          <button id="mobileCraft">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7l6-5 5 3 7 7-4 4-7-7-2 2zM11 11L3 19l2 2 8-8" />
+            </svg>
+          </button>
+          <button id="mobileView">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 7h5l2-3h6l2 3h5v13H2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+          </button>
+          <button id="mobilePause">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 5v14M16 5v14" stroke-width="5" />
+            </svg>
+          </button>
+        </div>
+        <div id="stick"><div></div></div>
+        <div id="thumbActions">
+          <button id="primary"></button>
+          <button id="mobileJump"></button>
+          <button id="alternate" hidden></button>
+          <button id="stationAction" hidden></button>
+          <button id="defend" hidden data-text="Defend"></button>
+        </div>
+      </div>
+      <div id="crewBadge" hidden></div>
+      <div id="damage"></div>
+      <button id="bagButton">
+        <span>🎒</span> <b>B</b> <span id="shield">🛡️</span>
+      </button>
+      <div id="nameTag" dir="auto" hidden></div>
+      <div id="craftLabel"></div>
+      <div id="action"></div>
+      <div id="fishMeter" hidden>
+        <div class="fishHeader">
+          <strong data-text="Fish on!"></strong><span id="fishClock"></span>
+        </div>
+        <div class="fishTrack">
+          <div id="fishZone"></div>
+          <div id="fishMarker"></div>
+        </div>
+        <div data-text="Left-click when the line is in the green zone"></div>
+      </div>
+      <div id="stats"></div>
+      <div id="raid" hidden>
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <path
+            d="M5 24L5 4Q10 0 17 4T25 4L25 17Q20 20 16 17T5 17Z"
+            fill="currentColor"
+            stroke-width="1.4"
+          />
+          <path
+            d="M10 6L20 14M10 14L20 6"
+            stroke="#302437"
+            stroke-width="2.6"
+          />
+        </svg>
+        <span id="raidNumber"></span>
+        <span id="raidTitle"></span>
+        <span id="bossMeter" hidden><i></i><strong></strong></span>
+        <strong id="raidClock"></strong>
+        <svg id="bearing" viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <path fill="currentColor" d="M12 2L21 21L12 16L3 21Z" />
+        </svg>
+      </div>
+      <div id="money"></div>
+      <div id="build" hidden>
+        <strong id="tileCount"></strong>
+        <div data-text="🪵 5 wood   🧴 3 plastic">
+          🪵 5 wood &nbsp; 🧴 3 plastic
+        </div>
+        <div id="buildHint"></div>
+        <small data-text="Right click to upgrade base"
+          >Right click to upgrade base</small
+        >
+      </div>
+      <div id="aim">+</div>
+      <div id="power"><i></i></div>
+      <div id="message"></div>
+      <div id="belt"></div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  <section id="arena" hidden>
+<div id="battleStats"></div><div id="battleNetwork"></div>
+<button id="battleExit" data-text="Leave room"></button>
+<div id="battleAim">+</div><div id="battleNote"></div><div id="battleResult" hidden></div>
+<div id="battleCraft" hidden><strong data-text="Craft upgrades or arrows"></strong></div>
+<div id="battleStock"></div>
+<div id="battleTools">
+<button id="battleBow" data-do="bow"></button>
+<button id="battleSword" data-do="sword"></button>
+<button data-do="fetch">E 🪝</button>
+<button id="battleHeal" data-do="heal"></button>
+<button data-do="menu">C 🛠️</button>
+</div>
+<div id="battleMobile"><button data-do="jump">↑</button><button data-do="attack">◎</button></div>
+<div id="battleHelp" data-text="Click to attack • E to gather • H to heal • C to craft"></div>
+</section></body>
+</html>
