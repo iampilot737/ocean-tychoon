@@ -1,0 +1,507 @@
+/* Let dialogs scroll normally. Only the game surface captures gestures. */
+.touch {
+  --left: max(12px, env(safe-area-inset-left));
+  --right: max(12px, env(safe-area-inset-right));
+  --top: max(9px, env(safe-area-inset-top));
+  --bottom: max(8px, env(safe-area-inset-bottom));
+  --bar: clamp(38px, 10.3vw, 53px);
+  --control: clamp(42px, 6vmin, 54px);
+  --thumb: clamp(106px, 27vmin, 142px);
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+.touch > canvas,
+.touch #hud,
+.touch #hud * {
+  touch-action: none;
+}
+.touch button {
+  touch-action: manipulation;
+}
+.touch input {
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: auto;
+}
+.touch button:hover {
+  transform: none;
+  filter: none;
+}
+.touch button:active {
+  filter: brightness(1.25);
+}
+.touch dialog {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 92dvh;
+}
+.touch nav {
+  right: var(--right);
+  top: var(--top);
+}
+.touch nav button {
+  width: 42px;
+  height: 42px;
+}
+.touch #hud > #touchDeck {
+  inset: 0;
+  pointer-events: none;
+  filter: none;
+  z-index: 4;
+}
+.touch #hud button,
+.touch #stick,
+.touch #belt,
+.touch #fishMeter {
+  pointer-events: auto;
+}
+.touch #hud button {
+  background: #062d4ee8;
+  border: 1.6px solid #a5e7ffb3;
+  box-shadow:
+    inset 0 2px 0 #ffffff2b,
+    0 3px 0 #031c35a6;
+  padding: 0;
+  line-height: 1.1;
+}
+#quickBar {
+  position: absolute;
+  right: calc(var(--right) + var(--control) + 6px);
+  top: var(--top);
+  display: flex;
+  gap: 6px;
+}
+.touch #quickBar button,
+.touch #hud #bagButton {
+  height: var(--control);
+  width: var(--control);
+  min-width: unset;
+  font-size: 21px;
+  border-radius: 13px;
+}
+.touch #hud #bagButton {
+  top: var(--top);
+  right: var(--right);
+  z-index: 5;
+}
+.touch #bagButton b {
+  display: none;
+}
+.touch #bagButton span:first-child {
+  font-size: 25px;
+}
+.touch #bagButton #shield {
+  font-size: 15px;
+  top: auto;
+  bottom: -4px;
+  right: -4px;
+}
+.touch #hud #bagButton.protected,
+.touch #quickBar button.chosen {
+  border: 2px solid #74ffe2;
+  background: #126476;
+}
+.touch #stats {
+  left: var(--left);
+  top: var(--top);
+}
+.touch #stats div {
+  border-width: 1px;
+  border-radius: 9px;
+  gap: 4px;
+  padding: 1px 5px;
+  font-size: 12px;
+  margin-bottom: 3px;
+  height: 20px;
+}
+.touch #stats span {
+  height: 6px;
+  width: clamp(54px, 16vw, 88px);
+}
+.touch #money {
+  top: calc(var(--top) + var(--control) + 8px);
+  right: var(--right);
+  font-size: 13px;
+  border-width: 1px;
+  padding: 3px 8px;
+  gap: 3px;
+}
+.touch #crewBadge {
+  top: var(--top);
+  font-size: 12px;
+  white-space: normal;
+  text-align: center;
+  max-width: 29vw;
+}
+.touch #craftLabel {
+  display: none;
+}
+.touch #belt {
+  bottom: var(--bottom);
+  gap: 3px;
+  width: min(
+    calc(100vw - var(--left) - var(--right)),
+    calc(9 * var(--bar) + 24px)
+  );
+  z-index: 3;
+}
+.touch #belt div {
+  height: var(--bar);
+  min-width: 0;
+  width: auto;
+  flex: 1;
+  padding: 0 0 6px;
+  margin: 0;
+  font-size: clamp(17px, 4.8vw, 26px);
+  border-radius: 10px;
+  border-width: 1.5px;
+}
+.touch #belt .active {
+  border: 2px solid #ffe86a;
+  box-shadow:
+    0 0 0 1px #9d6623,
+    inset 0 0 12px #70dbff56;
+}
+.touch #belt small {
+  display: none;
+}
+.touch #belt strong {
+  font-size: 11px;
+  bottom: 0;
+  right: 3px;
+  text-shadow: 0 1px 2px #001526;
+}
+#stick,
+#thumbActions {
+  position: absolute;
+  bottom: calc(var(--bottom) + var(--bar) + 22px);
+}
+#stick {
+  height: var(--thumb);
+  width: var(--thumb);
+  left: calc(var(--left) + 7px);
+  background: radial-gradient(circle, #05416656, #05234393);
+  border-radius: 50%;
+  border: 2px solid #ffffff82;
+  box-shadow: inset 0 0 0 8px #94e7ff24;
+  display: grid;
+  place-items: center;
+}
+#stick:before {
+  position: absolute;
+  content: '';
+  inset: 8px;
+  border-radius: 50%;
+  border: 2px dashed #c7f5ff69;
+}
+#stick div {
+  width: 45%;
+  height: 45%;
+  border-radius: 50%;
+  background: linear-gradient(#e1faffed, #79c9e3e6);
+  border: 2px solid white;
+  box-shadow: 0 3px 5px #02293888;
+  pointer-events: none;
+}
+#stick.sprint {
+  border-color: #ffdf4b;
+}
+#stick.sprint div {
+  background: #ffcf3f;
+}
+#thumbActions {
+  right: calc(var(--right) + 5px);
+  width: calc(var(--thumb) * 1.43);
+  height: var(--thumb);
+}
+#thumbActions button {
+  position: absolute;
+  font-size: clamp(14px, 3.6vmin, 19px);
+  border-radius: 24px;
+  min-width: 70px;
+  min-height: 44px;
+}
+.touch #hud #primary {
+  bottom: 0;
+  right: 0;
+  width: calc(var(--thumb) * 0.78);
+  height: calc(var(--thumb) * 0.71);
+  border-radius: 42%;
+  color: #062e50;
+  border: 3px solid #fff199;
+  font-size: clamp(16px, 4.15vmin, 23px);
+  background: linear-gradient(#ffe878, #ffbb0f);
+  box-shadow:
+    inset 0 -4px #ec9214,
+    0 4px #04203ab8;
+}
+.touch #hud #primary.charging {
+  background: #ffad37;
+}
+.touch #hud #primary.catchNow {
+  background: #62ffa2;
+  box-shadow: 0 0 14px #25e290;
+}
+#mobileJump {
+  left: -9px;
+  bottom: 4px;
+}
+#alternate {
+  left: 0;
+  bottom: 55%;
+}
+#stationAction {
+  right: 0;
+  bottom: 80%;
+}
+.touch #hud #stationAction {
+  background: #037c77;
+  border-color: #71f4dd;
+}
+.touch #message,
+.touch #action {
+  font-size: 13px;
+  line-height: 1.15;
+  padding: 4px 8px;
+  max-width: 48vw;
+  border-width: 1px;
+  pointer-events: none;
+}
+.touch #message {
+  bottom: auto;
+  top: 29%;
+  transform: translate(-50%, -50%);
+}
+.touch #action {
+  top: 60%;
+  max-width: 42vw;
+}
+.touch #build {
+  right: auto;
+  left: 50%;
+  top: var(--top);
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.touch #tileCount {
+  font-size: 13px;
+}
+.touch #build small {
+  display: none;
+}
+.touch #hud:has(#build:not([hidden])) #message {
+  top: 67%;
+}
+.touch #hud:has(#build:not([hidden])) #crewBadge {
+  display: none;
+}
+.touch #fishMeter {
+  top: 52%;
+  transform: translate(-50%, -50%);
+  max-width: 48vw;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.touch #hud:has(#fishMeter:not([hidden])) :is(#action, #message, #aim) {
+  display: none;
+}
+.touch #recipes button {
+  height: auto;
+  min-height: 64px;
+}
+.touch #menu #multiplayer:lang(ms) {
+  font-size: max(15px, 0.22em);
+}
+@media (orientation: portrait) {
+  .touch main {
+    top: 41%;
+    font-size: min(14vw, 8vh);
+  }
+  .touch #menu button {
+    font-size: clamp(17px, 5.4vw, 25px);
+    min-height: 44px;
+  }
+  .touch.paused main {
+    top: 50%;
+    max-height: calc(100dvh - var(--top) - var(--bottom) - 60px);
+  }
+  .touch #message {
+    top: calc(var(--top) + 148px);
+    max-width: 84vw;
+  }
+  .touch #crewBadge {
+    right: var(--right);
+    left: auto;
+    transform: none;
+    top: calc(var(--top) + var(--control) + 39px);
+    max-width: 62vw;
+  }
+  .touch #action {
+    top: 59%;
+    max-width: 80vw;
+  }
+  .touch #fishMeter {
+    top: 44%;
+    max-width: 89vw;
+  }
+  .touch #build {
+    top: calc(var(--top) + 106px);
+    min-width: 155px;
+  }
+  .touch #hud:has(#build:not([hidden])) #message {
+    top: 36%;
+  }
+  .touch #thumbActions {
+    bottom: calc(var(--bottom) + var(--bar) + 29px);
+  }
+  .touch #stick {
+    bottom: calc(var(--bottom) + var(--bar) + 25px);
+  }
+  .touch #online,
+  .touch #games,
+  .touch #inventory,
+  .touch #craft {
+    padding: 15px;
+  }
+  .touch #online .slots button,
+  .touch #games .slots button {
+    padding: 8px;
+    gap: 8px;
+  }
+  .touch #recipes button {
+    gap: 6px;
+    padding: 8px 6px;
+    font-size: 16px;
+  }
+  .touch #recipes small {
+    font-size: 12px;
+  }
+  .touch #recipes em {
+    font-size: 14px;
+    padding: 6px;
+  }
+  .touch .equipment {
+    padding: 8px;
+    gap: 6px;
+  }
+  .touch #equipArmour {
+    font-size: 16px;
+    min-width: 75px;
+  }
+}
+@media (max-width: 365px) {
+  .touch {
+    --left: 6px;
+    --right: 6px;
+    --control: 38px;
+    --thumb: 97px;
+  }
+  #quickBar {
+    gap: 3px;
+  }
+  .touch #stats span {
+    width: 43px;
+  }
+  .touch #thumbActions #mobileJump {
+    min-width: 60px;
+  }
+  .touch #supplies div {
+    font-size: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .touch {
+    --bar: 42px;
+    --thumb: clamp(90px, 27vh, 112px);
+  }
+  .touch main {
+    font-size: 9.2vh;
+    max-height: calc(100dvh - var(--top) - var(--bottom));
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 6px 10px 10px;
+  }
+  .touch #menu button {
+    font-size: clamp(13px, 4.1vh, 19px);
+    height: 2.2em;
+    margin-top: 0.45em;
+    min-width: 12em;
+  }
+  .touch #menu #multiplayer:lang(ms) {
+    font-size: clamp(13px, 4vh, 18px);
+  }
+  .touch .brand h1 {
+    margin-bottom: 0.26em;
+  }
+  .touch footer {
+    display: none;
+  }
+  .touch #action,
+  .touch #message {
+    max-width: 40vw;
+    font-size: 12px;
+  }
+  .touch #build {
+    max-width: 32vw;
+  }
+  .touch #thumbActions #mobileJump {
+    min-width: 61px;
+  }
+  .touch #fishMeter {
+    max-width: 43vw;
+  }
+  .touch #online,
+  .touch #games {
+    max-height: 91dvh;
+  }
+  .touch #crewBadge {
+    max-width: 26vw;
+  }
+  .touch #stick,
+  .touch #thumbActions {
+    bottom: calc(var(--bar) + var(--bottom) + 13px);
+  }
+}
+.touch #hud #raid {
+  top: calc(var(--top) + 94px);
+  left: var(--left);
+  transform: none;
+  padding: 4px 6px;
+  gap: 5px;
+  font-size: 11px;
+}
+.touch #hud.raiding #raid {
+  left: 50%;
+  transform: translateX(-50%);
+  top: var(--top);
+  font-size: clamp(12px, 2.7vmin, 16px);
+}
+.touch #hud.raiding #crewBadge {
+  display: none;
+}
+.touch #hud #defend {
+  background: linear-gradient(#cf4c3b, #8f2433);
+  border-color: #ffca6d;
+  bottom: 80%;
+  right: 0;
+  padding: 0 9px;
+}
+.touch #thumbActions:has(#defend:not([hidden])) #stationAction {
+  bottom: calc(80% + 49px);
+}
+.touch #hud #defend:disabled {
+  filter: saturate(0.36);
+  opacity: 0.77;
+}
+@media (orientation: portrait), (max-width: 700px) {
+  .touch #hud.raiding #raid {
+    top: calc(var(--top) + 96px);
+  }
+  .touch #hud.raiding #message {
+    top: calc(var(--top) + 158px);
+  }
+}

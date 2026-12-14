@@ -1,0 +1,1526 @@
+{
+  "Name": [
+    "名字",
+    "Nama"
+  ],
+  "Start Game": [
+    "开始游戏",
+    "Mula Bermain"
+  ],
+  "Controls": [
+    "操作说明",
+    "Kawalan"
+  ],
+  "Languages": [
+    "语言",
+    "Bahasa"
+  ],
+  "Back": [
+    "返回",
+    "Kembali"
+  ],
+  "PHASE 1": [
+    "第一阶段",
+    "FASA 1"
+  ],
+  "Toggle sound": [
+    "切换声音",
+    "Hidupkan atau matikan bunyi"
+  ],
+  "Toggle fullscreen": [
+    "切换全屏",
+    "Togol skrin penuh"
+  ],
+  "Crafting": [
+    "制作",
+    "Pembuatan"
+  ],
+  "Back to raft": [
+    "返回木筏",
+    "Kembali ke rakit"
+  ],
+  "🪵 5 wood   🧴 3 plastic": [
+    "🪵 5 木材   🧴 3 塑料",
+    "🪵 5 kayu   🧴 3 plastik"
+  ],
+  "Right click to upgrade base": [
+    "右键升级基地",
+    "Klik kanan untuk naik taraf"
+  ],
+  "Try Again": [
+    "再试一次",
+    "Cuba Lagi"
+  ],
+  "Resume": [
+    "继续游戏",
+    "Sambung"
+  ],
+  "Paused": [
+    "已暂停",
+    "Dijeda"
+  ],
+  "Game Over": [
+    "游戏结束",
+    "Permainan Tamat"
+  ],
+  "Fullscreen unavailable in this browser": [
+    "此浏览器不支持全屏",
+    "Skrin penuh tidak tersedia"
+  ],
+  "Mouse capture unavailable • Move mouse over game to look": [
+    "无法锁定鼠标 • 在游戏画面中移动鼠标环顾四周",
+    "Gerakkan tetikus dalam permainan untuk melihat sekeliling"
+  ],
+  "Move": [
+    "移动",
+    "Bergerak"
+  ],
+  "Look": [
+    "环顾四周",
+    "Lihat sekeliling"
+  ],
+  "Mouse": [
+    "鼠标",
+    "Tetikus"
+  ],
+  "Jump / Sprint": [
+    "跳跃 / 冲刺",
+    "Lompat / Pecut"
+  ],
+  "Space / Shift": [
+    "空格 / Shift",
+    "Bar ruang / Shift"
+  ],
+  "Charge hook": [
+    "蓄力",
+    "Kumpul tenaga"
+  ],
+  "Hold left click": [
+    "按住左键",
+    "Tahan klik kiri"
+  ],
+  "Cast": [
+    "抛钩",
+    "Baling"
+  ],
+  "Release left click": [
+    "松开左键",
+    "Lepaskan klik kiri"
+  ],
+  "Reel in": [
+    "收线",
+    "Tarik"
+  ],
+  "Right click": [
+    "右键",
+    "Klik kanan"
+  ],
+  "Select slot": [
+    "选择物品栏",
+    "Pilih slot"
+  ],
+  "1–9 or wheel": [
+    "1–9 或滚轮",
+    "1–9 atau roda tetikus"
+  ],
+  "Use selected item": [
+    "使用物品",
+    "Guna barang"
+  ],
+  "Left click": [
+    "左键",
+    "Klik kiri"
+  ],
+  "Build foundation": [
+    "搭建地板",
+    "Bina lantai"
+  ],
+  "9 + left click": [
+    "9 + 左键",
+    "9 + klik kiri"
+  ],
+  "Upgrade base": [
+    "升级基地",
+    "Naik taraf pangkalan"
+  ],
+  "9 + right click": [
+    "9 + 右键",
+    "9 + klik kanan"
+  ],
+  "Craft / equip rod": [
+    "制作 / 装备鱼竿",
+    "Buat / guna joran"
+  ],
+  "Use fire or purifier": [
+    "使用营火或净水器",
+    "Guna api atau penapis"
+  ],
+  "Toggle music": [
+    "切换音乐",
+    "Togol muzik"
+  ],
+  "Switch view": [
+    "切换视角",
+    "Tukar pandangan"
+  ],
+  "First person": [
+    "第一人称",
+    "Pandangan orang pertama"
+  ],
+  "Third person": [
+    "第三人称",
+    "Pandangan orang ketiga"
+  ],
+  "Pause": [
+    "暂停",
+    "Jeda"
+  ],
+  "Hook": [
+    "钩子",
+    "Cangkuk"
+  ],
+  "Wood": [
+    "木材",
+    "Kayu"
+  ],
+  "Plastic": [
+    "塑料",
+    "Plastik"
+  ],
+  "Leaves": [
+    "树叶",
+    "Daun"
+  ],
+  "Scrap": [
+    "废金属",
+    "Besi buruk"
+  ],
+  "Food": [
+    "食物",
+    "Makanan"
+  ],
+  "Fresh water": [
+    "淡水",
+    "Air bersih"
+  ],
+  "Bandage": [
+    "绷带",
+    "Pembalut"
+  ],
+  "Build raft": [
+    "搭建木筏",
+    "Bina rakit"
+  ],
+  "Health": [
+    "生命值",
+    "Kesihatan"
+  ],
+  "Hunger": [
+    "饱食度",
+    "Kekenyangan"
+  ],
+  "Thirst": [
+    "水分",
+    "Hidrasi"
+  ],
+  "Stamina": [
+    "体力",
+    "Stamina"
+  ],
+  "Craft": [
+    "制作",
+    "Buat"
+  ],
+  "Rod": [
+    "鱼竿",
+    "Joran"
+  ],
+  "Base Lv. {0}": [
+    "基地等级 {0}",
+    "Pangkalan Tahap {0}"
+  ],
+  "{0} hauled": [
+    "收获 {0} 件",
+    "{0} diperoleh"
+  ],
+  "Reel in your hook first": [
+    "请先收回钩子",
+    "Tarik cangkuk dahulu"
+  ],
+  "Press C to craft a fishing rod": [
+    "按 C 制作鱼竿",
+    "Tekan C untuk membuat joran"
+  ],
+  "Fishing rod • Left click to cast": [
+    "鱼竿 • 左键抛竿",
+    "Joran • Klik kiri untuk membaling"
+  ],
+  "+1 raw fish • Cook it at a campfire": [
+    "+1 生鱼 • 在营火上烤熟",
+    "+1 ikan mentah • Bakar di unggun api"
+  ],
+  "Too soon • Wait for a bite": [
+    "太早了 • 等鱼上钩",
+    "Terlalu awal • Tunggu ikan menggigit"
+  ],
+  "Left click to fish • 1 for hook": [
+    "左键钓鱼 • 按 1 切换钩子",
+    "Klik kiri untuk memancing • 1 untuk cangkuk"
+  ],
+  "Fish escaped • Cast again": [
+    "鱼跑了 • 再次抛竿",
+    "Ikan terlepas • Baling lagi"
+  ],
+  "Waiting for a bite…": [
+    "等待鱼儿上钩……",
+    "Menunggu ikan menggigit…"
+  ],
+  "Rope": [
+    "绳子",
+    "Tali"
+  ],
+  "Raw fish": [
+    "生鱼",
+    "Ikan mentah"
+  ],
+  "Equip": [
+    "装备",
+    "Guna"
+  ],
+  "Need items": [
+    "材料不足",
+    "Bahan kurang"
+  ],
+  "Place": [
+    "放置",
+    "Letak"
+  ],
+  "Crafted": [
+    "已制作",
+    "Sudah dibuat"
+  ],
+  "Fishing rod": [
+    "鱼竿",
+    "Joran"
+  ],
+  "Campfire": [
+    "营火",
+    "Unggun api"
+  ],
+  "Water purifier": [
+    "净水器",
+    "Penapis air"
+  ],
+  "Twist leaves into one rope.": [
+    "将树叶搓成一根绳子。",
+    "Pintal daun menjadi seutas tali."
+  ],
+  "Cook one fish in 6 seconds. Reusable.": [
+    "6 秒烤熟一条鱼，可重复使用。",
+    "Bakar seekor ikan dalam 6 saat. Boleh diguna semula."
+  ],
+  "Produces a drink every 30 seconds. Holds 3.": [
+    "每 30 秒产出一份淡水，最多存放 3 份。",
+    "Hasilkan air setiap 30 saat. Muat 3 hidangan."
+  ],
+  "Reel in your line first": [
+    "请先收线",
+    "Tarik tali dahulu"
+  ],
+  "Face a free deck tile • Left click to place": [
+    "面向空地板 • 左键放置",
+    "Hadap lantai kosong • Klik kiri untuk meletakkan"
+  ],
+  "Turn toward a free tile or expand your deck": [
+    "面向空地板或扩建木筏",
+    "Hadap lantai kosong atau luaskan rakit"
+  ],
+  "Need more materials": [
+    "材料不足",
+    "Bahan tidak cukup"
+  ],
+  "{0} built • Use E nearby": [
+    "已建造{0} • 靠近后按 E 使用",
+    "{0} siap • Dekati dan tekan E"
+  ],
+  "Stand near a fire or purifier and face it": [
+    "靠近并面向营火或净水器",
+    "Dekati dan hadap unggun api atau penapis"
+  ],
+  "{0} • Left click to place • Right click to cancel": [
+    "{0} • 左键放置 • 右键取消",
+    "{0} • Klik kiri untuk letak • Klik kanan untuk batal"
+  ],
+  "Face a free tile • Right click to cancel": [
+    "面向空地板 • 右键取消",
+    "Hadap lantai kosong • Klik kanan untuk batal"
+  ],
+  "Move closer to an edge": [
+    "靠近木筏边缘",
+    "Dekati tepi rakit"
+  ],
+  "Left click to build": [
+    "左键搭建",
+    "Klik kiri untuk membina"
+  ],
+  "Collect more supplies": [
+    "收集更多物资",
+    "Kumpul lagi bekalan"
+  ],
+  "{0} foundations": [
+    "{0} 块地板",
+    "{0} petak lantai"
+  ],
+  "Move closer and face an open edge": [
+    "靠近并面向木筏边缘",
+    "Dekati dan hadap tepi rakit"
+  ],
+  "Each foundation needs 5 wood and 3 plastic": [
+    "每块地板需要 5 木材和 3 塑料",
+    "Setiap lantai perlukan 5 kayu dan 3 plastik"
+  ],
+  "Foundation built • {0} tiles": [
+    "已搭建地板 • 共 {0} 块",
+    "Lantai siap • {0} petak"
+  ],
+  "Need 10 🪵  5 🧴  5 🌿  3 ⚙️  20 🪙": [
+    "需要 10 🪵  5 🧴  5 🌿  3 ⚙️  20 🪙",
+    "Perlu 10 🪵  5 🧴  5 🌿  3 ⚙️  20 🪙"
+  ],
+  "Base level {0} • Longer hook range and slower hunger": [
+    "基地等级 {0} • 抛钩更远，饱食度消耗更慢",
+    "Pangkalan tahap {0} • Cangkuk lebih jauh, lambat lapar"
+  ],
+  "Out of {0}": [
+    "{0}已用完",
+    "{0} habis"
+  ],
+  "{0} is full": [
+    "{0}已满",
+    "{0} penuh"
+  ],
+  "{0} used": [
+    "已使用{0}",
+    "{0} digunakan"
+  ],
+  "{0} • Select 9 to build or upgrade": [
+    "{0} • 按 9 搭建或升级",
+    "{0} • Tekan 9 untuk bina atau naik taraf"
+  ],
+  "Face the edge where you want to build": [
+    "面向想扩建的边缘",
+    "Hadap tepi rakit untuk membina"
+  ],
+  "Left click to use": [
+    "左键使用",
+    "Klik kiri untuk guna"
+  ],
+  "Base material": [
+    "建造材料",
+    "Bahan binaan"
+  ],
+  "Hold left click to cast": [
+    "按住左键抛钩",
+    "Tahan klik kiri untuk membaling"
+  ],
+  "Hold left click to charge • Release to cast": [
+    "按住左键蓄力 • 松开抛钩",
+    "Tahan klik kiri untuk kumpul tenaga • Lepaskan untuk membaling"
+  ],
+  "Right click to reel through supplies": [
+    "右键收线以收集物资",
+    "Klik kanan untuk menarik bekalan"
+  ],
+  "Empty hook • Cast past items and reel through them": [
+    "没有钩到物资 • 抛到物资后方再收线",
+    "Cangkuk kosong • Baling melepasi bekalan dan tarik semula"
+  ],
+  "{0} hooked": [
+    "已钩住 {0} 件",
+    "{0} tersangkut"
+  ],
+  "Right click to reel in": [
+    "右键收线",
+    "Klik kanan untuk menarik"
+  ],
+  "Thirsty • Select 7 and left click": [
+    "口渴了 • 按 7 再点左键",
+    "Dahaga • Tekan 7 dan klik kiri"
+  ],
+  "Hungry • Select 6 and left click": [
+    "肚子饿了 • 按 6 再点左键",
+    "Lapar • Tekan 6 dan klik kiri"
+  ],
+  "Sound muted • Enable sound in the pause menu": [
+    "已静音 • 在暂停菜单中开启声音",
+    "Bunyi dimatikan • Hidupkan dalam menu jeda"
+  ],
+  "Music on": [
+    "音乐已开启",
+    "Muzik dihidupkan"
+  ],
+  "Music off": [
+    "音乐已关闭",
+    "Muzik dimatikan"
+  ],
+  "E • Collect {0} fresh water": [
+    "E • 收取 {0} 份淡水",
+    "E • Ambil {0} air bersih"
+  ],
+  "Purifying water • {0}s": [
+    "净水中 • {0} 秒",
+    "Menapis air • {0} saat"
+  ],
+  "E • Collect cooked fish": [
+    "E • 收取烤鱼",
+    "E • Ambil ikan bakar"
+  ],
+  "Cooking fish • {0}s": [
+    "烤鱼中 • {0} 秒",
+    "Membakar ikan • {0} saat"
+  ],
+  "E • Cook a fish": [
+    "E • 烤鱼",
+    "E • Bakar ikan"
+  ],
+  "Campfire • Catch a fish first": [
+    "营火 • 请先钓鱼",
+    "Unggun api • Tangkap ikan dahulu"
+  ],
+  "+{0} fresh water • Drink with slot 7": [
+    "+{0} 淡水 • 按 7 饮用",
+    "+{0} air bersih • Minum dengan slot 7"
+  ],
+  "+1 cooked fish • Eat with slot 6": [
+    "+1 烤鱼 • 按 6 食用",
+    "+1 ikan bakar • Makan dengan slot 6"
+  ],
+  "Fish on the fire": [
+    "开始烤鱼",
+    "Ikan sedang dibakar"
+  ],
+  "Character": [
+    "角色",
+    "Watak"
+  ],
+  "Skin tone": [
+    "肤色",
+    "Warna kulit"
+  ],
+  "Hair colour": [
+    "发色",
+    "Warna rambut"
+  ],
+  "Shirt colour": [
+    "上衣颜色",
+    "Warna baju"
+  ],
+  "Life jacket": [
+    "救生衣",
+    "Jaket keselamatan"
+  ],
+  "Headwear": [
+    "头饰",
+    "Penutup kepala"
+  ],
+  "Sun hat": [
+    "草帽",
+    "Topi jerami"
+  ],
+  "Beanie": [
+    "针织帽",
+    "Topi rajut"
+  ],
+  "None": [
+    "无",
+    "Tiada"
+  ],
+  "Done": [
+    "完成",
+    "Selesai"
+  ],
+  "Drag to rotate": [
+    "拖动旋转",
+    "Seret untuk memutar"
+  ],
+  "Fish on!": [
+    "鱼上钩了！",
+    "Ikan menggigit!"
+  ],
+  "Fish / stop line in green": [
+    "钓鱼 / 在绿色区域停下指针",
+    "Pancing / berhenti di zon hijau"
+  ],
+  "Left-click when the line is in the green zone": [
+    "白线进入绿色区域时点击鼠标左键",
+    "Klik kiri apabila garisan berada di zon hijau"
+  ],
+  "Missed the green zone • Cast again": [
+    "错过了绿色区域 • 再次抛竿",
+    "Terlepas zon hijau • Baling lagi"
+  ],
+  "Equip with F. Cast, then click when the line is in the green zone.": [
+    "按 F 装备。抛竿后，白线进入绿色区域时点击。",
+    "Tekan F untuk guna. Baling dan klik apabila garisan berada di zon hijau."
+  ],
+  "Inventory": [
+    "背包",
+    "Inventori"
+  ],
+  "Scrap armour": [
+    "废金属护甲",
+    "Perisai besi buruk"
+  ],
+  "Halves shark bite damage. Equip in your bag.": [
+    "鲨鱼咬伤伤害减半。在背包中装备。",
+    "Kurangkan separuh kerosakan gigitan jerung. Pakai dalam inventori."
+  ],
+  "Equipped • Half bite damage": [
+    "已装备 • 咬伤伤害减半",
+    "Dipakai • Kesan gigitan dikurangkan 50%"
+  ],
+  "In bag • Half bite damage": [
+    "在背包中 • 咬伤伤害减半",
+    "Dalam beg • Kesan gigitan dikurangkan 50%"
+  ],
+  "Craft with 13 scrap": [
+    "需要 13 废金属",
+    "Perlu 13 besi buruk"
+  ],
+  "Remove": [
+    "卸下",
+    "Tanggalkan"
+  ],
+  "Shark! Swim back to the raft": [
+    "有鲨鱼！快游回木筏",
+    "Jerung! Berenang kembali ke rakit"
+  ],
+  "Swim closer to the raft": [
+    "游近木筏",
+    "Berenang lebih dekat ke rakit"
+  ],
+  "Back on board": [
+    "已回到木筏",
+    "Kembali ke rakit"
+  ],
+  "Swim with WASD • Space near raft to climb": [
+    "WASD 游泳 • 靠近木筏按空格爬上去",
+    "WASD untuk berenang • Tekan bar ruang dekat rakit untuk naik"
+  ],
+  "Shark bite • −{0} HP": [
+    "被鲨鱼咬伤 • 生命值 −{0}",
+    "Gigitan jerung • −{0} HP"
+  ],
+  "Climb onto raft": [
+    "爬上木筏",
+    "Naik ke rakit"
+  ],
+  "Climb onto the raft first": [
+    "请先爬上木筏",
+    "Naik ke rakit dahulu"
+  ],
+  "Space": [
+    "空格",
+    "Bar ruang"
+  ],
+  "Single Player": [
+    "单人游戏",
+    "Pemain Solo"
+  ],
+  "Multiplayer": [
+    "多人游戏",
+    "Berbilang Pemain"
+  ],
+  "Share a raft with 2–4 players": [
+    "与伙伴共用木筏，支持二至四人",
+    "Berkongsi rakit dengan 2–4 pemain"
+  ],
+  "Create room": [
+    "创建房间",
+    "Cipta bilik"
+  ],
+  "Or join a crew": [
+    "或加入船队",
+    "Atau sertai kru"
+  ],
+  "Room code": [
+    "房间码",
+    "Kod bilik"
+  ],
+  "Join room": [
+    "加入房间",
+    "Sertai bilik"
+  ],
+  "Give friends this code to join your raft": [
+    "将房间码分享给好友一起上船",
+    "Kongsi kod ini dengan rakan"
+  ],
+  "Click to copy": [
+    "点击复制",
+    "Klik untuk salin"
+  ],
+  "Copied!": [
+    "已复制！",
+    "Disalin!"
+  ],
+  "Set sail": [
+    "出航",
+    "Mula belayar"
+  ],
+  "Friends can join while you play": [
+    "游戏中好友也可以加入",
+    "Rakan boleh menyertai semasa anda bermain"
+  ],
+  "Leave room": [
+    "离开房间",
+    "Keluar bilik"
+  ],
+  "Sailor {0}": [
+    "水手 {0}",
+    "Kelasi {0}"
+  ],
+  "Crew": [
+    "船员",
+    "Kru"
+  ],
+  "Connecting…": [
+    "连接中…",
+    "Menyambung…"
+  ],
+  "Enter the six-character code": [
+    "请输入六位房间码",
+    "Masukkan kod enam aksara"
+  ],
+  "Room full • Four sailors aboard": [
+    "房间已满，已有四位船员",
+    "Bilik penuh • Empat kelasi"
+  ],
+  "Room not found • Check the code": [
+    "找不到房间，请检查房间码",
+    "Bilik tidak dijumpai • Semak kod"
+  ],
+  "Connection failed • Try again": [
+    "连接失败，请重试",
+    "Sambungan gagal • Cuba lagi"
+  ],
+  "Reconnecting…": [
+    "重新连接中…",
+    "Menyambung semula…"
+  ],
+  "Room closed • Return to menu": [
+    "房间已关闭，返回菜单",
+    "Bilik ditutup • Kembali ke menu"
+  ],
+  "Someone else took it": [
+    "已被其他船员领取",
+    "Diambil oleh kelasi lain"
+  ],
+  "Spot unavailable • Supplies returned": [
+    "位置不可用，材料已退还",
+    "Ruang tidak tersedia • Bekalan dipulangkan"
+  ],
+  "Respawn": [
+    "重新上船",
+    "Muncul semula"
+  ],
+  "Return to menu": [
+    "返回菜单",
+    "Kembali ke menu"
+  ],
+  "Room": [
+    "房间",
+    "Bilik"
+  ],
+  "Cooked fish": [
+    "熟鱼",
+    "Ikan masak"
+  ],
+  "Eat with slot 6": [
+    "按六号键食用",
+    "Makan dengan slot 6"
+  ],
+  "Cooked fish added • Eat with slot 6": [
+    "熟鱼已放入背包，按六号键食用",
+    "Ikan masak disimpan • Makan dengan slot 6"
+  ],
+  "GAME {0}": [
+    "游戏 {0}",
+    "PERMAINAN {0}"
+  ],
+  "Choose a game": [
+    "选择游戏存档",
+    "Pilih permainan"
+  ],
+  "New game": [
+    "新游戏",
+    "Permainan baharu"
+  ],
+  "Raft saved": [
+    "木筏已保存",
+    "Rakit disimpan"
+  ],
+  "Raft restored • {0} foundations": [
+    "木筏已恢复，共有 {0} 个地基",
+    "Rakit dimuatkan • {0} tapak"
+  ],
+  "Saving unavailable on this browser": [
+    "此浏览器无法保存游戏",
+    "Pelayar ini tidak boleh menyimpan permainan"
+  ],
+  "Unable to save. Leave anyway?": [
+    "无法保存游戏，仍然离开吗？",
+    "Tidak dapat menyimpan. Keluar juga?"
+  ],
+  "Save this code to rejoin later": [
+    "请记下房间码，方便以后加入",
+    "Simpan kod ini untuk menyertai semula"
+  ],
+  "Saving…": [
+    "保存中…",
+    "Menyimpan…"
+  ],
+  "Try leaving again": [
+    "请再次尝试离开",
+    "Cuba keluar semula"
+  ],
+  "Release": [
+    "松开",
+    "Lepas"
+  ],
+  "Catch": [
+    "收竿",
+    "Tarik"
+  ],
+  "Wait…": [
+    "等待…",
+    "Tunggu…"
+  ],
+  "Reeling…": [
+    "收回中…",
+    "Menarik…"
+  ],
+  "Build": [
+    "建造",
+    "Bina"
+  ],
+  "Jump": [
+    "跳跃",
+    "Lompat"
+  ],
+  "Climb": [
+    "上船",
+    "Naik"
+  ],
+  "Eat": [
+    "吃",
+    "Makan"
+  ],
+  "Drink": [
+    "喝",
+    "Minum"
+  ],
+  "Heal": [
+    "治疗",
+    "Rawat"
+  ],
+  "Inspect": [
+    "查看",
+    "Lihat"
+  ],
+  "Cancel": [
+    "取消",
+    "Batal"
+  ],
+  "Upgrade": [
+    "升级",
+    "Naik taraf"
+  ],
+  "Collect": [
+    "领取",
+    "Ambil"
+  ],
+  "Cook": [
+    "烹饪",
+    "Masak"
+  ],
+  "Left stick": [
+    "左侧摇杆",
+    "Kayu ria kiri"
+  ],
+  "Swipe the sea": [
+    "滑动海面",
+    "Leret pada laut"
+  ],
+  "Sprint": [
+    "冲刺",
+    "Pecut"
+  ],
+  "Push past the rim": [
+    "推至摇杆边缘",
+    "Tolak ke tepi"
+  ],
+  "Jump / climb": [
+    "跳跃或上船",
+    "Lompat / naik"
+  ],
+  "Hold Cast, then release": [
+    "按住抛出再松开",
+    "Tahan Lontar dan lepaskan"
+  ],
+  "Tap Reel in": [
+    "点按收回",
+    "Ketik Tarik"
+  ],
+  "Tap an item": [
+    "点按物品",
+    "Ketik item"
+  ],
+  "Hammer, then Build": [
+    "选择锤子，点按建造",
+    "Tukul, kemudian Bina"
+  ],
+  "Hammer, then Upgrade": [
+    "选择锤子，点按升级",
+    "Tukul, kemudian Naik taraf"
+  ],
+  "Hammer icon / rod icon": [
+    "锤子图标或鱼竿图标",
+    "Ikon tukul / joran"
+  ],
+  "Tap Catch in green": [
+    "白线到绿色区域时点按收竿",
+    "Ketik Tarik di zon hijau"
+  ],
+  "Cook or Collect": [
+    "烹饪或领取",
+    "Masak atau Ambil"
+  ],
+  "Bag icon": [
+    "背包图标",
+    "Ikon beg"
+  ],
+  "Camera icon": [
+    "相机图标",
+    "Ikon kamera"
+  ],
+  "Tap to copy": [
+    "点按复制",
+    "Ketik untuk salin"
+  ],
+  "Craft a rod with the hammer icon": [
+    "点按锤子图标制作鱼竿",
+    "Ketik ikon tukul untuk membuat joran"
+  ],
+  "Tap Cast to fish": [
+    "点按抛出开始钓鱼",
+    "Ketik Lontar untuk memancing"
+  ],
+  "Tap Cast to fish • Tap the hook to switch": [
+    "点按抛出钓鱼，点按鱼钩切换",
+    "Ketik Lontar untuk memancing atau mata kail untuk bertukar"
+  ],
+  "Tap Place on a free tile": [
+    "对准空位后点按放置",
+    "Ketik Letak pada petak kosong"
+  ],
+  "{0} built": [
+    "已建造{0}",
+    "{0} dibina"
+  ],
+  "Tap Place to build {0}": [
+    "点按放置建造{0}",
+    "Ketik Letak untuk membina {0}"
+  ],
+  "Aim at a free tile": [
+    "对准空位",
+    "Halakan ke petak kosong"
+  ],
+  "Tap Build": [
+    "点按建造",
+    "Ketik Bina"
+  ],
+  "Tap the yellow button": [
+    "点按黄色按钮",
+    "Ketik butang kuning"
+  ],
+  "Hold Cast": [
+    "按住抛出",
+    "Tahan Lontar"
+  ],
+  "Hold Cast and release • Swipe to look": [
+    "按住抛出再松开，滑动查看四周",
+    "Tahan Lontar dan lepaskan • Leret untuk melihat"
+  ],
+  "Tap Reel in to gather supplies": [
+    "点按收回以收集物资",
+    "Ketik Tarik untuk mengumpul bekalan"
+  ],
+  "Tap water, then Drink": [
+    "点按水，再点喝",
+    "Ketik air kemudian Minum"
+  ],
+  "Tap food, then Eat": [
+    "点按食物，再点吃",
+    "Ketik makanan kemudian Makan"
+  ],
+  "Tap Collect for {0} water": [
+    "点按领取可获得 {0} 份水",
+    "Ketik Ambil untuk {0} air"
+  ],
+  "Tap Collect for cooked fish": [
+    "点按领取熟鱼",
+    "Ketik Ambil untuk ikan masak"
+  ],
+  "Tap Cook to grill a fish": [
+    "点按烹饪烤鱼",
+    "Ketik Masak untuk memanggang ikan"
+  ],
+  "Tap the meter when the line is in green": [
+    "白线到达绿色区域时点按进度条",
+    "Ketik bar ketika garisan di zon hijau"
+  ],
+  "Cast and tap the meter when the line is in green.": [
+    "抛出鱼线，白线到达绿色区域时点按进度条。",
+    "Lontar dan ketik bar ketika garisan di zon hijau."
+  ],
+  "Swim to the raft and tap Climb": [
+    "游到木筏旁点按上船",
+    "Berenang ke rakit dan ketik Naik"
+  ],
+  "Tap the food slot to eat": [
+    "点按食物栏进食",
+    "Ketik makanan untuk makan"
+  ],
+  "Cooked fish added • Tap food to eat": [
+    "熟鱼已放入背包，点按食物进食",
+    "Ikan masak disimpan • Ketik makanan"
+  ],
+  "+{0} fresh water": [
+    "获得 {0} 份淡水",
+    "+{0} air bersih"
+  ],
+  "{0} • Tap the hammer to build": [
+    "{0} • 点按锤子建造",
+    "{0} • Ketik tukul untuk membina"
+  ],
+  "Delete": [
+    "删除",
+    "Padam"
+  ],
+  "Delete GAME {0}": [
+    "删除游戏 {0}",
+    "Padam PERMAINAN {0}"
+  ],
+  "Delete GAME {0}?": [
+    "删除游戏 {0}？",
+    "Padam PERMAINAN {0}?"
+  ],
+  "This permanently removes this raft and all its supplies from this browser.": [
+    "此操作将从此浏览器永久删除这艘木筏及其所有物资。",
+    "Rakit ini dan semua bekalannya akan dipadam secara kekal daripada pelayar ini."
+  ],
+  "GAME {0} deleted": [
+    "已删除游戏 {0}",
+    "PERMAINAN {0} dipadam"
+  ],
+  "Could not delete the save. Please try again.": [
+    "无法删除存档，请重试。",
+    "Gagal memadam permainan. Sila cuba lagi."
+  ],
+  "Save changed. Check the slot and try again.": [
+    "存档已更改，请检查后重试。",
+    "Simpanan berubah. Semak slot dan cuba lagi."
+  ],
+  "Save deleted in another tab. Autosave is off.": [
+    "存档已在其他标签页删除，自动保存已关闭。",
+    "Permainan dipadam dalam tab lain. Simpanan automatik dimatikan."
+  ],
+  "Settings": [
+    "设置",
+    "Tetapan"
+  ],
+  "Look sensitivity": [
+    "视角灵敏度",
+    "Kepekaan pandangan"
+  ],
+  "Field of view": [
+    "视野角度",
+    "Medan pandangan"
+  ],
+  "Invert vertical look": [
+    "反转上下视角",
+    "Songsangkan pandangan menegak"
+  ],
+  "Sound": [
+    "声音",
+    "Bunyi"
+  ],
+  "Music volume": [
+    "音乐音量",
+    "Kelantangan muzik"
+  ],
+  "Effects volume": [
+    "音效音量",
+    "Kelantangan kesan bunyi"
+  ],
+  "Graphics quality": [
+    "画面质量",
+    "Kualiti grafik"
+  ],
+  "Automatic": [
+    "自动",
+    "Automatik"
+  ],
+  "Performance": [
+    "流畅",
+    "Prestasi"
+  ],
+  "High": [
+    "高画质",
+    "Tinggi"
+  ],
+  "Reset settings": [
+    "重置设置",
+    "Tetapkan semula"
+  ],
+  "Settings will only apply until you reload.": [
+    "设置仅在重新加载前生效。",
+    "Tetapan hanya digunakan sehingga anda memuat semula halaman."
+  ],
+  "Building": [
+    "建造",
+    "Binaan"
+  ],
+  "Support beam": [
+    "支撑梁",
+    "Tiang sokongan"
+  ],
+  "Stairs": [
+    "楼梯",
+    "Tangga"
+  ],
+  "Snap beside a landing. Walk up from the low end.": [
+    "放在平台旁，从低处走上楼梯。",
+    "Letak di sebelah pelantar. Naik dari bawah."
+  ],
+  "Upper floor": [
+    "上层地板",
+    "Lantai atas"
+  ],
+  "Storage chest": [
+    "储物箱",
+    "Peti simpanan"
+  ],
+  "Store supplies for yourself and your crew.": [
+    "存放物资，与队友共享。",
+    "Simpan bekalan untuk diri anda dan kru."
+  ],
+  "Door": [
+    "木门",
+    "Pintu"
+  ],
+  "Face the doorway to open or close it.": [
+    "面对木门即可开关。",
+    "Hadap pintu untuk membuka atau menutupnya."
+  ],
+  "Zipline post": [
+    "滑索柱",
+    "Tiang luncur"
+  ],
+  "Build two posts to ride between them in either direction.": [
+    "建造两根滑索柱即可双向滑行。",
+    "Bina dua tiang untuk meluncur pergi dan balik."
+  ],
+  "Build a second zipline post": [
+    "建造第二根滑索柱",
+    "Bina tiang luncur kedua"
+  ],
+  "Riding zipline": [
+    "滑行中",
+    "Sedang meluncur"
+  ],
+  "Store": [
+    "存入",
+    "Simpan"
+  ],
+  "Take": [
+    "取出",
+    "Ambil"
+  ],
+  "In bag": [
+    "背包",
+    "Dalam beg"
+  ],
+  "In chest": [
+    "箱内",
+    "Dalam peti"
+  ],
+  "Item": [
+    "物品",
+    "Barang"
+  ],
+  "Move whole stack": [
+    "一次转移全部数量",
+    "Pindah semua sekali"
+  ],
+  "Face a nearby object": [
+    "面向附近的建筑",
+    "Hadap binaan berdekatan"
+  ],
+  "Supplies changed • Try again": [
+    "物资已变动，请重试",
+    "Bekalan berubah • Cuba lagi"
+  ],
+  "Open": [
+    "打开",
+    "Buka"
+  ],
+  "Close": [
+    "关闭",
+    "Tutup"
+  ],
+  "Ride": [
+    "滑行",
+    "Luncur"
+  ],
+  "Use buildings": [
+    "使用建筑",
+    "Guna binaan"
+  ],
+  "Action button": [
+    "操作按钮",
+    "Butang tindakan"
+  ],
+  "E • Close door": [
+    "按 E 关门",
+    "E • Tutup pintu"
+  ],
+  "E • Open door": [
+    "按 E 开门",
+    "E • Buka pintu"
+  ],
+  "E • Open chest": [
+    "按 E 打开储物箱",
+    "E • Buka peti"
+  ],
+  "E • Ride zipline": [
+    "按 E 使用滑索",
+    "E • Luncur"
+  ],
+  "Tap to close door": [
+    "点击关门",
+    "Ketik untuk tutup pintu"
+  ],
+  "Tap to open door": [
+    "点击开门",
+    "Ketik untuk buka pintu"
+  ],
+  "Tap to open chest": [
+    "点击打开储物箱",
+    "Ketik untuk buka peti"
+  ],
+  "Tap to ride zipline": [
+    "点击使用滑索",
+    "Ketik untuk meluncur"
+  ],
+  "Copy Invite Link": [
+    "复制邀请链接",
+    "Salin pautan jemputan"
+  ],
+  "Link copied!": [
+    "链接已复制！",
+    "Pautan disalin!"
+  ],
+  "Or share the room code": [
+    "或分享房间码",
+    "Atau kongsi kod bilik"
+  ],
+  "Copy this link and send it to your friends.": [
+    "请复制此链接并发送给好友。",
+    "Salin pautan ini dan hantar kepada rakan anda."
+  ],
+  "Invalid invite link • Ask for a new link": [
+    "邀请链接无效，请向好友索取新链接",
+    "Pautan tidak sah • Minta pautan baharu"
+  ],
+  "Collection net": [
+    "收集网",
+    "Jaring kutipan"
+  ],
+  "Place on an edge. Holds 10 drifting items until collected.": [
+    "放在边缘，最多暂存十件漂流物。",
+    "Letak di tepi. Menyimpan 10 barang hanyut sehingga diambil."
+  ],
+  "Remove building": [
+    "拆除建筑",
+    "Buang binaan"
+  ],
+  "Building removed": [
+    "已拆除建筑",
+    "Binaan dibuang"
+  ],
+  "Empty it or remove dependent builds first": [
+    "请先清空或拆除依赖的建筑",
+    "Kosongkan atau buang binaan yang bergantung padanya dahulu"
+  ],
+  "Aim at a free outer edge": [
+    "瞄准空闲的外侧边缘",
+    "Sasar tepi kosong"
+  ],
+  "E • Empty net ({0}/10)": [
+    "按 E 收取网中物品 ({0}/10)",
+    "E • Ambil hasil ({0}/10)"
+  ],
+  "Net empty": [
+    "网是空的",
+    "Jaring kosong"
+  ],
+  "Remove {0} • Click to confirm": [
+    "拆除{0}，点击确认",
+    "Buang {0} • Klik untuk sahkan"
+  ],
+  "Aim at a building": [
+    "瞄准建筑",
+    "Sasar binaan"
+  ],
+  "Remove the net first": [
+    "请先拆除收集网",
+    "Buang jaring dahulu"
+  ],
+  "Collect ({0}/10)": [
+    "收取 ({0}/10)",
+    "Ambil ({0}/10)"
+  ],
+  "Tap Remove • {0}": [
+    "点击拆除 • {0}",
+    "Ketik Buang • {0}"
+  ],
+  "Sword": [
+    "剑",
+    "Pedang"
+  ],
+  "Friendly fire • Hit a nearby crewmate for 20 HP. Armour halves damage.": [
+    "友军伤害，击中附近队友扣二十点生命，护甲减半。",
+    "Serangan rakan • Rakan dekat kehilangan 20 HP. Perisai mengurangkan separuh kerosakan."
+  ],
+  "Friendly fire • −{0} HP": [
+    "队友攻击 • −{0} HP",
+    "Serangan rakan • −{0} HP"
+  ],
+  "Hit • −{0} HP": [
+    "击中 • −{0} HP",
+    "Kena • −{0} HP"
+  ],
+  "Friendly fire needs a crew": [
+    "多人模式可攻击队友",
+    "Perlu kru untuk serangan rakan"
+  ],
+  "Sword • Left click to swing": [
+    "剑 • 左键挥剑",
+    "Pedang • Klik kiri untuk hayun"
+  ],
+  "Swing": [
+    "挥剑",
+    "Hayun"
+  ],
+  "Sword • Tap Swing": [
+    "剑 • 点击挥剑",
+    "Pedang • Ketik Hayun"
+  ],
+  "Next raid": [
+    "下次突袭",
+    "Serbuan"
+  ],
+  "Zombies approaching": [
+    "僵尸来袭",
+    "Zombi menghampiri"
+  ],
+  "Zombies • {0}": [
+    "僵尸 • {0}",
+    "Zombi • {0}"
+  ],
+  "Zombies withdrew": [
+    "僵尸已撤退",
+    "Zombi berundur"
+  ],
+  "Defend": [
+    "防守",
+    "Tangkis"
+  ],
+  "Defend against zombies": [
+    "抵御僵尸",
+    "Tangkis zombi"
+  ],
+  "Face a zombie • R to defend": [
+    "面向僵尸，按 R 防守",
+    "Hadap zombi • R untuk tangkis"
+  ],
+  "Face a zombie • Tap Defend": [
+    "面向僵尸，点击防守",
+    "Hadap zombi • Ketik Tangkis"
+  ],
+  "Face a zombie and get closer": [
+    "面向僵尸并靠近",
+    "Dekati dan hadap zombi"
+  ],
+  "Zombie raid • −{0} HP": [
+    "僵尸攻击 • −{0} HP",
+    "Serbuan zombi • −{0} HP"
+  ],
+  "Victory • +{0} of each resource": [
+    "胜利 • 每种资源 +{0}",
+    "Menang • +{0} setiap bekalan"
+  ],
+  "Raft defended": [
+    "防守成功",
+    "Rakit selamat"
+  ],
+  "Next boss raid": [
+    "下次首领突袭",
+    "Serbuan ketua"
+  ],
+  "Boss approaching": [
+    "首领来袭",
+    "Ketua menghampiri"
+  ],
+  "Zombie boss": [
+    "僵尸首领",
+    "Ketua zombi"
+  ],
+  "Adds a landing one floor above you.": [
+    "在上方搭建一层平台。",
+    "Bina pelantar satu tingkat di atas anda."
+  ],
+  "Extend a landing by one tile.": [
+    "在平台旁扩建一格地板。",
+    "Panjangkan pelantar satu petak."
+  ],
+  "Face two clear tiles to add stairs and a landing.": [
+    "面向两个空格，搭建楼梯和平台。",
+    "Hadap dua petak kosong untuk membina tangga dan pelantar."
+  ],
+  "Stairs to floor {0}": [
+    "通往第{0}层的楼梯",
+    "Tangga ke tingkat {0}"
+  ],
+  "Stairs to floor {0} built": [
+    "已建好通往第{0}层的楼梯",
+    "Tangga ke tingkat {0} siap"
+  ],
+  "Aim beside a landing to extend this floor": [
+    "瞄准平台旁的空格扩建本层",
+    "Sasar sisi pelantar untuk meluaskan tingkat ini"
+  ],
+  "Start with a beam • Leave space beside it": [
+    "先建支撑梁，旁边留出空格",
+    "Bina tiang dahulu dan biarkan ruang di sisinya"
+  ],
+  "Sunburst fern": [
+    "阳光蕨",
+    "Paku suria"
+  ],
+  "Moon melon": [
+    "月光瓜",
+    "Tembikai bulan"
+  ],
+  "Coral claws": [
+    "珊瑚爪",
+    "Sepit karang"
+  ],
+  "Rapid light pulses. Merge matching plants nearby.": [
+    "快速发光攻击。靠近同类植物合并。",
+    "Serangan cahaya pantas. Gabungkan tumbuhan sejenis."
+  ],
+  "Lobs fruit that bursts across a group.": [
+    "抛出果实攻击一群僵尸。",
+    "Melontar buah yang meletup dalam kumpulan."
+  ],
+  "Strikes nearby zombies with twin fronds.": [
+    "双叶攻击附近的僵尸。",
+    "Dua pelepah menyerang zombi berdekatan."
+  ],
+  "Base": [
+    "基地",
+    "Pangkalan"
+  ],
+  "Max level": [
+    "最高等级",
+    "Tahap maksimum"
+  ],
+  "E • Merge": [
+    "E • 合并",
+    "E • Gabung"
+  ],
+  "Merge": [
+    "合并",
+    "Gabung"
+  ],
+  "Plant a matching pair": [
+    "种植两株同级同类植物",
+    "Tanam sepasang yang sama"
+  ],
+  "Plant upgraded": [
+    "植物已升级",
+    "Tumbuhan dinaik taraf"
+  ],
+  "Battle Mode": [
+    "对战模式",
+    "Mod Pertempuran"
+  ],
+  "2–4 players • Separate rafts • Last survivor wins": [
+    "两至四人 • 独立木筏 • 最后生存者获胜",
+    "2–4 pemain • Rakit berasingan • Yang terakhir hidup menang"
+  ],
+  "Invite everyone first. The round starts when all players are ready.": [
+    "先邀请所有玩家。所有人准备好后开始对战。",
+    "Jemput semua pemain dahulu. Pusingan bermula apabila semua bersedia."
+  ],
+  "Ready": [
+    "准备好了",
+    "Sedia"
+  ],
+  "Battle already started": [
+    "对战已开始",
+    "Pertempuran sudah bermula"
+  ],
+  "Craft upgrades or arrows": [
+    "升级装备或制作箭矢",
+    "Naik taraf atau buat anak panah"
+  ],
+  "Click to attack • E to gather • H to heal • C to craft": [
+    "点击攻击 • E 收集 • H 治疗 • C 制作",
+    "Klik untuk serang • E kutip • H rawat • C buat"
+  ],
+  "No nearby crates": [
+    "附近没有箱子",
+    "Tiada peti berdekatan"
+  ],
+  "Craft arrows": [
+    "制作箭矢",
+    "Buat anak panah"
+  ],
+  "Unavailable": [
+    "暂时无法使用",
+    "Tidak tersedia"
+  ],
+  "You won!": [
+    "你赢了！",
+    "Anda menang!"
+  ],
+  "Winner • {0}": [
+    "获胜者 • {0}",
+    "Pemenang • {0}"
+  ],
+  "Eliminated": [
+    "已淘汰",
+    "Tersingkir"
+  ],
+  "Alive": [
+    "存活",
+    "Hidup"
+  ],
+  "Remove room {0} and your supplies from this browser? Your friends keep the shared raft. You can rejoin with the code.": [
+    "从此浏览器删除房间 {0} 和你的物资？朋友仍可使用共享木筏。你可以用房间代码重新加入。",
+    "Padam bilik {0} dan bekalan anda daripada pelayar ini? Rakit bersama kekal untuk rakan anda. Anda boleh masuk semula dengan kod."
+  ]
+}
