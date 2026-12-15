@@ -1,7 +1,10 @@
 // Optional Vercel deployment. The ChatGPT Site uses its own D1 binding.
 import { serve } from '../server/http.js'
 async function query(sql, ...values) {
-  const url = process.env.TURSO_DATABASE_URL.replace(/^libsql:/, 'https:')
+  const url = process.env.TURSO_DATABASE_URL.replace(
+    /^libsql:/,
+    'https:',
+  ).replace(/\/+$/, '')
   const args = values.map((value) => ({
     type: typeof value === 'number' ? 'integer' : 'text',
     value: String(value),
@@ -25,4 +28,14 @@ async function query(sql, ...values) {
     Object.fromEntries(result.cols.map(({ name }, i) => [name, row[i].value]))
   )
 }
-export default { fetch: (request) => serve(request, query) }
+export default {
+  fetch(request) {
+    if (!process.env.TURSO_DATABASE_URL || !process.env.TURSO_AUTH_TOKEN) {
+      return Response.json(
+        { error: 'setup' },
+        { status: 503, headers: { 'Cache-Control': 'no-store' } },
+      )
+    }
+    return serve(request, query)
+  },
+}

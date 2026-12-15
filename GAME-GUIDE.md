@@ -6,6 +6,14 @@ A 3D ocean survival and raft-building game for solo players and crews of 2–4.
 
 Use a current phone, tablet or desktop browser with WebGL 2. Single Player runs entirely in the browser. Multiplayer connects to a room service. After refreshing, choose the same game slot to return to your raft.
 
+### Install on Android
+
+Open the deployed HTTPS game in a regular Chrome tab while online. Tap **Install Game** when Chrome offers it, or use Chrome’s **Install app** or **Add to Home screen** menu. Open the crowned anchor from your launcher. The app requests landscape fullscreen with standalone mode as a fallback.
+
+Let the game load once online. After the service worker has finished installing, you can reopen Single Player offline and continue a saved raft. Saves belong to the same site and browser profile. Clearing site data can erase them. Multiplayer and Battle Mode need a connection. Close all game windows after an online update and reopen to use the new release.
+
+For production, serve the entire Vite dist directory from the site root over HTTPS. Include sw.js, manifest.webmanifest, both PNG icons and assets. The build creates a versioned cache list. Do not cache the multiplayer API. For local tests use npm run build and npm run preview on localhost.
+
 ### Run the game locally
 
 1. Install Node.js 24, which includes npm.
@@ -132,6 +140,12 @@ Right-click with the hammer for the separate base upgrade. New runs start with t
 ### Publish with Vercel
 
 Run `npm run build` to create the production files in dist. Run `npm run preview` to check that build locally. Push this folder to your Git repository. In Vercel, choose **Add New → Project**, import the repository and choose the folder containing package.json as the root. Keep the Vite preset and click **Deploy**. vercel.json sets the build command and output folder. Single player needs no environment variables. For multiplayer on Vercel, create a Turso database, apply drizzle/0000_rooms.sql once in its SQL console, and set TURSO_DATABASE_URL and TURSO_AUTH_TOKEN in Vercel’s server environment before deploying. Keep them private. The hosted ChatGPT Site uses a separate D1 database. Run node --test on Node.js 24 to check the room logic and single-player rules.
+
+### If Create room fails on Vercel
+
+1. Check the Vercel project’s Settings → Environment Variables. Set TURSO_DATABASE_URL to your database URL and TURSO_AUTH_TOKEN to a read/write token for the same database. Enable Production and any preview environments where you need multiplayer. Never use a VITE_ prefix for secrets.
+2. In the Turso SQL console, run SELECT name FROM sqlite_master WHERE type='table' AND name='rooms'. If it returns no rows, run the contents of drizzle/0000_rooms.sql once. Leave existing tables intact.
+3. Redeploy after changing variables. Try Multiplayer → GAME 1 → Create room. Share the generated code or invite link. If it fails, check the Vercel function logs for /api/rooms. Keep tokens and player data private.
 
 ### How the files fit together
 

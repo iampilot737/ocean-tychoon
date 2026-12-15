@@ -6,6 +6,10 @@ export async function send(payload, leaving = false) {
     keepalive: leaving,
     signal: AbortSignal.timeout(9000),
   })
+  if (r.status === 503) {
+    const failure = await r.json().catch(() => null)
+    return { error: failure?.error === 'setup' ? 'setup' : 'offline' }
+  }
   if (!r.ok) throw Error('offline')
   return r.json()
 }
