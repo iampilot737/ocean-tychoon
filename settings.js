@@ -2,6 +2,7 @@ const storageKey = 'ocean-settings-v1'
 export const defaults = Object.freeze({
   sensitivity: 100,
   invert: false,
+  fps: true,
   fov: 72,
   sound: true,
   music: 80,
@@ -23,7 +24,7 @@ export function loadSettings() {
       if (Number.isFinite(saved[name]))
         values[name] = Math.max(min, Math.min(max, saved[name]))
     }
-    for (const name of ['invert', 'sound'])
+    for (const name of ['invert', 'sound', 'fps'])
       if (typeof saved[name] === 'boolean') values[name] = saved[name]
     if (['auto', 'performance', 'high'].includes(saved.quality))
       values.quality = saved.quality

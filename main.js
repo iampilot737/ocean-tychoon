@@ -1,3 +1,4 @@
+import { frameCounter } from './fps.js'
 import './pwa.js'
 import { arena } from './arena.js'
 import { swim, canFetch } from './dolphin.js'
@@ -274,7 +275,14 @@ let saveReady = false,
   lastRoom = ''
 let nextShadow = 0,
   frameTime = 0
+const updateFPS = frameCounter($('#fps'))
+document.addEventListener('visibilitychange', () => updateFPS(0, false))
 function frame(now) {
+  updateFPS(
+    now,
+    preferences.fps && !document.hidden &&
+      (mode === 'play' || mode === 'voyage' || !!match),
+  )
   const elapsed = (now - last) / 1000
   const dt = Math.max(0, Math.min(0.1, elapsed))
   last = now
