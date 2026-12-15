@@ -544,6 +544,10 @@ export function purifier(deck) {
 
 const gold = 0xffc239,
   teal = 0x078d97
+const windowGlass = new T.MeshStandardMaterial({
+  color: 0x91efff, transparent: true, opacity: 0.19,
+  roughness: 0.12, depthWrite: false,
+})
 export function building(parent, id) {
   if (id === 'water') return purifier(parent)
   if (id === 'fire') return campfire(parent)
@@ -650,6 +654,20 @@ export function building(parent, id) {
         Math.hypot(height, 2),
       ).rotation.x = Math.atan(2 / height)
     }
+  } else if (id === 'window') {
+    // Keep the view clear at standing eye height on both sides.
+    for (const x of [-0.91, 0.91])
+      box(base, boards[4], x, 1.23, 0, 0.16, 2.46, 0.18)
+    for (let i = 0; i < 4; i++)
+      box(base, boards[i % 3], 0, 0.1 + i * 0.2, 0, 1.66, 0.197, 0.11)
+    for (const y of [0.85, 2.37])
+      box(base, boards[1], 0, y, 0, 1.99, 0.16, 0.28)
+    for (const x of [-0.81, 0, 0.81])
+      box(base, teal, x, 1.61, 0, 0.055, 1.36, 0.1)
+    box(base, teal, 0, 2, 0, 1.66, 0.055, 0.1)
+    batchStatic(base)
+    // Add after batching so the opaque wood material never replaces glass.
+    box(base, windowGlass, 0, 1.61, 0, 1.64, 1.36, 0.025).castShadow = false
   } else if (id === 'door') {
     for (const x of [-0.88, 0.88])
       box(base, boards[4], x, 1.08, 0, 0.17, 2.16, 0.19)

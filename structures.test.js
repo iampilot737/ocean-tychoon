@@ -59,12 +59,12 @@ test('stairs snap to all four landing orientations and allow walking above and b
     assert.equal(y, height)
   }
 })
-test('floor edges need support, preserve existing lower stations and allow one object upstairs', () => {
+test('beam-free floors preserve existing lower stations and allow one object upstairs', () => {
   const beam = { id: 'beam', x: 1, z: 3 },
     floor = { id: 'floor', x: 1, z: 1 },
     fire = { id: 'fire', x: 1, z: 1 },
     chest = { id: 'chest', upper: true, x: 1, z: 1 }
-  assert.equal(canPlace([fire], floor), false)
+  assert.equal(canPlace([fire], floor), true)
   assert.equal(canPlace([fire, beam], floor), true)
   assert.equal(canPlace([fire, beam], chest), false)
   assert.equal(canPlace([fire, beam, floor], chest), true)
@@ -206,4 +206,30 @@ test('a higher flight can meet an existing beam without a duplicate landing', ()
   assert.equal(removeBuild(all, high), false)
   assert.equal(foundationHeight(all, 3, 3, height), height)
   assert.equal(foundationHeight(all, 3, 3, 2 * height), 2 * height)
+})
+
+test('beam-free tiles support stairs and windows, with clear stair headroom', () => {
+  const tile = { id: 'floor', x: 1, z: 1 }
+  const pane = { id: 'window', deck: 1, x: 1, z: 1, rotation: 0 }
+  assert.ok(canPlace([], tile))
+  assert.ok(!canPlace([], pane))
+  assert.ok(canPlace([tile], pane))
+  assert.ok(!canPlace([tile, pane], pane))
+  assert.ok(!removeBuild([tile, pane], tile))
+  assert.ok(obstructed(pane, 1.8, 1, height))
+  assert.ok(!obstructed(pane, 1.8, 1, 0))
+  assert.ok(!obstructed(pane, 1, 1.8, height))
+  assert.ok(obstructed({ ...pane, rotation: Math.PI / 2 }, 1, 1.8, height))
+  const stairs = planStairs([tile], new Deck(), 1, 3, 0, 0)
+  assert.ok(stairs)
+  assert.ok(!canPlace([tile, stairs], { ...tile, z: 3 }))
+})
+
+test('higher decks extend beyond the first tile but cannot float in isolation', () => {
+  const start = { id: 'beam', deck: 1, x: -3, z: 1 }
+  const next = { ...start, id: 'floor', x: -1 }
+  const last = { ...next, x: 1 }
+  assert.ok(!canPlace([start], last))
+  assert.ok(canPlace([start, next], last))
+  assert.ok(!canPlace([start, next, last], last))
 })

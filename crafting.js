@@ -55,7 +55,7 @@ export const recipes = [
     name: 'Upper floor',
     icon: '🟫',
     cost: { 1: 3 },
-    detail: 'Extend a landing by one tile.',
+    detail: 'Build above the raft or extend a floor without a beam.',
   },
   {
     id: 'chest',
@@ -63,6 +63,13 @@ export const recipes = [
     icon: '🧰',
     cost: { 1: 3, 4: 3 },
     detail: 'Store supplies for yourself and your crew.',
+  },
+  {
+    id: 'window',
+    name: 'Window',
+    icon: '🪟',
+    cost: { 1: 3, 2: 2 },
+    detail: 'Face the view to place a framed window.',
   },
   {
     id: 'door',

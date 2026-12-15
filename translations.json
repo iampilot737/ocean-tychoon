@@ -1208,6 +1208,14 @@
     "建造",
     "Binaan"
   ],
+  "Window": [
+    "窗户",
+    "Tingkap"
+  ],
+  "Face the view to place a framed window.": [
+    "面向想看的方向放置窗户。",
+    "Hadap pemandangan untuk memasang tingkap berbingkai."
+  ],
   "Support beam": [
     "支撑梁",
     "Tiang sokongan"
@@ -1508,9 +1516,9 @@
     "在上方搭建一层平台。",
     "Bina pelantar satu tingkat di atas anda."
   ],
-  "Extend a landing by one tile.": [
-    "在平台旁扩建一格地板。",
-    "Panjangkan pelantar satu petak."
+  "Build above the raft or extend a floor without a beam.": [
+    "在木筏上方建造或扩建楼层，无需支撑梁。",
+    "Bina di atas rakit atau luaskan lantai tanpa tiang."
   ],
   "Face two clear tiles to add stairs and a landing.": [
     "面向两个空格，搭建楼梯和平台。",
@@ -1524,13 +1532,13 @@
     "已建好通往第{0}层的楼梯",
     "Tangga ke tingkat {0} siap"
   ],
-  "Aim beside a landing to extend this floor": [
-    "瞄准平台旁的空格扩建本层",
-    "Sasar sisi pelantar untuk meluaskan tingkat ini"
+  "Aim above the raft or beside a floor tile": [
+    "瞄准木筏上方或地板旁的空格",
+    "Sasar atas rakit atau sebelah lantai"
   ],
-  "Start with a beam • Leave space beside it": [
-    "先建支撑梁，旁边留出空格",
-    "Bina tiang dahulu dan biarkan ruang di sisinya"
+  "Place stairs beside a raised tile": [
+    "在上层地板旁放置楼梯",
+    "Pasang tangga di sebelah lantai atas"
   ],
   "Sunburst fern": [
     "阳光蕨",
