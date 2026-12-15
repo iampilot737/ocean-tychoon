@@ -164,6 +164,7 @@ export function expedition(home, backdrop, renderer, ocean, onReturn) {
     pins.forEach((p) => (p.hidden = false))
     button(nav, t('Islands'), choose)
   }
+  let collectEgg
   function dig(i) {
     pins[i].hidden = true
     if (i !== buried) {
@@ -180,6 +181,8 @@ export function expedition(home, backdrop, renderer, ocean, onReturn) {
       t(treasures[target]) +
       ' • ' +
       t(saved ? 'Equipped' : 'Saving unavailable on this browser')
+    const egg = collectEgg(target)
+    if (egg) title.textContent += ' • ' + egg
   }
   function leave() {
     if (ui.hidden) return
@@ -190,7 +193,8 @@ export function expedition(home, backdrop, renderer, ocean, onReturn) {
   const point = new T.Vector3()
   return {
     leave,
-    start(armoured) {
+    start(armoured, onEgg) {
+      collectEgg = onEgg
       scene.add(...backdrop)
       actor.dress()
       actor.armour.visible = armoured

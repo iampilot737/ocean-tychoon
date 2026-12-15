@@ -169,3 +169,13 @@ A full day lasts ten minutes of world time. Rain rolls in about 90 seconds into 
 Open **Crafting** with C or the hammer button and spend 20 wood and 10 scrap on a **Treasure boat**. Choose an island for an automatic crossing. Tap the X marks in the sand until you uncover the chest. Sun Cay holds the Sun crown, Pearl Bay the Pearl circlet and Coral Key the Coral horns.
 
 Each trip is personal, so friends can stay on the raft. Choose **Return to raft** or press Escape. Reuse the boat with **Set sail** in Crafting. Your new headwear equips automatically. Change it under **Character → Headwear**. Unlocks are shared across games in this browser on this device.
+
+## Island eggs
+
+Each island chest also awards one egg per game. Open your bag with B or the backpack button and scroll to **Island eggs**. Feed an egg twice to hatch it. Each feeding uses one food, or one cooked fish if you have no regular food. Revisiting a chest keeps your progress.
+
+- **Sun Cay** gives a dolphin that adds one wood to each successful hook haul.
+- **Pearl Bay** gives a turtle that reduces shark damage by 30%, even with armour.
+- **Coral Key** gives a penguin that speeds up stamina recovery by 50%.
+
+All three companions can swim alongside your raft at once. They stay with your personal save in solo or co-op. Battle Mode has no pet bonuses.

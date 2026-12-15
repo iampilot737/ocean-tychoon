@@ -1084,3 +1084,55 @@ export function dolphin(scene) {
     tail.rotation.z = 0.32 * Math.sin(8 * t)
   }
 }
+
+// Baby companions follow the raft's existing swim route.
+export function petPod(scene) {
+  const swimmers = Array.from({ length: 3 }, () => group(scene))
+  const calf = group(swimmers[0])
+  calf.scale.setScalar(0.52)
+  const swimCalf = dolphin(calf)
+  const turtle = swimmers[1],
+    penguin = swimmers[2]
+  function oval(parent, color, x, y, z, w, h, d) {
+    const m = mesh(parent, new T.SphereGeometry(1, 14, 10), color, x, y, z)
+    m.scale.set(w, h, d)
+    return m
+  }
+  oval(turtle, 0xe1cf74, 0, 0, 0, 0.61, 0.21, 0.5)
+  oval(turtle, 0x148867, 0, 0.11, 0, 0.58, 0.3, 0.47)
+  oval(turtle, 0x89cd58, 0.58, 0.14, 0, 0.25, 0.23, 0.23)
+  oval(penguin, 0x142a4b, 0, 0.22, 0, 0.33, 0.5, 0.32)
+  oval(penguin, 0xfff5dc, 0.12, 0.19, 0, 0.26, 0.38, 0.27)
+  oval(penguin, 0x142a4b, 0.08, 0.58, 0, 0.31, 0.29, 0.29)
+  oval(penguin, 0xffae20, 0.4, 0.54, 0, 0.15, 0.07, 0.1)
+  for (const side of [-1, 1]) {
+    oval(turtle, 0x092235, 0.72, 0.22, side * 0.16, 0.045, 0.048, 0.04)
+    for (const x of [-0.31, 0.31])
+      oval(turtle, 0x88c956, x, 0, 0.49 * side, 0.15, 0.07, 0.29).rotation.y =
+        side * x
+    oval(penguin, 0xffffff, 0.27, 0.61, side * 0.12, 0.11, 0.13, 0.12)
+    oval(penguin, 0x092235, 0.35, 0.63, side * 0.16, 0.047, 0.051, 0.045)
+    oval(penguin, 0x214168, 0, 0.27, side * 0.35, 0.14, 0.3, 0.07).rotation.x =
+      -side * 0.65
+  }
+  for (const p of [turtle, penguin]) batchStatic(p, [], { flat: false })
+  swimmers.forEach((p) => (p.visible = false))
+  return (pets, grid, clock, path) => {
+    swimmers.forEach((p, i) => {
+      p.visible = pets[i] === 2
+      if (!p.visible) return
+      const d = path(grid, clock - 0.65 * (i + 1))
+      p.position.set(
+        d.x,
+        d.y === -2 ? -2 : 0.09 + Math.sin(clock * 4 + i) * 0.085,
+        d.z,
+      )
+      p.rotation.y = d.a
+      if (i === 0)
+        swimCalf(
+          { x: 0, y: Math.max(0, d.y), z: 0, a: 0, pitch: d.pitch },
+          clock,
+        )
+    })
+  }
+}

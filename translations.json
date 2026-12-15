@@ -367,6 +367,50 @@
     "已装备",
     "Dipakai"
   ],
+  "Dolphin": [
+    "海豚",
+    "Lumba-lumba"
+  ],
+  "Turtle": [
+    "海龟",
+    "Penyu"
+  ],
+  "Penguin": [
+    "企鹅",
+    "Penguin laut"
+  ],
+  "+1 wood per successful hook haul": [
+    "每次成功钩取额外获得1木材",
+    "+1 kayu setiap tarikan berjaya"
+  ],
+  "30% less shark damage": [
+    "鲨鱼伤害降低30%",
+    "Kerosakan jerung berkurang 30%"
+  ],
+  "50% faster stamina recovery": [
+    "体力恢复加快50%",
+    "Stamina pulih 50% lebih cepat"
+  ],
+  "Feed in bag": [
+    "在背包中喂食",
+    "Beri makan dalam beg"
+  ],
+  "Island eggs": [
+    "海岛宠物蛋",
+    "Telur pulau"
+  ],
+  "Hatched": [
+    "已孵化",
+    "Menetas"
+  ],
+  "Feed": [
+    "喂食",
+    "Beri makan"
+  ],
+  "Each feed uses 1 food or 1 cooked fish.": [
+    "每次喂食消耗1份食物或1条熟鱼。",
+    "Setiap suapan menggunakan 1 makanan atau 1 ikan masak."
+  ],
   "Water purifier": [
     "净水器",
     "Penapis air"
