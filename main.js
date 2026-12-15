@@ -48,6 +48,7 @@ import {
 import { inviteLink, readInvite } from './invites.js'
 import { send, connect } from './network.js'
 import { remotePlayers } from './crew.js'
+import { expedition } from './expedition.js'
 import { player, setupEditor, appearance, gauntlet } from './avatar'
 import { t, language, setLanguage, setTouchMode } from './language'
 import '@fontsource/lilita-one/latin-400.css'
@@ -273,13 +274,24 @@ function frame(now) {
       resize()
     }
   }
+  if (mode === 'voyage') {
+    time += dt
+    if (live)
+      waterClock =
+        (snapshot.world.clock -
+          snapshot.world.start +
+          performance.now() -
+          received) /
+        1000
+    else waterClock += dt
+    trip.frame(dt, time, waterClock, preferences.quality, scale)
+  }
   if (mode === 'chest' && activeChest) {
     activeChest.model.animate(time, activeChest)
     drawWorld()
   }
   if (mode === 'menu' || mode === 'play') {
     time += dt
-    ocean(time, preferences.quality, scale)
     const economy = preferences.quality === 'performance' || scale < 1
     renderer.shadowMap.autoUpdate = preferences.quality === 'high'
     if (!renderer.shadowMap.autoUpdate && time >= nextShadow) {
@@ -288,6 +300,13 @@ function frame(now) {
     }
     boat.animate(time)
     if (mode === 'play') update(dt, Math.min(1, Math.max(0, elapsed)))
+    ocean(
+      time,
+      preferences.quality,
+      scale,
+      mode === 'menu' ? 0 : waterClock,
+      camera.position,
+    )
     drawWorld()
   }
   requestAnimationFrame(frame)
@@ -555,7 +574,7 @@ function collect() {
 }
 function award(haul, prefix = '') {
   const rewards = [
-    [0, 2, 1, 0, 1, 1, 1, 0],
+    [0, 2, 1, 0, 1, 0, 0, 0],
     [0, 2],
     [0, 0, 1, 0, 0, 0, 1],
     [0, 0, 0, 3],
@@ -898,6 +917,7 @@ function climb() {
   say(t('Back on board'))
 }
 
+let trip
 let buildingTab = false
 for (const el of document.querySelectorAll('#craftTabs button'))
   el.onclick = () => {
@@ -931,11 +951,13 @@ function renderCraft() {
     )
     .map((r) => {
       const owned =
-        r.id === 'sword'
-          ? bag[14]
-          : r.id === 'armour'
-            ? bag[12]
-            : r.id === 'rod' && bag[11]
+        r.id === 'boat'
+          ? bag[15]
+          : r.id === 'sword'
+            ? bag[14]
+            : r.id === 'armour'
+              ? bag[12]
+              : r.id === 'rod' && bag[11]
       const enabled = canMake(bag, r) || owned
       const cost = Object.entries(r.cost)
         .map(
@@ -944,15 +966,17 @@ function renderCraft() {
         )
         .join(' + ')
       const label =
-        r.id === 'armour' && owned
-          ? 'Inventory'
-          : owned
-            ? 'Equip'
-            : !enabled
-              ? 'Need items'
-              : !['rope', 'rod', 'sword'].includes(r.id)
-                ? 'Place'
-                : 'Craft'
+        r.id === 'boat' && owned
+          ? 'Set sail'
+          : r.id === 'armour' && owned
+            ? 'Inventory'
+            : owned
+              ? 'Equip'
+              : !enabled
+                ? 'Need items'
+                : !['rope', 'rod', 'sword', 'boat'].includes(r.id)
+                  ? 'Place'
+                  : 'Craft'
       return `<button data-id="${r.id}" ${enabled ? '' : 'disabled'}><span class="symbol">${r.icon}</span><span>${t(r.name)}<small>${owned ? t('Crafted') : cost}</small><small>${recipeDetail(r)}</small></span><em>${t(label)}</em></button>`
     })
     .join('')
@@ -984,6 +1008,22 @@ $('#recipes').onclick = (e) => {
   const button = e.target.closest('button')
   if (!button || button.disabled) return
   const r = recipes.find((item) => item.id === button.dataset.id)
+  if (r.id === 'boat') {
+    if (!bag[15] && !spend(bag, r)) return
+    inventory()
+    $('#craft').close()
+    mode = 'voyage'
+    $('#hud').hidden = true
+    trip ??= expedition(scene, backdrop, renderer, ocean, () => {
+      avatar.dress()
+      mode = 'play'
+      $('#hud').hidden = false
+      autosave()
+      lockMouse()
+    })
+    trip.start(armoured)
+    return
+  }
   if (r.id === 'sword') {
     if (!bag[14] && !spend(bag, r)) return
     closeCraft()
@@ -2276,6 +2316,7 @@ window.onkeydown = (e) => {
     if (mode === 'play' || mode === 'pause') return openBag()
   }
   if (mode === 'chest' && e.code === 'KeyE' && !e.repeat) return closeChest()
+  if (mode === 'voyage' && e.code === 'Escape') return trip.leave()
   if (mode === 'craft' && e.code === 'KeyC' && !e.repeat) return closeCraft()
   if (mode !== 'play') return
   if (e.code === 'Escape') return pause()

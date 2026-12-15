@@ -4,18 +4,40 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { t } from './language'
 import { group, makeHook, makeHammer, makeSword } from './models'
 
+export const treasures = ['Sun crown', 'Pearl circlet', 'Coral horns']
+let unlocked = 0
+try {
+  unlocked = Number(localStorage.getItem('ocean-treasure')) & 7
+} catch {}
+export const found = (i) => !!(unlocked & (1 << i))
+export function claim(i) {
+  unlocked |= 1 << i
+  values[4] = 3 + i
+  try {
+    localStorage.setItem('ocean-treasure', String(unlocked))
+    localStorage.setItem('ocean-avatar', JSON.stringify(values))
+    return true
+  } catch {
+    return false
+  }
+}
 const choices = {
   'Skin tone': ['#ffcc9f', '#e8a16c', '#bb7047', '#85452d', '#522e24'],
   'Hair colour': ['#2d2024', '#663924', '#ad4c28', '#f2bb59', '#dce4f5'],
   'Shirt colour': ['#154179', '#209483', '#da465e', '#9355bd', '#fbe8bc'],
   'Life jacket': ['#ff6818', '#ffd23c', '#0ba2c5', '#74c53e', '#d83562'],
-  Headwear: ['Sun hat', 'Beanie', 'None'],
+  Headwear: ['Sun hat', 'Beanie', 'None', ...treasures],
 }
 const values = [1, 0, 0, 0, 0]
 try {
   const saved = JSON.parse(localStorage.getItem('ocean-avatar'))
   Object.values(choices).forEach((options, i) => {
-    if (Number.isInteger(saved?.[i]) && options[saved[i]]) values[i] = saved[i]
+    if (
+      Number.isInteger(saved?.[i]) &&
+      options[saved[i]] &&
+      (i !== 4 || saved[i] < 3 || found(saved[i] - 3))
+    )
+      values[i] = saved[i]
   })
 } catch {}
 export const appearance = () => [...values]
@@ -112,14 +134,62 @@ function sailor(parent) {
     legs.push(leg)
     arms.push(arm)
   }
+  const prizes = treasures.map((_, i) => {
+    const band = group(head)
+    const color = [0xffc131, 0x19d8ce, 0xff5269][i]
+    disc(band, color, 0.26, 0.37, 0.371, 0.085)
+    for (let j = 0; j < 10; j++) {
+      const a = (j * Math.PI) / 5,
+        x = 0.34 * Math.sin(a),
+        z = 0.34 * Math.cos(a)
+      if (i === 0)
+        shape(
+          band,
+          new T.ConeGeometry(0.095, j % 2 ? 0.14 : 0.22, 5),
+          color,
+          x,
+          0.36,
+          z,
+        )
+      if (i === 1) oval(band, 0xfff9ef, x, 0.31, z, 0.071, 0.071, 0.071)
+    }
+    if (i === 2)
+      for (const sign of [-1, 1]) {
+        block(band, color, 0.32 * sign, 0.42, 0, 0.085, 0.41, 0.09).rotation.z =
+          -sign * 0.34
+        block(
+          band,
+          0xff9875,
+          0.46 * sign,
+          0.48,
+          0,
+          0.075,
+          0.24,
+          0.08,
+        ).rotation.z = -sign * 0.96
+      }
+    oval(
+      band,
+      [0xeb324c, 0x3486ff, 0xffdd69][i],
+      0,
+      0.27,
+      0.38,
+      0.075,
+      0.096,
+      0.045,
+    )
+    return band
+  })
   const style = { flat: false, palette: mats }
-  for (const part of [hat, cap, ...arms, ...legs]) batchStatic(part, [], style)
-  batchStatic(head, [hat, cap], style)
+  for (const part of [hat, cap, ...prizes, ...arms, ...legs])
+    batchStatic(part, [], style)
+  batchStatic(head, [hat, cap, ...prizes], style)
   batchStatic(torso, [head, ...arms], style)
   function dress(outfit = values) {
     Object.values(choices)
       .slice(0, 4)
       .forEach((list, i) => mats[i].color.set(list[outfit[i]]))
+    prizes.forEach((p, i) => (p.visible = outfit[4] === 3 + i))
     hat.visible = outfit[4] === 0
     cap.visible = outfit[4] === 1
   }
@@ -291,6 +361,10 @@ export function setupEditor(avatar) {
           button.style.backgroundColor = v
           button.className = 'swatch'
           button.ariaLabel = t(label) + ' ' + (j + 1)
+        }
+        if (i === 4 && j >= 3 && !found(j - 3)) {
+          button.disabled = true
+          button.textContent = '🔒 ' + t(v)
         }
         button.onclick = () => {
           values[i] = j

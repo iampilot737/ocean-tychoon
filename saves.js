@@ -194,7 +194,10 @@ function validPlayer(save) {
     !Array.isArray(save.bag) ||
     !(
       save.bag.length === 14 ||
-      (save.bag.length === 15 && save.bag[14] === 1)
+      (save.bag.length === 15 && save.bag[14] === 1) ||
+      (save.bag.length === 16 &&
+        [0, 1].includes(save.bag[14]) &&
+        save.bag[15] === 1)
     ) ||
     !save.bag.every((n, i) => (i === 0 || i === 8 ? n === null : count(n)))
   )

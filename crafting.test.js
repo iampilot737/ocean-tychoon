@@ -83,3 +83,17 @@ test('stairs use five wood and starting materials cover survival gear', () => {
   assert.ok(make('water'))
   assert.deepEqual(bag.slice(1, 5), [0, 5, 10, 7])
 })
+
+test('a reusable boat costs 20 wood and 10 scrap without granting a sword',()=>{
+  const boat=recipes.find(r=>r.id==='boat')
+  const bag=Array(14).fill(0)
+  bag[1]=19
+  bag[4]=10
+  assert.equal(spend(bag,boat),false)
+  bag[1]=20
+  assert.ok(spend(bag,boat))
+  assert.deepEqual([bag[1],bag[4],bag[14],bag[15]],[0,0,0,1])
+  bag[1]=20
+  bag[4]=10
+  assert.equal(spend(bag,boat),false)
+})

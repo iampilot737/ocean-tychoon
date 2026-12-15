@@ -1676,3 +1676,68 @@ svg.grilled {
 }
 #arena .rival{position:absolute;transform:translate(-50%,-100%);background:#072c49dc;border-bottom:2px solid #ff7562;padding:2px 7px;border-radius:7px;font-size:12px;white-space:nowrap}
 .touch #arena:after{content:'✥';position:absolute;left:12%;bottom:28%;border-radius:50%;border:2px solid #ffffff77;width:70px;line-height:70px;font-size:40px;color:#ffffff99;background:#09244940}
+
+#voyage {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  text-align: center;
+  padding-top: max(12px, env(safe-area-inset-top));
+  color: white;
+  font-size: clamp(15px, 3vh, 22px);
+  touch-action: none;
+}
+#voyage strong {
+  display: inline-block;
+  background: #062f4fe8;
+  padding: 9px 18px;
+  border-radius: 24px;
+}
+#voyage div {
+  position: absolute;
+  bottom: 64px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+#voyage button {
+  width: auto;
+  padding: 0 14px;
+  margin: 0;
+  font-size: clamp(13px, 2.6vw, 18px);
+  min-height: 44px;
+  color: white;
+  border-radius: 14px;
+  background: #064e73;
+  border: 2px solid #9cf4ff;
+}
+#voyage > button {
+  position: absolute;
+  transform: translateX(-50%);
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: 50%;
+}
+#voyage > button:nth-of-type(n+2), #voyage div button {
+  color: #482a15;
+  background: linear-gradient(#fff082, #ffad1b);
+  border-color: #fffaad;
+}
+#voyage > button:nth-of-type(n+2) {
+  transform: translate(-50%, -50%);
+  bottom: auto;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+}
+@media (min-width: 640px) {
+  #voyage div { bottom: 12px; }
+  #voyage > button:first-of-type {
+    left: auto;
+    right: 12px;
+    transform: none;
+    bottom: 12px;
+  }
+}

@@ -73,7 +73,7 @@ function readPose(p, s, now) {
   for (const key of ['x', 'y', 'z', 'yaw', 'pitch', 'hp', 'charge', 'swing'])
     p[key] = bounded(s[key], key === 'yaw' ? 1e6 : 500)
   p.name = typeof s.name === 'string' ? s.name.trim().slice(0, 20) : ''
-  p.look = [5, 5, 5, 5, 3].map((size, i) =>
+  p.look = [5, 5, 5, 5, 6].map((size, i) =>
     Number.isInteger(s.look?.[i]) && s.look[i] >= 0 && s.look[i] < size
       ? s.look[i]
       : 0,

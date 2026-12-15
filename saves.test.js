@@ -197,3 +197,15 @@ test('removing a multiplayer save clears only that slot and rejects stale confir
   assert.equal(readRoom(1).code, 'XYZ789')
   assert.equal(rememberRoom({ ...world, code: 'NEW234' }, 2), 2)
 })
+
+test('boat ownership survives solo and multiplayer saves with or without a sword', () => {
+  store.clear()
+  for (const sword of [0, 1]) {
+    const state = run()
+    state.bag.push(sword, 1)
+    assert.ok(writeSolo(1, state))
+    assert.deepEqual(readSolo(1).bag, state.bag)
+    assert.ok(writePlayer(1, 'AAA222', state))
+    assert.deepEqual(readPlayer(1, 'AAA222').bag, state.bag)
+  }
+})
