@@ -51,6 +51,7 @@ import { remotePlayers } from './crew.js'
 import {
   species,
   restorePets,
+  petMask,
   discover,
   feed,
   bonusWood,
@@ -394,7 +395,14 @@ function drift(dt) {
   else waterClock += dt
   const friend = swim(boat.grid, waterClock)
   animateDolphin(friend, waterClock)
-  animatePets(pets, boat.grid, waterClock, swim)
+  animatePets(
+    petMask(pets),
+    boat.grid,
+    waterClock,
+    swim,
+    live ? current().slot : 0,
+  )
+  if (live) remotes.swimPets(boat.grid, waterClock, swim)
   const nets = stations.filter((s) => s.id === 'net' && s.haul.length < 10)
   for (const [i, f] of floats.entries()) {
     if (caught.has(f)) continue
@@ -2544,6 +2552,7 @@ function pose() {
     pitch: live ? pitch : 0,
     name: $('#nameTag').textContent,
     look: appearance(),
+    petMask: live ? petMask(pets) : 0,
     hp: live ? stats[0] : 100,
     armour: armoured,
     swimming,

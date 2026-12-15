@@ -1117,11 +1117,13 @@ export function petPod(scene) {
   }
   for (const p of [turtle, penguin]) batchStatic(p, [], { flat: false })
   swimmers.forEach((p) => (p.visible = false))
-  return (pets, grid, clock, path) => {
+  return (mask, grid, clock, path, slot) => {
+    // Each seat has a quarter of the 16-second lap, even with identical pets.
+    const offset = slot * 4
     swimmers.forEach((p, i) => {
-      p.visible = pets[i] === 2
+      p.visible = !!(mask & (1 << i))
       if (!p.visible) return
-      const d = path(grid, clock - 0.65 * (i + 1))
+      const d = path(grid, clock - offset - 0.65 * (i + 1))
       p.position.set(
         d.x,
         d.y === -2 ? -2 : 0.09 + Math.sin(clock * 4 + i) * 0.085,

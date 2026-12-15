@@ -179,3 +179,5 @@ Each island chest also awards one egg per game. Open your bag with B or the back
 - **Coral Key** gives a penguin that speeds up stamina recovery by 50%.
 
 All three companions can swim alongside your raft at once. They stay with your personal save in solo or co-op. Battle Mode has no pet bonuses.
+
+In co-op, everyone sees your hatched companions swimming around the raft. The icons next to each sailor’s name show which pets belong to them. Their abilities only help their owner.

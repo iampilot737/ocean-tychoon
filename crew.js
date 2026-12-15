@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { player } from './avatar'
-import { makeHook } from './models'
+import { species } from './pets.js'
+import { makeHook, petPod } from './models'
 import { t } from './language'
 const up = new T.Vector3(0, 1, 0)
 export function remotePlayers(scene, hud) {
@@ -19,6 +20,7 @@ export function remotePlayers(scene, hud) {
     hook.visible = cable.visible = false
     scene.add(cable)
     return {
+      pod: new T.Group(),
       actor,
       tag,
       cable,
@@ -27,9 +29,9 @@ export function remotePlayers(scene, hud) {
       yaw: p.yaw,
     }
   }
-  function remove({ actor, cable, hook, tag }) {
+  function remove({ actor, cable, hook, tag, pod }) {
     tag.remove()
-    for (const root of [actor.root, cable, hook]) {
+    for (const root of [actor.root, cable, hook, pod]) {
       root.removeFromParent()
       root.traverse((m) => {
         m.geometry?.dispose()
@@ -51,9 +53,23 @@ export function remotePlayers(scene, hud) {
         s.actor.dress(p.look)
         s.actor.armour.visible = !!p.armour
         s.p = p
+        if (p.petMask && !s.animatePets) {
+          scene.add(s.pod)
+          s.animatePets = petPod(s.pod)
+        }
+        s.pod.visible = !!p.petMask
+        const icons = species
+          .map(([icon], i) => (p.petMask & (1 << i) ? icon : ''))
+          .join('')
         s.tag.textContent =
-          (p.name || t('Sailor {0}', p.slot + 1)) + (p.away ? '  ⏸' : '')
+          (p.name || t('Sailor {0}', p.slot + 1)) +
+          (icons ? ' ' + icons : '') +
+          (p.away ? '  ⏸' : '')
       }
+    },
+    swimPets(grid, clock, path) {
+      for (const { p, animatePets } of sailors.values())
+        if (p.petMask) animatePets(p.petMask, grid, clock, path, p.slot)
     },
     draw(dt, time, eye) {
       eye.updateMatrixWorld()

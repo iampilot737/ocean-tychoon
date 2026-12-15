@@ -1,3 +1,4 @@
+import { visiblePets } from '../pets.js'
 import { battleTick, battleAction, equip } from '../battle.js'
 import { swim, canFetch } from '../dolphin.js'
 import {
@@ -58,6 +59,7 @@ function crewMember(crew) {
     y: 2.16,
     yaw: Math.PI,
     pitch: 0,
+    petMask: 0,
     look: [1, 0, 0, 0, 0],
     name: '',
     hp: 100,
@@ -83,6 +85,7 @@ function readPose(p, s, now) {
     Array.isArray(s.line) && s.line.length === 3
       ? s.line.map((n) => bounded(n))
       : null
+  p.petMask = visiblePets(s.petMask)
   p.armour = !!s.armour
   p.away = !!s.away
   p.swimming = !!s.swimming

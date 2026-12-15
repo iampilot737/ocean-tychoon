@@ -579,3 +579,21 @@ test('battle salvage, crafting, melee and retries are resolved once per action',
   assert.equal(won.world.battle.winner, host.id)
   assert.equal(won.crew[0].arrows, 20)
 })
+
+test('a crewmate sees new hatchlings and a replacement seat starts empty', async (t) => {
+  const { host, join, sync, leave } = await room(t)
+  const friend = await join()
+  const see = async () =>
+    (await sync(friend)).crew.find((p) => p.id === host.id)
+  await sync(host, null, { hp: 100, petMask: 1 })
+  assert.equal((await see()).petMask, 1)
+  await sync(host, null, { hp: 100, petMask: 7 })
+  assert.equal((await see()).petMask, 7)
+  await sync(host, null, { hp: 100, petMask: 99 })
+  assert.equal((await see()).petMask, 0)
+  await sync(host, null, { hp: 100, petMask: 4 })
+  await leave(host)
+  assert.equal(await see(), undefined)
+  const next = await join()
+  assert.equal(next.crew.find((p) => p.id === next.id).petMask, 0)
+})

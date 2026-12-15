@@ -26,3 +26,16 @@ export const bonusWood = (pets, count) => (pets[0] === 2 && count > 0 ? 1 : 0)
 export const sharkLoss = (pets, loss) =>
   pets[1] === 2 ? Math.round(loss * 0.7) : loss
 export const recovery = (pets) => (pets[2] === 2 ? 18 : 12)
+
+// Only publish hatched species. Food and egg progress stay on the owner's device.
+export function petMask(pets) {
+  return species.reduce(
+    (bits, _, i) => (pets[i] === 2 ? bits | (1 << i) : bits),
+    0,
+  )
+}
+export function visiblePets(bits) {
+  return Number.isInteger(bits) && bits >= 0 && bits < 2 ** species.length
+    ? bits
+    : 0
+}

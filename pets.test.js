@@ -46,3 +46,12 @@ test('only hatched pets grant benefits, including with armour', () => {
     [0, 1, 14, 7, 18],
   )
 })
+
+test('only hatched pets appear in crew updates', async () => {
+  const { petMask, visiblePets } = await import('./pets.js')
+  assert.equal(petMask([-1, 0, 1]), 0)
+  assert.equal(petMask([2, 1, 2]), 5)
+  assert.equal(visiblePets(undefined), 0)
+  assert.equal(visiblePets('7'), 0)
+  assert.equal(visiblePets(7), 7)
+})
