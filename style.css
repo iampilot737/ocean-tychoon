@@ -616,6 +616,72 @@ main button {
 #portrait:active {
   cursor: grabbing;
 }
+
+#voyage {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  text-align: center;
+  padding-top: max(12px, env(safe-area-inset-top));
+  color: white;
+  font-size: clamp(15px, 3vh, 22px);
+  touch-action: none;
+}
+#voyage strong {
+  display: inline-block;
+  background: #062f4fe8;
+  padding: 9px 18px;
+  border-radius: 24px;
+}
+#voyage div {
+  position: absolute;
+  bottom: 64px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+#voyage button {
+  width: auto;
+  padding: 0 14px;
+  margin: 0;
+  font-size: clamp(13px, 2.6vw, 18px);
+  min-height: 44px;
+  color: white;
+  border-radius: 14px;
+  background: #064e73;
+  border: 2px solid #9cf4ff;
+}
+#voyage > button {
+  position: absolute;
+  transform: translateX(-50%);
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: 50%;
+}
+#voyage > button:nth-of-type(n+2), #voyage div button {
+  color: #482a15;
+  background: linear-gradient(#fff082, #ffad1b);
+  border-color: #fffaad;
+}
+#voyage > button:nth-of-type(n+2) {
+  transform: translate(-50%, -50%);
+  bottom: auto;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+}
+@media (min-width: 640px) {
+  #voyage div { bottom: 12px; }
+  #voyage > button:first-of-type {
+    left: auto;
+    right: 12px;
+    transform: none;
+    bottom: 12px;
+  }
+}
+
 #colours > div {
   display: flex;
   flex-wrap: wrap;
@@ -805,6 +871,28 @@ dialog:first-of-type #back {
   width: min(555px, 95vw);
   padding: 21px;
 }
+#hatchery {
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 14px;
+  background: #062541;
+  color: #ffde75;
+  font-size: 16px;
+}
+#hatchery > div {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 9px;
+  margin: 6px 0;
+  padding: 7px;
+  border-radius: 9px;
+  background: #124466;
+}
+#hatchery span { font-size: 27px; }
+#hatchery div div { display: block; border: 0; flex: 1; color: white; }
+#hatchery small { display: block; color: #b9e8ff; font-size: 13px; }
+#hatchery button { margin: 0; width: auto; font-size: 15px; padding: 0 10px; min-height: 44px; }
 #supplies {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

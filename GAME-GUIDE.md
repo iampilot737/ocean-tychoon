@@ -110,7 +110,7 @@ A barrel, bottle, bundle of leaves and plank are lined up straight ahead at the 
 | M                         | Toggle background music                 |
 | Escape                    | Pause and release the mouse             |
 
-Barrels give mixed supplies. Crates give building materials, a bandage and coins. Bottles give water and plastic. Each catch awards coins. Spend 20 coins, 10 wood, 5 plastic, 5 leaves and 3 scrap per base level. Each level adds two units of casting range and slows hunger. Running out of food or water drains health. At zero health, select **Respawn** to return to your existing raft.
+Barrels give wood, plastic, scrap and coins. Neither barrels nor crates give food or water. Crates give building materials, a bandage and coins. Bottles give water and plastic. Each catch awards coins. Spend 20 coins, 10 wood, 5 plastic, 5 leaves and 3 scrap per base level. Each level adds two units of casting range and slows hunger. Running out of food or water drains health. At zero health, select **Respawn** to return to your existing raft.
 
 ### Inventory, armour and swimming
 
@@ -175,3 +175,23 @@ Use WASD to move, Shift to sprint, Space to jump, 1 or 2 to choose a weapon and 
 Use E (hook) to gather two wood and one scrap from a nearby crate. Press C (tools) to craft ten arrows for two wood and one scrap, a stronger bow for five wood and two scrap, or a stronger sword for five wood and three scrap. H (bandage) restores up to 40 HP.
 
 There are no respawns. Leaving or disconnecting for 15 seconds forfeits your place. The last survivor wins. Leave and create another room to play again. Battle gear and progress are separate from survival saves.
+
+## Weather and island treasure
+
+A full day lasts ten minutes of world time. Rain rolls in about 90 seconds into a new world and every four minutes after that. Storms change visibility and waves without damaging your raft. Solo saves keep the time of day. Crew members share their room’s weather.
+
+Open **Crafting** with C or the hammer button and spend 20 wood and 10 scrap on a **Treasure boat**. Choose an island for an automatic crossing. Tap the X marks in the sand until you uncover the chest. Sun Cay holds the Sun crown, Pearl Bay the Pearl circlet and Coral Key the Coral horns.
+
+Each trip is personal, so friends can stay on the raft. Choose **Return to raft** or press Escape. Reuse the boat with **Set sail** in Crafting. Your new headwear equips automatically. Change it under **Character → Headwear**. Unlocks are shared across games in this browser on this device.
+
+## Island eggs
+
+Each island chest also awards one egg per game. Open your bag with B or the backpack button and scroll to **Island eggs**. Feed an egg twice to hatch it. Each feeding uses one food, or one cooked fish if you have no regular food. Revisiting a chest keeps your progress.
+
+- **Sun Cay** gives a dolphin that adds one wood to each successful hook haul.
+- **Pearl Bay** gives a turtle that reduces shark damage by 30%, even with armour.
+- **Coral Key** gives a penguin that speeds up stamina recovery by 50%.
+
+All three companions can swim alongside your raft at once. They stay with your personal save in solo or co-op. Battle Mode has no pet bonuses.
+
+In co-op, everyone sees your hatched companions swimming around the raft. The icons next to each sailor’s name show which pets belong to them. Their abilities only help their owner.

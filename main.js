@@ -49,6 +49,17 @@ import {
 import { inviteLink, readInvite } from './invites.js'
 import { send, connect } from './network.js'
 import { remotePlayers } from './crew.js'
+import {
+  species,
+  restorePets,
+  petMask,
+  discover,
+  feed,
+  bonusWood,
+  sharkLoss,
+  recovery,
+} from './pets.js'
+import { expedition } from './expedition.js'
 import { player, setupEditor, appearance, gauntlet } from './avatar'
 import { t, language, setLanguage, setTouchMode } from './language'
 import '@fontsource/lilita-one/latin-400.css'
@@ -75,7 +86,15 @@ import {
 import { makeMusic } from './music'
 import * as T from 'three'
 import { environment } from './sea'
-import { raft, dolphin, loot, makeHook, makeHammer, makeSword } from './models'
+import {
+  raft,
+  dolphin,
+  petPod,
+  loot,
+  makeHook,
+  makeHammer,
+  makeSword,
+} from './models'
 const $ = (s) => document.querySelector(s)
 const preferences = loadSettings()
 const mobile = !!(
@@ -274,13 +293,24 @@ function frame(now) {
       resize()
     }
   }
+  if (mode === 'voyage') {
+    time += dt
+    if (live)
+      waterClock =
+        (snapshot.world.clock -
+          snapshot.world.start +
+          performance.now() -
+          received) /
+        1000
+    else waterClock += dt
+    trip.frame(dt, time, waterClock, preferences.quality, scale)
+  }
   if (mode === 'chest' && activeChest) {
     activeChest.model.animate(time, activeChest)
     drawWorld()
   }
   if (mode === 'menu' || mode === 'play') {
     time += dt
-    ocean(time, preferences.quality, scale)
     const economy = preferences.quality === 'performance' || scale < 1
     renderer.shadowMap.autoUpdate = preferences.quality === 'high'
     if (!renderer.shadowMap.autoUpdate && time >= nextShadow) {
@@ -289,6 +319,13 @@ function frame(now) {
     }
     boat.animate(time)
     if (mode === 'play') update(dt, Math.min(1, Math.max(0, elapsed)))
+    ocean(
+      time,
+      preferences.quality,
+      scale,
+      mode === 'menu' ? 0 : waterClock,
+      camera.position,
+    )
     drawWorld()
   }
   requestAnimationFrame(frame)
@@ -344,6 +381,8 @@ function spawn(f) {
   f.model.rotation.y = Math.random() * 5
   f.model.visible = true
 }
+let pets = restorePets()
+const animatePets = petPod(scene)
 const animateDolphin = dolphin(scene)
 let nextFetch = 0
 function drift(dt) {
@@ -357,6 +396,14 @@ function drift(dt) {
   else waterClock += dt
   const friend = swim(boat.grid, waterClock)
   animateDolphin(friend, waterClock)
+  animatePets(
+    petMask(pets),
+    boat.grid,
+    waterClock,
+    swim,
+    live ? current().slot : 0,
+  )
+  if (live) remotes.swimPets(boat.grid, waterClock, swim)
   const nets = stations.filter((s) => s.id === 'net' && s.haul.length < 10)
   for (const [i, f] of floats.entries()) {
     if (caught.has(f)) continue
@@ -433,6 +480,7 @@ function autosave() {
     return writePlayer(roomSlot, snapshot.world.code, {
       coins,
       bag,
+      pets,
       stats,
       armoured,
     })
@@ -443,6 +491,7 @@ function autosave() {
     level,
     coins,
     bag,
+    pets,
     stats,
     armoured,
     position: camera.position,
@@ -463,6 +512,7 @@ function restorePlayer(save) {
   if (!save) return
   if (save.stats[0] > 0) stats = save.stats
   coins = save.coins
+  pets = restorePets(save.pets)
   bag = save.bag
   armoured = avatar.armour.visible = !!(bag[12] && save.armoured)
   $('#bagButton').classList.toggle('protected', armoured)
@@ -550,13 +600,17 @@ function collect() {
     const items = haul.map((f) => [floats.indexOf(f), f.generation])
     connection.action({ type: 'loot', items }, (won) => {
       if (!won?.length) return say(t('Someone else took it'))
-      award(won.map((i) => floats[i]))
+      award(
+        won.map((i) => floats[i]),
+        '',
+        true,
+      )
     })
-  } else award(haul)
+  } else award(haul, '', true)
 }
-function award(haul, prefix = '') {
+function award(haul, prefix = '', hook = false) {
   const rewards = [
-    [0, 2, 1, 0, 1, 1, 1, 0],
+    [0, 2, 1, 0, 1, 0, 0, 0],
     [0, 2],
     [0, 0, 1, 0, 0, 0, 1],
     [0, 0, 0, 3],
@@ -565,6 +619,7 @@ function award(haul, prefix = '') {
   let gain = 0
   const items = [],
     totals = Array(icons.length).fill(0)
+  if (hook) totals[1] += bonusWood(pets, haul.length)
   for (const f of haul) {
     gain += [10, 3, 3, 2, 15][f.type]
     rewards[f.type].forEach((n, i) => (totals[i] += n))
@@ -780,7 +835,55 @@ const shark = createShark(scene)
 let swimming = false,
   armoured = false,
   bagOrigin = 'play'
+$('#hatchery').onclick = (event) => {
+  const button = event.target.closest('button[data-feed]')
+  if (!button || mode !== 'bag') return
+  const i = Number(button.dataset.feed)
+  if (!feed(pets, i, bag)) return
+  tone(pets[i] === 2 ? 990 : 530)
+  inventory()
+}
 function showInventory() {
+  $('#hatchery').innerHTML =
+    '<strong>🥚 ' +
+    t('Island eggs') +
+    '</strong>' +
+    species
+      .map(([icon, name, ability], i) => {
+        const n = pets[i]
+        const hint =
+          n < 0 ? t(['Sun Cay', 'Pearl Bay', 'Coral Key'][i]) : t(ability)
+        const action =
+          n < 0
+            ? '🔒'
+            : n === 2
+              ? '✨ ' + t('Hatched')
+              : '<button data-feed="' +
+                i +
+                '" ' +
+                (bag[5] || bag[13] ? '' : 'disabled') +
+                '>' +
+                t('Feed') +
+                ' ' +
+                n +
+                '/2</button>'
+        return (
+          '<div><span>' +
+          icon +
+          '</span><div>' +
+          t(name) +
+          '<small>' +
+          hint +
+          '</small></div>' +
+          action +
+          '</div>'
+        )
+      })
+      .join('') +
+    '<small>' +
+    t('Each feed uses 1 food or 1 cooked fish.') +
+    '</small>'
+
   const items = [...names, 'Rope', 'Raw fish', 'Fishing rod']
   const pictures = [...icons, '🪢', '🐟', '🎣']
   $('#supplies').innerHTML = items
@@ -899,6 +1002,7 @@ function climb() {
   say(t('Back on board'))
 }
 
+let trip
 let buildingTab = false
 for (const el of document.querySelectorAll('#craftTabs button'))
   el.onclick = () => {
@@ -932,11 +1036,13 @@ function renderCraft() {
     )
     .map((r) => {
       const owned =
-        r.id === 'sword'
-          ? bag[14]
-          : r.id === 'armour'
-            ? bag[12]
-            : r.id === 'rod' && bag[11]
+        r.id === 'boat'
+          ? bag[15]
+          : r.id === 'sword'
+            ? bag[14]
+            : r.id === 'armour'
+              ? bag[12]
+              : r.id === 'rod' && bag[11]
       const enabled = canMake(bag, r) || owned
       const cost = Object.entries(r.cost)
         .map(
@@ -945,15 +1051,17 @@ function renderCraft() {
         )
         .join(' + ')
       const label =
-        r.id === 'armour' && owned
-          ? 'Inventory'
-          : owned
-            ? 'Equip'
-            : !enabled
-              ? 'Need items'
-              : !['rope', 'rod', 'sword'].includes(r.id)
-                ? 'Place'
-                : 'Craft'
+        r.id === 'boat' && owned
+          ? 'Set sail'
+          : r.id === 'armour' && owned
+            ? 'Inventory'
+            : owned
+              ? 'Equip'
+              : !enabled
+                ? 'Need items'
+                : !['rope', 'rod', 'sword', 'boat'].includes(r.id)
+                  ? 'Place'
+                  : 'Craft'
       return `<button data-id="${r.id}" ${enabled ? '' : 'disabled'}><span class="symbol">${r.icon}</span><span>${t(r.name)}<small>${owned ? t('Crafted') : cost}</small><small>${recipeDetail(r)}</small></span><em>${t(label)}</em></button>`
     })
     .join('')
@@ -985,6 +1093,26 @@ $('#recipes').onclick = (e) => {
   const button = e.target.closest('button')
   if (!button || button.disabled) return
   const r = recipes.find((item) => item.id === button.dataset.id)
+  if (r.id === 'boat') {
+    if (!bag[15] && !spend(bag, r)) return
+    inventory()
+    $('#craft').close()
+    mode = 'voyage'
+    $('#hud').hidden = true
+    trip ??= expedition(scene, backdrop, renderer, ocean, () => {
+      avatar.dress()
+      mode = 'play'
+      $('#hud').hidden = false
+      autosave()
+      lockMouse()
+    })
+    trip.start(armoured, (i) => {
+      if (!discover(pets, i)) return ''
+      autosave()
+      return '🥚 ' + t(species[i][1]) + ' • ' + t('Feed in bag')
+    })
+    return
+  }
   if (r.id === 'sword') {
     if (!bag[14] && !spend(bag, r)) return
     closeCraft()
@@ -1581,6 +1709,7 @@ function reset() {
   cables.length = 0
   stats = [100, 83, 78, 100]
   const startingStock = 10
+  pets = restorePets()
   bag = Array(14).fill(startingStock)
   bag[13] = 0
   bag[12] = 0
@@ -1715,6 +1844,7 @@ function line(dt) {
   cord.quaternion.setFromUnitVectors(up, delta.normalize())
 }
 function bite(loss, crew = false) {
+  if (!crew) loss = sharkLoss(pets, loss)
   stats[0] = Math.max(0, stats[0] - loss)
   say(
     t(
@@ -1818,7 +1948,11 @@ function move(dt) {
       charge: state === 'charging' ? charge : 0,
       bite: castFish?.biting,
     })
-  stats[3] = T.MathUtils.clamp(stats[3] + dt * (sprint ? -19 : 12), 0, 100)
+  stats[3] = T.MathUtils.clamp(
+    stats[3] + dt * (sprint ? -19 : recovery(pets)),
+    0,
+    100,
+  )
   stats[1] = Math.max(0, stats[1] - (dt * 0.17) / (1 + 0.1 * (level - 1)))
   stats[2] = Math.max(0, stats[2] - dt * (sprint ? 0.46 : 0.245))
   if (!stats[1] || !stats[2]) stats[0] = Math.max(0, stats[0] - dt * 3)
@@ -2277,6 +2411,7 @@ window.onkeydown = (e) => {
     if (mode === 'play' || mode === 'pause') return openBag()
   }
   if (mode === 'chest' && e.code === 'KeyE' && !e.repeat) return closeChest()
+  if (mode === 'voyage' && e.code === 'Escape') return trip.leave()
   if (mode === 'craft' && e.code === 'KeyC' && !e.repeat) return closeCraft()
   if (mode !== 'play') return
   if (e.code === 'Escape') return pause()
@@ -2418,6 +2553,7 @@ function pose() {
     pitch: live ? pitch : 0,
     name: $('#nameTag').textContent,
     look: appearance(),
+    petMask: live ? petMask(pets) : 0,
     hp: live ? stats[0] : 100,
     armour: armoured,
     swimming,

@@ -21,6 +21,7 @@ export function writeSolo(
     level,
     coins,
     bag,
+    pets,
     stats,
     armoured,
     position,
@@ -78,6 +79,7 @@ export function writeSolo(
         level,
         coins,
         bag,
+        pets,
         stats,
         armoured,
         x,
@@ -194,7 +196,10 @@ function validPlayer(save) {
     !Array.isArray(save.bag) ||
     !(
       save.bag.length === 14 ||
-      (save.bag.length === 15 && save.bag[14] === 1)
+      (save.bag.length === 15 && save.bag[14] === 1) ||
+      (save.bag.length === 16 &&
+        [0, 1].includes(save.bag[14]) &&
+        save.bag[15] === 1)
     ) ||
     !save.bag.every((n, i) => (i === 0 || i === 8 ? n === null : count(n)))
   )
@@ -208,12 +213,12 @@ function validPlayer(save) {
 
   return true
 }
-export function writePlayer(slot, code, { coins, bag, stats, armoured }) {
+export function writePlayer(slot, code, { coins, bag, pets, stats, armoured }) {
   try {
     if (!code || readRoom(slot)?.code !== code) return false
     localStorage.setItem(
       key('sailor', slot),
-      JSON.stringify({ code, coins, bag, stats, armoured }),
+      JSON.stringify({ code, coins, bag, pets, stats, armoured }),
     )
     return true
   } catch {

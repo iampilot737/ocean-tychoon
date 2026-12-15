@@ -93,10 +93,18 @@ export const recipes = [
     detail:
       'Friendly fire • Hit a nearby crewmate for 20 HP. Armour halves damage.',
   },
+  {
+    id: 'boat',
+    name: 'Treasure boat',
+    icon: '⛵',
+    cost: { 1: 20, 4: 10 },
+    detail: 'Reusable boat for island treasure hunts.',
+  },
 ]
 
 export function canMake(bag, recipe) {
   return (
+    !(recipe.id === 'boat' && bag[15]) &&
     !(recipe.id === 'armour' && bag[12]) &&
     !(recipe.id === 'sword' && bag[14]) &&
     !(recipe.id === 'rod' && bag[11]) &&
@@ -107,6 +115,10 @@ export function canMake(bag, recipe) {
 export function spend(bag, recipe) {
   if (!canMake(bag, recipe)) return false
   for (const [slot, n] of Object.entries(recipe.cost)) bag[slot] -= n
+  if (recipe.id === 'boat') {
+    bag[14] ??= 0
+    bag[15] = 1
+  }
   if (recipe.id === 'rope') bag[9]++
   if (recipe.id === 'sword') bag[14] = 1
   if (recipe.id === 'rod') bag[11] = 1

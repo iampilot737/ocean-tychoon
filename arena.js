@@ -388,7 +388,13 @@ export function arena({
     for (const [item, [w, s]] of Object.entries(costs))
       $('#buy' + item).disabled =
         p.wood < w || p.scrap < s || (item !== 'arrows' && p[item] === 2)
-    ocean(time, preferences.quality, mobile ? 0.75 : 1)
+    ocean(
+      time,
+      preferences.quality,
+      mobile ? 0.75 : 1,
+      elapsed,
+      camera.position,
+    )
     renderer.render(scene, camera)
   }
   return {

@@ -320,6 +320,110 @@
     "营火",
     "Unggun api"
   ],
+  "Treasure boat": [
+    "寻宝船",
+    "Bot harta karun"
+  ],
+  "Reusable boat for island treasure hunts.": [
+    "可重复使用，前往岛屿寻宝。",
+    "Bot boleh digunakan semula untuk mencari harta di pulau."
+  ],
+  "Sun crown": [
+    "太阳王冠",
+    "Mahkota suria"
+  ],
+  "Pearl circlet": [
+    "珍珠头环",
+    "Tiara mutiara"
+  ],
+  "Coral horns": [
+    "珊瑚角",
+    "Tanduk karang"
+  ],
+  "Choose an island": [
+    "选择岛屿",
+    "Pilih pulau"
+  ],
+  "Sun Cay": [
+    "太阳岛",
+    "Pulau Suria"
+  ],
+  "Pearl Bay": [
+    "珍珠湾",
+    "Teluk Mutiara"
+  ],
+  "Coral Key": [
+    "珊瑚岛",
+    "Pulau Karang"
+  ],
+  "Return to raft": [
+    "返回木筏",
+    "Kembali ke rakit"
+  ],
+  "Dig for treasure": [
+    "挖掘宝藏",
+    "Gali harta karun"
+  ],
+  "Try another spot": [
+    "试试别处",
+    "Cuba tempat lain"
+  ],
+  "Sailing…": [
+    "航行中…",
+    "Sedang berlayar…"
+  ],
+  "Islands": [
+    "岛屿",
+    "Pulau"
+  ],
+  "Equipped": [
+    "已装备",
+    "Dipakai"
+  ],
+  "Dolphin": [
+    "海豚",
+    "Lumba-lumba"
+  ],
+  "Turtle": [
+    "海龟",
+    "Penyu"
+  ],
+  "Penguin": [
+    "企鹅",
+    "Penguin laut"
+  ],
+  "+1 wood per successful hook haul": [
+    "每次成功钩取额外获得1木材",
+    "+1 kayu setiap tarikan berjaya"
+  ],
+  "30% less shark damage": [
+    "鲨鱼伤害降低30%",
+    "Kerosakan jerung berkurang 30%"
+  ],
+  "50% faster stamina recovery": [
+    "体力恢复加快50%",
+    "Stamina pulih 50% lebih cepat"
+  ],
+  "Feed in bag": [
+    "在背包中喂食",
+    "Beri makan dalam beg"
+  ],
+  "Island eggs": [
+    "海岛宠物蛋",
+    "Telur pulau"
+  ],
+  "Hatched": [
+    "已孵化",
+    "Menetas"
+  ],
+  "Feed": [
+    "喂食",
+    "Beri makan"
+  ],
+  "Each feed uses 1 food or 1 cooked fish.": [
+    "每次喂食消耗1份食物或1条熟鱼。",
+    "Setiap suapan menggunakan 1 makanan atau 1 ikan masak."
+  ],
   "Water purifier": [
     "净水器",
     "Penapis air"
