@@ -133,7 +133,9 @@ export function environment(scene, mobile = false) {
   m.uniforms.size.value = 10
   m.uniforms.climate = climate
   m.vertexShader = 'uniform vec4 climate;\n' + m.vertexShader
-  m.fragmentShader = 'uniform vec4 climate;\n' + m.fragmentShader
+  m.uniforms.skyOnly = { value: false }
+  m.fragmentShader =
+    'uniform bool skyOnly; uniform vec4 climate;\n' + m.fragmentShader
   m.vertexShader = m.vertexShader
     .replace(
       'mirrorCoord = modelMatrix * vec4( position, 1.0 );',
@@ -145,6 +147,15 @@ export function environment(scene, mobile = false) {
     )
     .replace('modelViewMatrix * vec4( position', 'modelViewMatrix * vec4( p')
   m.fragmentShader = m.fragmentShader
+    .replace(
+      'vec3 reflectionSample = vec3(',
+      `
+      vec3 horizon = mix(vec3(.045,.095,.21),vec3(.6,.86,1.),climate.x);
+      horizon = mix(horizon,vec3(.83,.4,.24),climate.y);
+      horizon *= 1. - .68*climate.z;
+      float slope = clamp(reflect(-eyeDirection,surfaceNormal).y,0.,1.);
+      vec3 reflectionSample = skyOnly ? horizon * (1.-.68*slope) : vec3(`,
+    )
     .replace('1.5, 1.0, 1.5', '1.05, 1.0, 1.05')
     .replace(
       'vec3 outgoingLight = albedo;',
@@ -164,6 +175,12 @@ export function environment(scene, mobile = false) {
     interval = 0,
     previousCamera = null
   sea.onBeforeRender = function (renderer, world, camera) {
+    // Water normally updates eye only during a full reflection pass.
+    m.uniforms.eye.value.setFromMatrixPosition(camera.matrixWorld)
+    if (m.uniforms.skyOnly.value) {
+      previousCamera = null
+      return
+    }
     if (camera === previousCamera && time.value < nextReflection) return
     previousCamera = camera
     nextReflection = time.value + interval
@@ -205,14 +222,10 @@ export function environment(scene, mobile = false) {
     rain.visible = storm > 0 && !!eye
     if (rain.visible) rain.position.copy(eye)
 
+    m.uniforms.skyOnly.value =
+      quality === 'performance' || (quality === 'auto' && scale < 1 && !mobile)
     interval =
-      quality === 'high'
-        ? 0
-        : quality === 'performance' || scale < 1
-          ? 1 / 12
-          : mobile
-            ? 1 / 18
-            : 1 / 30
+      quality === 'high' ? 0 : scale < 1 ? 1 / 12 : mobile ? 1 / 18 : 1 / 30
     time.value = t
     m.uniforms.time.value = t
   }

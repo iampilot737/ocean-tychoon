@@ -53,5 +53,6 @@ export function turnCamera(settings, yaw, pitch, dx, dy, speed) {
 export function resolution(quality, deviceRatio, mobile, autoScale) {
   if (quality === 'performance') return Math.min(deviceRatio, 1) * 0.8
   if (quality === 'high') return Math.min(deviceRatio, mobile ? 1.5 : 2)
+  if (!mobile && autoScale < 1) return Math.min(deviceRatio, 1) * autoScale
   return Math.min(deviceRatio, mobile ? 1.15 : 1.5) * autoScale
 }

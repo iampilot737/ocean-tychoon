@@ -58,3 +58,9 @@ test('performance and high quality use different resolutions and automatic adapt
   assert.equal(resolution('high', 2, false, 0.7), 2)
   assert.equal(resolution('auto', 1, false, 0.7), 0.7)
 })
+
+test('automatic desktop fallback avoids oversampling on high DPI screens', () => {
+  assert.equal(resolution('auto', 2, false, 1), 1.5)
+  assert.equal(resolution('auto', 2, false, 0.8), 0.8)
+  assert.equal(resolution('auto', 2, false, 0.62), 0.62)
+})
