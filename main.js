@@ -286,10 +286,19 @@ function frame(now) {
     return
   }
   if (live && signal === 'expired' && mode === 'play') pause()
-  if (mode === 'play' && scale === 1 && preferences.quality === 'auto') {
-    slow = Math.max(0, slow + (elapsed > 0.035 ? 1 : -0.45))
+  if (
+    mode === 'play' &&
+    scale > (mobile ? 0.75 : 0.62) &&
+    preferences.quality === 'auto' &&
+    !document.hidden
+  ) {
+    slow = Math.max(
+      0,
+      slow + (elapsed > (mobile || scale < 1 ? 0.035 : 0.026) ? 1 : -0.65),
+    )
     if (slow >= 10) {
-      scale = mobile ? 0.75 : 0.7
+      slow = 0
+      scale = mobile ? 0.75 : scale === 1 ? 0.8 : 0.62
       resize()
     }
   }
