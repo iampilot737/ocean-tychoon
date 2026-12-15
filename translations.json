@@ -1,4 +1,17 @@
 {
+  "Multiplayer database is not configured": [
+    "多人游戏数据库尚未配置",
+    "Pangkalan data berbilang pemain belum disediakan"
+  ],
+  "Room service unavailable": [
+    "房间服务暂不可用",
+    "Perkhidmatan bilik tidak tersedia"
+  ],
+  "Multiplayer needs an internet connection": [
+    "多人游戏需要网络连接",
+    "Berbilang pemain memerlukan sambungan Internet"
+  ],
+  "Install Game": ["安装游戏", "Pasang Permainan"],
   "Name": [
     "名字",
     "Nama"

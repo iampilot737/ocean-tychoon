@@ -1,3 +1,4 @@
+import './pwa.js'
 import { arena } from './arena.js'
 import { swim, canFetch } from './dolphin.js'
 import {
@@ -2597,6 +2598,14 @@ async function enterRoom(op, slot = null, battle = false) {
   try {
     const locker = slots.map(readRoom).find((r) => r?.code === code)?.locker
     const data = await send({ op, code, persistent: !battle, locker, battle })
+    if (data.error === 'setup' || data.error === 'offline') {
+      message.textContent = t(
+        data.error === 'setup'
+          ? 'Multiplayer database is not configured'
+          : 'Room service unavailable',
+      )
+      return
+    }
     if (data.error) {
       message.textContent = t(
         data.error === 'started'
@@ -2624,7 +2633,11 @@ async function enterRoom(op, slot = null, battle = false) {
     $('#copyHint').textContent = t('Click to copy')
     online.scrollTop = 0
   } catch {
-    message.textContent = t('Connection failed • Try again')
+    message.textContent = t(
+      window.navigator.onLine === false
+        ? 'Multiplayer needs an internet connection'
+        : 'Connection failed • Try again',
+    )
   } finally {
     for (const b of online.querySelectorAll('button')) b.disabled = false
     if (connection) $('#sail').focus({ preventScroll: true })

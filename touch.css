@@ -505,3 +505,13 @@
     top: calc(var(--top) + 158px);
   }
 }
+
+@media (orientation: portrait) {
+  .touch:not(.paused) #menu:has(#installGame:not([hidden])) {
+    top: 50%;
+    max-height: calc(100dvh - 140px);
+  }
+}
+@media (display-mode: fullscreen), (display-mode: standalone) {
+  body.touch { overscroll-behavior: none }
+}
