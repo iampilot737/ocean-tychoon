@@ -200,6 +200,7 @@ test('removing a multiplayer save clears only that slot and rejects stale confir
 
 test('boat ownership survives solo and multiplayer saves with or without a sword', () => {
   store.clear()
+  rememberRoom({code:'AAA222',tiles:[],level:1},1)
   for (const sword of [0, 1]) {
     const state = run()
     state.bag.push(sword, 1)

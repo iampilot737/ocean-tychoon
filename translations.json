@@ -1,64 +1,4 @@
 {
-  "Treasure boat": [
-    "寻宝船",
-    "Bot harta karun"
-  ],
-  "Reusable boat for island treasure hunts.": [
-    "可重复使用，前往岛屿寻宝。",
-    "Bot boleh digunakan semula untuk mencari harta di pulau."
-  ],
-  "Sun crown": [
-    "太阳王冠",
-    "Mahkota suria"
-  ],
-  "Pearl circlet": [
-    "珍珠头环",
-    "Tiara mutiara"
-  ],
-  "Coral horns": [
-    "珊瑚角",
-    "Tanduk karang"
-  ],
-  "Choose an island": [
-    "选择岛屿",
-    "Pilih pulau"
-  ],
-  "Sun Cay": [
-    "太阳岛",
-    "Pulau Suria"
-  ],
-  "Pearl Bay": [
-    "珍珠湾",
-    "Teluk Mutiara"
-  ],
-  "Coral Key": [
-    "珊瑚岛",
-    "Pulau Karang"
-  ],
-  "Return to raft": [
-    "返回木筏",
-    "Kembali ke rakit"
-  ],
-  "Dig for treasure": [
-    "挖掘宝藏",
-    "Gali harta karun"
-  ],
-  "Try another spot": [
-    "试试别处",
-    "Cuba tempat lain"
-  ],
-  "Sailing…": [
-    "航行中…",
-    "Sedang berlayar…"
-  ],
-  "Islands": [
-    "岛屿",
-    "Pulau"
-  ],
-  "Equipped": [
-    "已装备",
-    "Dipakai"
-  ],
   "Name": [
     "名字",
     "Nama"
@@ -366,6 +306,66 @@
   "Campfire": [
     "营火",
     "Unggun api"
+  ],
+  "Treasure boat": [
+    "寻宝船",
+    "Bot harta karun"
+  ],
+  "Reusable boat for island treasure hunts.": [
+    "可重复使用，前往岛屿寻宝。",
+    "Bot boleh digunakan semula untuk mencari harta di pulau."
+  ],
+  "Sun crown": [
+    "太阳王冠",
+    "Mahkota suria"
+  ],
+  "Pearl circlet": [
+    "珍珠头环",
+    "Tiara mutiara"
+  ],
+  "Coral horns": [
+    "珊瑚角",
+    "Tanduk karang"
+  ],
+  "Choose an island": [
+    "选择岛屿",
+    "Pilih pulau"
+  ],
+  "Sun Cay": [
+    "太阳岛",
+    "Pulau Suria"
+  ],
+  "Pearl Bay": [
+    "珍珠湾",
+    "Teluk Mutiara"
+  ],
+  "Coral Key": [
+    "珊瑚岛",
+    "Pulau Karang"
+  ],
+  "Return to raft": [
+    "返回木筏",
+    "Kembali ke rakit"
+  ],
+  "Dig for treasure": [
+    "挖掘宝藏",
+    "Gali harta karun"
+  ],
+  "Try another spot": [
+    "试试别处",
+    "Cuba tempat lain"
+  ],
+  "Sailing…": [
+    "航行中…",
+    "Sedang berlayar…"
+  ],
+  "Islands": [
+    "岛屿",
+    "Pulau"
+  ],
+  "Equipped": [
+    "已装备",
+    "Dipakai"
   ],
   "Water purifier": [
     "净水器",
