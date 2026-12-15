@@ -1030,7 +1030,7 @@ function renderCraft() {
     .filter(
       (r) =>
         buildingTab ===
-        ['beam', 'stairs', 'floor', 'door', 'chest', 'zip', 'net'].includes(
+        ['beam', 'stairs', 'floor', 'door', 'window', 'chest', 'zip', 'net'].includes(
           r.id,
         ),
     )
@@ -1169,7 +1169,7 @@ function removeTarget() {
       deckOf(s) * height +
       (s.id === 'floor'
         ? height
-        : s.id === 'stairs' || s.id === 'beam'
+        : s.id === 'stairs' || s.id === 'beam' || s.id === 'window'
           ? height / 2
           : 0.6)
     const targets = [{ x: s.x, z: s.z, y: centre }]
@@ -1229,8 +1229,8 @@ function invalidTarget() {
   if (id === 'net') return t('Aim at a free outer edge')
   if (id === 'stairs' && standingDeck(elevation) > 0)
     return t('Face two clear tiles to add stairs and a landing.')
-  if (id === 'stairs') return t('Start with a beam • Leave space beside it')
-  if (id === 'floor') return t('Aim beside a landing to extend this floor')
+  if (id === 'stairs') return t('Place stairs beside a raised tile')
+  if (id === 'floor') return t('Aim above the raft or beside a floor tile')
   return t('Face a free tile • Right click to cancel')
 }
 function positionBuild(model, piece) {
@@ -1265,7 +1265,7 @@ function placementPreview() {
     if (!deck && props.some(([a, b, r]) => Math.hypot(x - a, z - b) < r + 0.5))
       continue
     const rotation =
-      id === 'door'
+      id === 'door' || id === 'window'
         ? (Math.round(yaw / (Math.PI / 2)) * Math.PI) / 2
         : ['beam', 'floor', 'zip'].includes(id)
           ? 0
@@ -1431,6 +1431,7 @@ function nearby() {
   for (const s of stations) {
     if (
       floorPiece(s) ||
+      s.id === 'window' ||
       s.id === 'stairs' ||
       deckOf(s) !== standingDeck(elevation)
     )

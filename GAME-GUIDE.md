@@ -36,18 +36,19 @@ Turn your phone sideways for more space. Drag the left joystick to walk or swim 
 
 Press **C** or tap the craft hammer, then choose **Building**. Face the tile you want. Left-click or tap **Place** to build, or right-click or tap **Cancel** to keep your materials. To use something, face it and press **E** or use the on-screen action button.
 
-**To build higher**, place a support beam and snap stairs beside it. Walk up to the landing. Face two clear spaces over your raft, then choose **Stairs** again. The first space holds the next flight and the second holds its landing, marked by a green ring. Turn a corner on each landing to wind the stairs around a small raft. Repeat to add more floors. Remove the highest flight first if you want to take the stairs down.
+**To build higher**, place an upper floor over the raft and snap stairs beside it. Support beams are optional. Walk up to the landing. Face two clear spaces over your raft, then choose **Stairs** again. The first space holds the next flight and the second holds its landing, marked by a green ring. Turn a corner on each landing to wind the stairs around a small raft. Repeat to add more floors. Remove the highest flight first if you want to take the stairs down.
 
 | Piece | Cost | How to use it |
 | --- | --- | --- |
 | Support beam | 5 wood + 3 scrap | Includes a walkable landing. Leave an adjacent foundation free for stairs. |
 | Stairs | 5 wood | Climb from the low end. Each extra flight includes a landing or connects to an existing one. |
-| Upper floor | 3 wood | Extend a landing by one tile. On an upper floor, the new tile is level with your feet. |
+| Upper floor | 3 wood | Build above the raft without a beam. Extend higher decks from any adjacent floor tile or landing. On an upper floor, the new tile is level with your feet. |
 | Storage chest | 3 wood + 3 scrap | Choose **Store** or **Take** for one item, or tick **Move whole stack** first. The entire crew can use the chest. |
+| Window | 3 wood + 2 plastic | Face the view to place a transparent framed window on any deck. |
 | Door | 3 wood + 3 scrap | Face the direction you want to walk through it when placing. Open and close it from either side. |
 | Zipline post | 3 wood + 3 rope | Place two posts to link them. Ride from either end. Each new pair makes another line. |
 
-Walk upstairs to place a chest, door, zipline post, fire or purifier on the upper floor. Buildings, doors, cables and chest contents stay with the raft when you leave.
+Walk upstairs to place a chest, door, window, zipline post, fire or purifier on the upper floor. Buildings, doors, cables and chest contents stay with the raft when you leave.
 
 ### Zombie raids
 

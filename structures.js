@@ -79,11 +79,14 @@ export function canPlace(all, piece) {
   if (id === 'floor')
     return (
       roomForFloor(all, x, z, deck) &&
-      all.some((s) => {
-        if (deckOf(s) !== deck || (s.id !== 'beam' && !s.landing)) return false
-        const top = landingOf(s)
-        return top && adjacent(top, x, z)
-      })
+      // The raft grid supports the first raised deck. Higher decks can
+      // grow from any neighboring tile at the same height.
+      (deck === 0 ||
+        all.some((s) => {
+          if (deckOf(s) !== deck) return false
+          const top = landingOf(s)
+          return top && adjacent(top, x, z)
+        }))
     )
   if (id === 'stairs') {
     if (
@@ -112,12 +115,12 @@ export function canPlace(all, piece) {
   }
   if (deck && !hasFloor(all, x, z, deck)) return false
   if (id === 'beam') return !here.length && !hasFloor(all, x, z, deck + 1)
-  if (!['chest', 'door', 'zip', 'fire', 'water'].includes(id)) return false
+  if (!['chest', 'door', 'window', 'zip', 'fire', 'water'].includes(id)) return false
   if (id === 'zip' && hasFloor(all, x, z, deck + 1)) return false
   return !here.some((s) => s.id !== 'floor')
 }
 
-// On the raft, keep snapping to a beam. Higher up, face away from the
+// On the raft, keep snapping to a raised tile. Higher up, face away from the
 // current landing to add a flight, supplying the far landing if needed.
 export function planStairs(all, grid, x, z, yaw, deck) {
   if (!grid.covers(x, z)) return null
@@ -169,12 +172,12 @@ export function obstructed(s, x, z, feet) {
     return false
   if (s.id === 'stairs')
     return covers(s, x, z) && stepHeight(s, x, z) > feet + 0.5
-  if (s.id === 'door') {
+  if (s.id === 'door' || s.id === 'window') {
     const across = Math.abs(
       dx * Math.cos(s.rotation) - dz * Math.sin(s.rotation),
     )
     const side = Math.abs(dx * Math.sin(s.rotation) + dz * Math.cos(s.rotation))
-    return side < 0.24 && across < 1.04 && (!s.open || across > 0.68)
+    return side < 0.24 && across < 1.04 && (s.id === 'window' || !s.open || across > 0.68)
   }
   if (s.id === 'zip') return Math.hypot(dx - 0.73, dz) < 0.26
   return Math.hypot(dx, dz) < 0.87
