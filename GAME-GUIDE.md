@@ -196,3 +196,11 @@ Each island chest also awards one egg per game. Open your bag with B or the back
 All three companions can swim alongside your raft at once. They stay with your personal save in solo or co-op. Battle Mode has no pet bonuses.
 
 In co-op, everyone sees your hatched companions swimming around the raft. The icons next to each sailor’s name show which pets belong to them. Their abilities only help their owner.
+
+## Optional room voice chat
+
+Select **Join voice** in the multiplayer lobby or during play and allow the microphone. Everyone who joins voice in that room can hear you, including players who arrive later. Use headphones if you hear an echo. The room server exchanges connection details. Voice audio travels over WebRTC and the game does not record it. Direct connections can expose your network address to other participants.
+
+Press **M** to join, mute or unmute. **Shift + M** leaves voice. Touch players can use the on-screen buttons. Pausing alone keeps voice active. Switching tabs mutes your microphone. **Settings → Microphone volume** adjusts how loud you sound to others from 0 to 150%. Leave voice to release microphone access.
+
+Installed apps use the same microphone permission as the website on supported devices. If permission is blocked, check your system and browser permissions. Some networks block direct calls. No TURN relay is configured. You can still play if voice cannot connect.

@@ -1,3 +1,4 @@
+import { createVoice } from './voice.js'
 import { frameCounter } from './fps.js'
 import './pwa.js'
 import { arena } from './arena.js'
@@ -98,6 +99,7 @@ import {
 } from './models'
 const $ = (s) => document.querySelector(s)
 const preferences = loadSettings()
+const voice = createVoice(preferences, () => connection?.refresh())
 const mobile = !!(
   window.matchMedia?.('(pointer: coarse)').matches ||
   (window.navigator.maxTouchPoints > 0 &&
@@ -280,7 +282,8 @@ document.addEventListener('visibilitychange', () => updateFPS(0, false))
 function frame(now) {
   updateFPS(
     now,
-    preferences.fps && !document.hidden &&
+    preferences.fps &&
+      !document.hidden &&
       (mode === 'play' || mode === 'voyage' || !!match),
   )
   const elapsed = (now - last) / 1000
@@ -1047,9 +1050,16 @@ function renderCraft() {
     .filter(
       (r) =>
         buildingTab ===
-        ['beam', 'stairs', 'floor', 'door', 'window', 'chest', 'zip', 'net'].includes(
-          r.id,
-        ),
+        [
+          'beam',
+          'stairs',
+          'floor',
+          'door',
+          'window',
+          'chest',
+          'zip',
+          'net',
+        ].includes(r.id),
     )
     .map((r) => {
       const owned =
@@ -2083,6 +2093,7 @@ function showPreferences() {
   $('#preferences').classList.toggle('muted', !preferences.sound)
 }
 function applyPreferences(graphics) {
+  voice.volume()
   $('#settingsWarning').hidden = saveSettings(preferences)
   showPreferences()
   syncSpeaker()
@@ -2703,6 +2714,7 @@ function roomText() {
   $('#copyInvite').disabled = $('#pauseInvite').disabled = signal === 'expired'
 }
 function startBattle() {
+  voice.play()
   mode = 'battle'
   online.close()
   for (const el of ['#menu', 'footer', 'nav', '#touchDeck']) $(el).hidden = true
@@ -2733,6 +2745,8 @@ function takeSnapshot(data) {
   applyWorld(data)
 }
 function statusChanged(status) {
+  if (status !== 'ok') voice.close()
+  if(status==='ok' && signal==='reconnecting')voice.reconnect()
   signal = status
   roomText()
   if (status === 'expired') {
@@ -2778,7 +2792,8 @@ async function enterRoom(op, slot = null, battle = false) {
       : rememberRoom(data.world, slot, data.locker)
     if (!roomSlot) message.textContent = t('Save this code to rejoin later')
     takeSnapshot(data)
-    connection = connect(data, pose, takeSnapshot, statusChanged)
+    voice.lobby()
+    connection = connect(data, pose, takeSnapshot, statusChanged, voice)
     if (roomSlot || data.world.battle) message.textContent = ''
     $('#copyCode').textContent = data.world.code
     $('#roomForm').hidden = true
@@ -2825,6 +2840,7 @@ $('#sail').onclick = () => {
     connection.action({ type: 'ready' }, () => roomText())
     return
   }
+  voice.play()
   live = true
   $('#crewBadge').hidden = false
   online.close()
@@ -2862,6 +2878,7 @@ window.addEventListener('pagehide', () => {
 })
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
+    voice.mute()
     if (mobile) pause()
     autosave()
   }

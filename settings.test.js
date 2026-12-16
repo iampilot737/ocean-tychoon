@@ -34,6 +34,7 @@ test('settings persist independently, reject invalid values and work without bro
     ...defaults,
     quality: 'high',
     fps: false,
+    microphone: 65,
     sound: false,
     music: 0,
     effects: 53,

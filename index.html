@@ -160,6 +160,10 @@
             step="1"
             data-unit="%"
         /></label>
+        <label class="settingRange">
+          <span data-text="Microphone volume"></span><output for="microphone"></output>
+          <input type="range" name="microphone" id="microphone" min="0" max="150" step="5" data-unit="%" />
+        </label>
         <label class="settingToggle"
           ><span data-text="Show FPS"></span
           ><input type="checkbox" name="fps"
@@ -319,6 +323,11 @@
         <button class="copyCode" id="copyCode"></button>
         <small id="copyHint" data-text="Click to copy"></small>
         <p id="crewCount"></p>
+        <div id="voiceBar" hidden>
+          <button id="micButton" type="button"></button>
+          <button id="voiceOff" type="button" hidden></button>
+          <small id="voiceState" role="status"></small>
+        </div>
         <button class="sunny" id="sail" data-text="Set sail"></button>
         <p id="lobbyHint" data-text="Friends can join while you play"></p>
       </div>

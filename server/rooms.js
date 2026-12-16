@@ -1,4 +1,5 @@
 import { visiblePets } from '../pets.js'
+import { syncVoice } from './voice.js'
 import { battleTick, battleAction, equip } from '../battle.js'
 import { swim, canFetch } from '../dolphin.js'
 import {
@@ -355,10 +356,11 @@ function reply(room, p, admit = false) {
   return {
     world,
     crew: crew.map(
-      ({ locker, token, result, seq, seen, wet, ...visible }) => visible,
+      ({ inbox, locker, token, result, seq, seen, wet, ...visible }) => visible,
     ),
     id: p.id,
     ...(admit ? { token: p.token, locker: p.locker } : {}),
+    signals: Object.values(p.inbox || {}),
     ack: p.seq,
     result: p.result,
   }
@@ -465,6 +467,7 @@ export async function handleRoom(db, input) {
       if (op === 'sync') readPose(p, pose, now)
       simulate(room, now)
     }
+    syncVoice(room, p, op === 'sync' ? input.voice : null, now)
     // A retried packet must return the original result without spending twice.
     if (op === 'sync' && command?.seq === p.seq + 1) {
       p.result = room.battle

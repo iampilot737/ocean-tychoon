@@ -1790,3 +1790,38 @@ svg.grilled {
   pointer-events: none;
   user-select: none;
 }
+
+#voiceBar {
+  color: #bdeaff;
+  text-align: center;
+  font-size: 14px;
+}
+#voiceBar button {
+  display: inline-block;
+  width: auto;
+  padding: 0 10px;
+  height: 40px;
+  margin: 3px;
+  background: #0a4365;
+  color: white;
+  border: 1px solid #82cce6;
+  font-size: 15px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+#voiceBar button.onAir { background: #006b56; border-color: #68ffd1; }
+#voiceBar #voiceState {display:block; font-size:12px; margin: 0;}
+body > #voiceBar {
+  position: fixed;
+  z-index: 81;
+  right: max(8px,env(safe-area-inset-right));
+  bottom: max(8px,env(safe-area-inset-bottom));
+  background: #042746e8;
+  border-radius: 14px;
+  padding: 2px 3px 4px;
+}
+body:not(.touch) > #voiceBar #micButton::after {content:'  [M]';}
+@media(max-width:900px), (max-height:530px){
+ body > #voiceBar button {font-size:12px; height:32px; padding:0 5px; margin:1px;}
+ body > #voiceBar {bottom: max(4px,env(safe-area-inset-bottom));}
+}

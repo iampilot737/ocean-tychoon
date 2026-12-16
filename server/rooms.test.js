@@ -199,7 +199,10 @@ test('upper and lower buildings sync, a contested chest pays once and a reopened
   const act = (a) => sync(host, { ...spot, ...a, seq: ++seq })
   const place = (id, opts = {}) => act({ type: 'place', id, ...opts })
   assert.equal((await place('floor', { x: -3 })).result, true)
-  assert.equal((await place('window', { x: -3, upper: true, rotation: 0 })).result, true)
+  assert.equal(
+    (await place('window', { x: -3, upper: true, rotation: 0 })).result,
+    true,
+  )
   assert.equal((await place('floor', { x: -3 })).result, false)
   assert.equal((await place('beam', { z: 3 })).result, true)
   assert.equal((await place('door')).result, true)
@@ -599,4 +602,38 @@ test('a crewmate sees new hatchlings and a replacement seat starts empty', async
   assert.equal(await see(), undefined)
   const next = await join()
   assert.equal(next.crew.find((p) => p.id === next.id).petMask, 0)
+})
+
+test('voice offers are private, acknowledged and cleared after leaving voice', async (t) => {
+  const { host, join, post, code } = await room(t)
+  const friend = await join(),
+    observer = await join()
+  const session = crypto.randomUUID(),
+    other = crypto.randomUUID()
+  const tick = (p, voice) => post({ op: 'sync', code, token: p.token, voice })
+  const signal = {
+    to: friend.id,
+    session: other,
+    sdp: 'v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n',
+  }
+  await tick(friend, { session: other })
+  await tick(host, { session, signal })
+  const outside = await tick(observer)
+  assert.equal(JSON.stringify(outside).includes('m=audio'), false)
+  const { signals } = await tick(friend, { session: other })
+  assert.equal(signals.length, 1)
+  assert.equal(signals[0].from, host.id)
+  assert.equal(signals[0].sdp, signal.sdp)
+  assert.deepEqual(
+    (await tick(friend, { session: other, received: [host.id] })).signals,
+    [],
+  )
+  await tick(host, { session, signal })
+  await tick(host)
+  assert.deepEqual((await tick(friend, { session: other })).signals, [])
+  await tick(host, {
+    session,
+    signal: { ...signal, sdp: signal.sdp + 'm=video 9\r\n' },
+  })
+  assert.deepEqual((await tick(friend, { session: other })).signals, [])
 })
