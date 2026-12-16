@@ -201,6 +201,8 @@ In co-op, everyone sees your hatched companions swimming around the raft. The ic
 
 Select **Join voice** in the multiplayer lobby or during play and allow the microphone. Everyone who joins voice in that room can hear you, including players who arrive later. Use headphones if you hear an echo. The room server exchanges connection details. Voice audio travels over WebRTC and the game does not record it. Direct connections can expose your network address to other participants.
 
+A green microphone beside a player's name shows who you can hear speaking in co-op and Battle Mode. In third person you can also see your own microphone above your character. The icon responds to audio volume, so loud background sounds may activate it.
+
 Press **K** to join, mute or unmute. **Shift + K** leaves voice. Touch players can use the on-screen buttons. Pausing alone keeps voice active. Switching tabs mutes your microphone. **Settings → Microphone volume** adjusts how loud you sound to others from 0 to 150%. Leave voice to release microphone access.
 
 Installed apps use the same microphone permission as the website on supported devices. If permission is blocked, check your system and browser permissions. Some networks block direct calls. No TURN relay is configured. You can still play if voice cannot connect.

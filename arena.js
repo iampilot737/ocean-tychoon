@@ -8,6 +8,7 @@ import { dashState } from './movement.js'
 
 const $ = (s) => document.querySelector(s)
 export function arena({
+  speaking,
   renderer,
   scene,
   ocean,
@@ -306,6 +307,7 @@ export function arena({
       v.project(camera)
       if (a.root.visible && v.z < 1 && v.z > 0) {
         a.tag.hidden = false
+        a.tag.classList.toggle('speaking', speaking(q.id))
         a.tag.style.left = 50 + v.x * 50 + '%'
         a.tag.style.top = 50 - v.y * 50 + '%'
         a.tag.textContent = (q.name || '#' + (q.slot + 1)) + '  ♥ ' + q.hp

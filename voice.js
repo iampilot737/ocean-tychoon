@@ -1,3 +1,4 @@
+import { speechMeter } from './speaking.js'
 import { t } from './language.js'
 
 export function createVoice(settings, refresh) {
@@ -11,6 +12,7 @@ export function createVoice(settings, refresh) {
     input,
     gain,
     output,
+    localMeter,
     muted = true,
     request = 0,
     waiting = false
@@ -62,11 +64,13 @@ export function createVoice(settings, refresh) {
     for (const stream of [input, output?.stream])
       stream?.getTracks().forEach((track) => track.stop())
     context?.close().catch(() => {})
+    localMeter = null
     input = gain = output = context = null
     paint()
   }
   function volume() {
     if (gain) gain.gain.value = settings.microphone / 100
+    if (!settings.microphone) localMeter?.(false)
   }
   function mute(value = true) {
     if (waiting && value) {
@@ -75,6 +79,7 @@ export function createVoice(settings, refresh) {
     }
     if (!input) return
     muted = value
+    if (muted) localMeter?.(false)
     for (const stream of [input, output.stream])
       stream.getAudioTracks()[0].enabled = !muted
     paint()
@@ -119,6 +124,7 @@ export function createVoice(settings, refresh) {
       volume()
       output = context.createMediaStreamDestination()
       context.createMediaStreamSource(input).connect(gain).connect(output)
+      localMeter = speechMeter(context, gain, input.getAudioTracks()[0])
       input.getAudioTracks()[0].onended = () => {
         if (token === request) {
           stop()
@@ -193,6 +199,7 @@ export function createVoice(settings, refresh) {
       peer.audio.play().catch(() => {})
       peer.source = context.createMediaStreamSource(stream)
       peer.source.connect(context.destination)
+      peer.meter = speechMeter(context, peer.source, e.track)
     }
     pc.addTrack(output.stream.getAudioTracks()[0], output.stream)
     if (ownId < id)
@@ -253,6 +260,12 @@ export function createVoice(settings, refresh) {
   })
   return {
     sync,
+    speaking(id) {
+      if (!session) return false
+      if (id === undefined) return localMeter(!muted && settings.microphone > 0)
+      const peer = peers.get(id)
+      return peer?.meter?.(peer.pc.connectionState === 'connected') ?? false
+    },
     volume,
     mute,
     packet: () =>

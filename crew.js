@@ -4,7 +4,7 @@ import { species } from './pets.js'
 import { makeHook, arrowView, petPod } from './models'
 import { t } from './language'
 const up = new T.Vector3(0, 1, 0)
-export function remotePlayers(scene, hud) {
+export function remotePlayers(scene, hud, speaking) {
   const sailors = new Map()
   function create(p) {
     const actor = player(scene)
@@ -105,6 +105,7 @@ export function remotePlayers(scene, hud) {
           Math.abs(anchor.z) > 1 ||
           Math.abs(anchor.x) > 1 ||
           Math.abs(anchor.y) > 1
+        tag.classList.toggle('speaking', !tag.hidden && speaking(p.id))
         tag.style.left = (anchor.x + 1) * 50 + '%'
         tag.style.top = (1 - anchor.y) * 50 + '%'
         cable.visible = !!p.line && actor.root.visible

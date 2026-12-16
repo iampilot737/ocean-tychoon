@@ -133,7 +133,7 @@ const chase = new T.PerspectiveCamera(62, 1, 0.04, 550)
 const avatar = player(scene)
 const cuff = gauntlet(camera)
 setupEditor(avatar)
-const remotes = remotePlayers(scene, $('#hud'))
+const remotes = remotePlayers(scene, $('#hud'), voice.speaking)
 const drawRaid = raidView(scene, mobile, tone)
 let raids = freshRaids(),
   raidDamage = 0,
@@ -173,7 +173,9 @@ function toggleView() {
 function drawWorld() {
   const follow = third && mode !== 'menu'
   const tag = $('#nameTag')
-  tag.hidden = !follow || !tag.textContent
+  const talking = follow && live && voice.speaking()
+  tag.classList.toggle('speaking', talking)
+  tag.hidden = !follow || (!tag.textContent && !talking)
   avatar.root.visible = follow
   camera.visible = !follow
   cuff.visible = mode !== 'menu' && armoured && !follow && !swimming
@@ -2803,6 +2805,7 @@ function startBattle() {
   renderer.shadowMap.autoUpdate = preferences.quality === 'high'
   renderer.shadowMap.needsUpdate = true
   match = arena({
+    speaking: voice.speaking,
     scene,
     renderer,
     ocean,
