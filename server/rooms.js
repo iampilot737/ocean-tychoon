@@ -426,7 +426,7 @@ export async function handleRoom(db, input) {
       }
       if (input.battle === true) {
         room.persistent = false
-        room.battle = { start: 0, until: Array(32).fill(0) }
+        room.battle = { round: 1, start: 0, until: Array(32).fill(0) }
         equip(p)
       }
       if (

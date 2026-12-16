@@ -16,6 +16,10 @@ export function salvage(i, t) {
   const r = i < 16 ? 15.3 : 4.45
   return { x: r * Math.sin(a), z: r * Math.cos(a) }
 }
+export const winsNeeded = 3
+const countdown = 3000
+const breakTime = 4000
+
 export function equip(p) {
   const [x, z] = raftCentres[p.slot]
   Object.assign(p, {
@@ -25,6 +29,15 @@ export function equip(p) {
     yaw: Math.atan2(x, z),
     pitch: 0,
     ready: false,
+    wins: p.wins ?? 0,
+    swimming: false,
+    shot: null,
+    dashId: 0,
+    dashCredit: 0,
+    dashReady: 0,
+    moved: 0,
+    fetchAt: 0,
+    attackAt: 0,
     armour: true,
     tool: 'bow',
     hp: 100,
@@ -42,15 +55,33 @@ function startIfReady(room) {
     room.crew.length >= 2 &&
     room.crew.every((q) => q.ready)
   )
-    room.battle.start = room.clock + 3000
+    room.battle.start = room.clock + countdown
 }
 export function battleTick(room, p, pose, now, readPose) {
   const b = room.battle
   room.clock = now
   startIfReady(room)
   if (b.finished) return
+  b.round ??= 1
+  if (b.start && room.crew.length < 2) {
+    // A forfeit cannot award the remaining player an entire tournament.
+    b.cancelled = true
+    b.finished = true
+    return
+  }
+  if (b.nextAt) {
+    if (now < b.nextAt) return
+    b.round++
+    b.start = now + countdown
+    b.nextAt = 0
+    b.winner = null
+    b.name = ''
+    b.until.fill(0)
+    for (const q of room.crew) equip(q)
+    return
+  }
   const playing = b.start && now >= b.start
-  if (pose && p.hp > 0) {
+  if (pose && (pose.round ?? 1) === b.round && p.hp > 0) {
     const { x, y, z, hp, yaw, pitch } = p
     readPose(p, pose, now)
     Object.assign(p, {
@@ -89,19 +120,23 @@ export function battleTick(room, p, pose, now, readPose) {
     }
     p.moved = now
   }
-  if (b.start) {
+  if (playing) {
     const left = room.crew.filter((q) => q.hp > 0)
     if (left.length <= 1) {
-      b.finished = true
-      b.winner = left[0]?.id || null
-      b.name = left[0]?.name || ''
+      const winner = left[0]
+      b.winner = winner?.id || null
+      b.name = winner ? winner.name || '#' + (winner.slot + 1) : ''
+      if (winner) winner.wins = (winner.wins ?? 0) + 1
+      if (winner?.wins >= winsNeeded) b.finished = true
+      else b.nextAt = now + breakTime
     }
   }
 }
 export function battleAction(room, p, a) {
   const b = room.battle,
     now = room.clock
-  if (b.finished || !p.hp) return false
+  if (b.finished || b.nextAt || !p.hp || (a.round ?? 1) !== b.round)
+    return false
   if (a.type === 'ready' && !b.start) {
     p.ready = true
     startIfReady(room)

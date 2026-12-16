@@ -3,7 +3,7 @@ import { raft, loot, makeBow, makeSword } from './models'
 import { player, gauntlet, appearance } from './avatar'
 import { turnCamera } from './settings'
 import { t } from './language'
-import { raftCentres, onRaft, salvage, costs } from './battle'
+import { raftCentres, onRaft, salvage, costs, winsNeeded } from './battle'
 import { dashState } from './movement.js'
 
 const $ = (s) => document.querySelector(s)
@@ -48,25 +48,58 @@ export function arena({
     jump = 0,
     stickX = 0,
     stickY = 0,
-    dead = false,
-    elapsed = 0,
+    round = get().world.battle.round,
+    blocked = true,
+    elapsed = -3,
     flash = 0,
     lastHP = 100,
     swing = 0
   const keys = new Set()
   const bag = $('#battleCraft')
   const note = $('#battleNote')
+  const scores = $('#battleScores')
+  const result = $('#battleResult')
+  let scoreKey
+  function showScores(crew) {
+    const key = JSON.stringify([
+      round,
+      ...crew.map((q) => [q.id, q.name, q.wins]),
+    ])
+    if (key === scoreKey) return
+    scoreKey = key
+    const title = document.createElement('strong')
+    title.textContent =
+      t('Round {0}', round) + '  •  ' + t('First to {0}', winsNeeded)
+    scores.replaceChildren(title)
+    for (const q of crew) {
+      const row = document.createElement('div')
+      const label = document.createElement('span')
+      label.textContent =
+        q.id === me.id ? t('You') : q.name || '#' + (q.slot + 1)
+      if (q.id === me.id) row.className = 'local'
+      row.append(label)
+      for (let i = 0; i < winsNeeded; i++) {
+        const dot = document.createElement('i')
+        if (i < q.wins) dot.className = 'won'
+        row.append(dot)
+      }
+      scores.append(row)
+    }
+  }
   function toast(msg) {
     note.textContent = msg
     flash = 1.4
   }
   function act(type, item) {
-    if (dead || get().world.battle.finished || elapsed < 0) return
+    if (blocked) return
     if (type === 'attack') {
       swing = 1
       tone(tool === 'bow' ? 490 : 180)
     }
-    connection.action({ type, item }, (result) => {
+    const sentRound = round
+    connection.action({ type, item, round }, (result) => {
+      const battle = get().world.battle
+      if (battle.round !== sentRound || battle.nextAt || battle.finished) return
       if (typeof result === 'number') {
         toast(t('Hit • −{0} HP', result))
         tone(900)
@@ -86,11 +119,9 @@ export function arena({
   const dash = dashState()
   const shift = new T.Vector3()
   function command(id) {
+    if (blocked) return
     if (id === 'dash') {
       if (
-        !dead &&
-        elapsed >= 0 &&
-        !get().world.battle.finished &&
         bag.hidden &&
         dash.start(
           stickX + keys.has('KeyD') - keys.has('KeyA'),
@@ -104,8 +135,8 @@ export function arena({
     if (id === 'bow' || id === 'sword') tool = id
     else if (id === 'menu') {
       bag.hidden = !bag.hidden
-      if (!bag.hidden) document.exitPointerLock?.()
-      else lock()
+      if (bag.hidden) captureMouse()
+      else releaseMouse()
     } else if (id === 'jump') {
       if (jump === 0) vy = 5.6
     } else act(id)
@@ -140,7 +171,35 @@ export function arena({
     KeyC: 'menu',
     Space: 'jump',
   }
+  // Keep the cursor hidden over the sea even if the lobby took too long
+  // for the browser to allow pointer lock from the Ready click.
+  let aiming = false
+  function captureMouse() {
+    if (mobile || !bag.hidden || get().world.battle.finished) return
+    aiming = true
+    canvas.style.cursor = 'none'
+    if (
+      !document.pointerLockElement &&
+      navigator.userActivation?.isActive !== false
+    )
+      lock()
+  }
+  function releaseMouse() {
+    aiming = false
+    canvas.style.cursor = ''
+    if (document.pointerLockElement === canvas) document.exitPointerLock()
+  }
+  document.addEventListener('pointerlockchange', () => {
+    if (!document.pointerLockElement) releaseMouse()
+    else if (!aiming) document.exitPointerLock()
+  })
+  captureMouse()
   window.onkeydown = (e) => {
+    if (e.code === 'Escape') {
+      if (!bag.hidden) command('menu')
+      else releaseMouse()
+      return
+    }
     keys.add(e.code)
     if (!e.repeat && bindings[e.code]) command(bindings[e.code])
   }
@@ -162,18 +221,19 @@ export function arena({
     pitch = v.pitch
   }
   window.onmousemove = (e) => {
-    if (!mobile && bag.hidden) turn(e.movementX, e.movementY)
+    if (aiming && !blocked) turn(e.movementX, e.movementY)
   }
   canvas.onmousedown = (e) => {
-    if (!mobile && bag.hidden) {
-      lock()
-      if (e.button === 0) act('attack')
+    if (!mobile && bag.hidden && !get().world.battle.finished) {
+      const resume = !aiming
+      if (!document.pointerLockElement) captureMouse()
+      if (!resume && e.button === 0) act('attack')
     }
   }
   canvas.style.touchAction = 'none'
   const touches = new Map()
   canvas.onpointerdown = (e) => {
-    if (!mobile) return
+    if (!mobile || blocked || !bag.hidden) return
     canvas.setPointerCapture(e.pointerId)
     touches.set(e.pointerId, {
       x: e.clientX,
@@ -183,7 +243,7 @@ export function arena({
   }
   canvas.onpointermove = (e) => {
     const q = touches.get(e.pointerId)
-    if (!q) return
+    if (!q || blocked || !bag.hidden) return
     const dx = e.clientX - q.x,
       dy = e.clientY - q.y
     if (q.move) {
@@ -209,29 +269,69 @@ export function arena({
     if (data !== previous) {
       previous = data
       received = performance.now()
+      if (round !== b.round) {
+        round = b.round
+        camera.position.set(p.x, p.y, p.z)
+        yaw = p.yaw
+        pitch = -0.05
+        tool = 'bow'
+        jump = vy = swing = flash = dashId = stickX = stickY = 0
+        lastHP = 100
+        dash.reset()
+        touches.clear()
+        keys.clear()
+        for (const q of crew) actors.get(q.id)?.pos.copy(q)
+      }
+      showScores(crew)
       if (Math.hypot(camera.position.x - p.x, camera.position.z - p.z) > 4)
         camera.position.set(p.x, p.y, p.z)
     }
     const now = world.clock + performance.now() - received
     elapsed = (now - b.start) / 1000
     const pos = camera.position
-    dead = p.hp <= 0
-    const done = dead || b.finished
-    if (done || elapsed < 0) {
-      $('#battleResult').hidden = false
-      $('#battleResult').textContent = b.finished
-        ? b.winner === p.id
-          ? '🏆 ' + t('You won!')
-          : t('Winner • {0}', b.name || '—')
-        : dead
-          ? t('Eliminated')
-          : Math.ceil(-elapsed)
-      if (done) {
-        bag.hidden = true
-        if (document.pointerLockElement) document.exitPointerLock()
+    const done = p.hp <= 0 || b.finished || !!b.nextAt
+    blocked = done || elapsed < 0
+    result.hidden = !blocked
+    $('#battleAim').hidden = blocked
+    $('#battleNote').hidden = blocked
+    if (blocked) {
+      let headline,
+        detail = ''
+      if (b.cancelled) {
+        headline = t('Tournament cancelled')
+        detail = t('No opponents left')
+      } else if (b.finished) {
+        headline =
+          '🏆 ' +
+          (b.winner === p.id
+            ? t('You won the tournament!')
+            : t('Champion • {0}', b.name))
+        detail = t('First to {0}', winsNeeded)
+      } else if (b.nextAt) {
+        headline = !b.winner
+          ? t('Draw')
+          : b.winner === p.id
+            ? t('You won the round!')
+            : t('Round winner • {0}', b.name)
+        detail = t(
+          'Next round in {0}s',
+          Math.max(0, Math.ceil((b.nextAt - now) / 1000)),
+        )
+      } else if (p.hp <= 0) {
+        headline = t('Eliminated')
+        detail = t('Back next round')
+      } else {
+        headline = t('Round {0}', round)
+        detail = Math.ceil(-elapsed)
       }
+      $('#battleHeadline').textContent = headline
+      $('#battleDetail').textContent = detail
+      if (!bag.hidden) {
+        bag.hidden = true
+        captureMouse()
+      }
+      if (b.finished && aiming) releaseMouse()
     } else {
-      $('#battleResult').hidden = true
       const side = stickX + keys.has('KeyD') - keys.has('KeyA'),
         forward = -stickY + keys.has('KeyW') - keys.has('KeyS')
       const speed =
@@ -374,6 +474,7 @@ export function arena({
   return {
     frame,
     pose: () => ({
+      round,
       dashId,
       x: camera.position.x,
       y: camera.position.y,
