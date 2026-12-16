@@ -175,7 +175,9 @@ Use WASD to move, Shift to sprint, Space to jump, 1 or 2 to choose a weapon and 
 
 Use E (hook) to gather two wood and one scrap from a nearby crate. Press C (tools) to craft ten arrows for two wood and one scrap, a stronger bow for five wood and two scrap, or a stronger sword for five wood and three scrap. H (bandage) restores up to 40 HP.
 
-There are no respawns. Leaving or disconnecting for 15 seconds forfeits your place. The last survivor wins. Leave and create another room to play again. Battle gear and progress are separate from survival saves.
+The last survivor earns one gold dot. The first player to win **three rounds** wins the tournament. Wins can be in any order. Everyone returns to their own raft with full health and a fresh starting kit after each round. Gathered materials and upgrades reset. Leaving or disconnecting for 15 seconds forfeits your place. If fewer than two players remain before anyone reaches three wins, the tournament is cancelled. Create another room to play again.
+
+On desktop the cursor hides during battle. Use Escape to release the mouse for room and voice controls, then click the ocean to aim again. C opens and closes crafting. Battle gear and progress are separate from survival saves.
 
 ## Weather and island treasure
 

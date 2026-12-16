@@ -1744,11 +1744,11 @@ svg.grilled {
 #battleAim,#battleNote,#battleResult,#battleCraft,#battleTools,#battleStock,#battleHelp{position:absolute;left:50%;transform:translateX(-50%)}
 #battleAim{font-size:32px;top:50%;transform:translate(-50%,-50%)}
 #battleNote{top:27%}
-#battleResult{top:38%;font-size:2em;color:#ffda51}
+#battleResult{color:#ffda51}
 #battleTools,#battleMobile{display:flex;gap:5px;bottom:2.4em;white-space:nowrap}
 #battleStock{bottom:5.9em}
-#battleHelp{bottom:.45em;width:100%}
-#battleCraft{top:46%;transform:translate(-50%,-50%);z-index:2;pointer-events:auto;max-height:68vh;overflow:auto}
+#battleHelp{bottom:.45em;width:100%;justify-content:center;border:0}
+#battleCraft{display:block;top:46%;transform:translate(-50%,-50%);z-index:2;pointer-events:auto;max-height:68vh;overflow:auto}
 #battleCraft button{width:100%;margin:8px auto}
 #battleMobile{display:none;position:absolute;right:10px;bottom:31%;flex-direction:column}
 .touch #battleMobile{display:flex;font-size:21px}
@@ -1847,4 +1847,75 @@ body:not(.touch) > #voiceBar #micButton::after {content:'  [K]';}
 }
 .speaking:not(:empty)::before {
   margin-inline-end: 6px;
+}
+
+#battleScores {
+  display: block;
+  position: absolute;
+  top: calc(2.65 * clamp(13px, 2.3vh, 20px) + 16px);
+  left: 10px;
+  width: max-content;
+  max-width: 32vw;
+  background: #052e4ee8;
+  border: 1px solid #80e9f9;
+  border-radius: 12px;
+  padding: .45em .75em;
+  font-size: clamp(12px, 1.85vh, 16px);
+  text-align: left;
+}
+#battleScores strong {
+  display: block;
+  color: #ffda51;
+  border-bottom: 1px solid #80e9f961;
+  padding-bottom: .2em;
+}
+#battleScores div {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+  padding: .15em 0 0;
+  border: none;
+}
+#battleScores span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: .5em;
+}
+#battleScores .local { color: #68ffd1; }
+#battleScores i {
+  flex: 0 0 .77em;
+  height: .77em;
+  background: #021f38;
+  border: 1px solid #83bad4;
+  border-radius: 50%;
+}
+#battleScores i.won {
+  background: linear-gradient(#ffe86b,#ffaf16);
+  border-color: #fff29d;
+  box-shadow: 0 0 5px #ffb11688;
+}
+#battleResult {
+  display: block;
+  z-index: 1;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  font: 400 clamp(21px,4.5vh,42px) 'Lilita One', OceanSC, sans-serif;
+  overflow-wrap: anywhere;
+  border-color: #ffda51;
+  box-shadow: 0 .15em 0 #042644, 0 .2em .75em #05233770;
+}
+#battleHeadline { font-weight: inherit; }
+#battleDetail {
+  display: block;
+  margin-top: .35em;
+  font: 800 .63em Nunito, OceanSC, sans-serif;
+  color: white;
+}
+@media(max-height: 450px) {
+  #battleScores { font-size: 11px; line-height: 1.15; padding: .3em .55em; }
+}
+@media(max-width: 580px) {
+  #battleScores { left:5px; max-width:50vw; top:42px; }
 }

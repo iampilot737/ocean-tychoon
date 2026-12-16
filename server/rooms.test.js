@@ -650,3 +650,94 @@ test('co-op bow shot is shared, respects armour and cannot hit twice on retry', 
   assert.equal(crew.find((p) => p.id === other.id).friendly, 10)
   assert.equal(crew.find((p) => p.id === host.id).arrow.tz, -3)
 })
+
+test('battle tournament needs three round wins, including a 2–2 decider', async (t) => {
+  const { host, join, sync } = await room(t, true)
+  const players = [host, await join()]
+  const seq = [1, 1]
+  const wins = [0, 0]
+  for (const p of players) await sync(p, { type: 'ready', seq: 1 })
+  for (let round = 1; round <= 5; round++) {
+    const i = round % 2
+    const shooter = players[i]
+    const pose = {
+      x: 0,
+      y: 2.16,
+      z: i ? -9 : 9,
+      yaw: i ? Math.PI : 0,
+      tool: 'bow',
+      round,
+      name: i ? 'Blue' : 'Green',
+    }
+    const start = await sync(shooter)
+    assert.equal(start.world.battle.round, round)
+    assert.equal(start.world.battle.nextAt || 0, 0)
+    assert.ok(!start.world.battle.winner)
+    assert.deepEqual(
+      start.crew.map((q) => q.wins),
+      wins,
+    )
+    for (const q of start.crew) {
+      assert.deepEqual(
+        [q.hp, q.arrows, q.bandages, q.wood, q.scrap, q.shot],
+        [100, 20, 2, 0, 0, null],
+      )
+      assert.equal(q.z, q.slot ? -9 : 9)
+    }
+    assert.ok(start.world.battle.until.every((v) => v === 0))
+    const act = (type, n = round) =>
+      sync(shooter, { type, round: n, seq: ++seq[i] }, pose)
+    assert.equal((await act('attack')).result, false)
+    t.mock.timers.tick(3001)
+    assert.equal((await act('attack', round - 1)).result, false)
+    assert.equal((await act('fetch')).result, true)
+    for (let hit = 0; hit < 4; hit++) {
+      t.mock.timers.tick(900)
+      assert.equal((await act('attack')).result, 25)
+    }
+    wins[i]++
+    const state = await sync(
+      shooter,
+      { type: 'attack', round, seq: seq[i] },
+      pose,
+    )
+    assert.equal(state.result, 25)
+    assert.equal(state.world.battle.winner, shooter.id)
+    assert.equal(!!state.world.battle.finished, round === 5)
+    assert.deepEqual(
+      state.crew.map((q) => q.wins),
+      wins,
+    )
+    assert.equal((await act('attack')).result, false)
+    const other = await sync(players[1 - i])
+    assert.deepEqual(other.world.battle, state.world.battle)
+    assert.deepEqual(
+      other.crew.map((q) => q.wins),
+      wins,
+    )
+    assert.equal((await join()).error, 'started')
+    t.mock.timers.tick(4000)
+  }
+  const final = await sync(host)
+  assert.deepEqual(
+    final.crew.map((q) => q.wins),
+    [2, 3],
+  )
+  assert.equal(final.world.battle.name, 'Blue')
+  assert.ok(final.world.battle.finished)
+  assert.ok(!final.world.battle.nextAt)
+})
+
+test('a lone battle player cannot earn three wins by waiting after a disconnect', async (t) => {
+  const { host, join, sync } = await room(t, true)
+  const guest = await join()
+  for (const p of [host, guest]) await sync(p, { type: 'ready', seq: 1 })
+  t.mock.timers.tick(10000)
+  await sync(host)
+  t.mock.timers.tick(5001)
+  const stopped = await sync(host)
+  assert.ok(stopped.world.battle.finished)
+  assert.ok(stopped.world.battle.cancelled)
+  assert.ok(!stopped.world.battle.winner)
+  assert.equal(stopped.crew[0].wins, 0)
+})

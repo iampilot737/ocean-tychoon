@@ -295,7 +295,7 @@
         <p data-text="Share a raft with 2–4 players"></p>
         <div id="roomSlots" class="slots"></div>
         <button id="createBattle" class="sunny">⚔️ <span data-text="Battle Mode"></span></button>
-<small data-text="2–4 players • Separate rafts • Last survivor wins"></small>
+<small data-text="2–4 players • Separate rafts • First to 3 wins"></small>
 <div class="divider" data-text="Or join a crew"></div>
         <form id="joinForm">
           <label for="roomCode" data-text="Room code"></label>
@@ -432,9 +432,9 @@
     </div>
     <script type="module" src="/main.js"></script>
   <section id="arena" hidden>
-<div id="battleStats"></div><div id="battleNetwork"></div>
+<div id="battleStats"></div><div id="battleScores"></div><div id="battleNetwork"></div>
 <button id="battleExit" data-text="Leave room"></button>
-<div id="battleAim">+</div><div id="battleNote"></div><div id="battleResult" hidden></div>
+<div id="battleAim" hidden>+</div><div id="battleNote"></div><div id="battleResult" hidden role="status"><strong id="battleHeadline"></strong><span id="battleDetail"></span></div>
 <div id="battleCraft" hidden><strong data-text="Craft upgrades or arrows"></strong></div>
 <div id="battleStock"></div>
 <div id="battleTools">

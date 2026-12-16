@@ -1665,14 +1665,6 @@
     "对战模式",
     "Mod Pertempuran"
   ],
-  "2–4 players • Separate rafts • Last survivor wins": [
-    "两至四人 • 独立木筏 • 最后生存者获胜",
-    "2–4 pemain • Rakit berasingan • Yang terakhir hidup menang"
-  ],
-  "Invite everyone first. The round starts when all players are ready.": [
-    "先邀请所有玩家。所有人准备好后开始对战。",
-    "Jemput semua pemain dahulu. Pusingan bermula apabila semua bersedia."
-  ],
   "Ready": [
     "准备好了",
     "Sedia"
@@ -1720,5 +1712,61 @@
   "Remove room {0} and your supplies from this browser? Your friends keep the shared raft. You can rejoin with the code.": [
     "从此浏览器删除房间 {0} 和你的物资？朋友仍可使用共享木筏。你可以用房间代码重新加入。",
     "Padam bilik {0} dan bekalan anda daripada pelayar ini? Rakit bersama kekal untuk rakan anda. Anda boleh masuk semula dengan kod."
+  ],
+  "2–4 players • Separate rafts • First to 3 wins": [
+    "两至四人 • 独立木筏 • 先赢三局者胜",
+    "2–4 pemain • Rakit berasingan • Menang 3 pusingan dahulu"
+  ],
+  "Invite everyone, then press Ready. Win 3 rounds to become champion.": [
+    "邀请所有人后按“准备好了”。先赢三局即可夺冠。",
+    "Jemput semua pemain dan tekan Sedia. Menangi 3 pusingan untuk menjadi juara."
+  ],
+  "First to {0}": [
+    "先赢{0}局",
+    "Sasaran {0}"
+  ],
+  "Round {0}": [
+    "第{0}局",
+    "Pusingan {0}"
+  ],
+  "You won the tournament!": [
+    "你夺冠了！",
+    "Anda juara kejohanan!"
+  ],
+  "Champion • {0}": [
+    "冠军 • {0}",
+    "Juara • {0}"
+  ],
+  "You won the round!": [
+    "你赢了这一局！",
+    "Anda menang pusingan ini!"
+  ],
+  "Round winner • {0}": [
+    "本局获胜者 • {0}",
+    "Pemenang pusingan • {0}"
+  ],
+  "Draw": [
+    "平局",
+    "Seri"
+  ],
+  "Next round in {0}s": [
+    "{0}秒后进入下一局",
+    "Pusingan seterusnya dalam {0}s"
+  ],
+  "Back next round": [
+    "下一局复活",
+    "Kembali pada pusingan seterusnya"
+  ],
+  "Tournament cancelled": [
+    "锦标赛已取消",
+    "Kejohanan dibatalkan"
+  ],
+  "No opponents left": [
+    "没有剩余对手",
+    "Tiada lawan lagi"
+  ],
+  "You": [
+    "你",
+    "Anda"
   ]
 }

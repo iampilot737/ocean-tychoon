@@ -2777,7 +2777,7 @@ function roomText() {
   $('#sail').textContent = t(battle ? 'Ready' : 'Set sail')
   $('#lobbyHint').textContent = t(
     battle
-      ? 'Invite everyone first. The round starts when all players are ready.'
+      ? 'Invite everyone, then press Ready. Win 3 rounds to become champion.'
       : 'Friends can join while you play',
   )
   if (battle && signal === 'ok')
