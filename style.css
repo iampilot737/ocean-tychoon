@@ -1820,7 +1820,7 @@ body > #voiceBar {
   border-radius: 14px;
   padding: 2px 3px 4px;
 }
-body:not(.touch) > #voiceBar #micButton::after {content:'  [M]';}
+body:not(.touch) > #voiceBar #micButton::after {content:'  [K]';}
 @media(max-width:900px), (max-height:530px){
  body > #voiceBar button {font-size:12px; height:32px; padding:0 5px; margin:1px;}
  body > #voiceBar {bottom: max(4px,env(safe-area-inset-bottom));}

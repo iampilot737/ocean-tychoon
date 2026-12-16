@@ -545,8 +545,11 @@ export function purifier(deck) {
 const gold = 0xffc239,
   teal = 0x078d97
 const windowGlass = new T.MeshStandardMaterial({
-  color: 0x91efff, transparent: true, opacity: 0.19,
-  roughness: 0.12, depthWrite: false,
+  color: 0x91efff,
+  transparent: true,
+  opacity: 0.19,
+  roughness: 0.12,
+  depthWrite: false,
 })
 export function building(parent, id) {
   if (id === 'water') return purifier(parent)
@@ -754,6 +757,90 @@ export function zipCable(parent, a, b) {
   return { base, slide: (f) => trolley.position.lerpVectors(start, end, f) }
 }
 
+export function makeBow(parent) {
+  const bow = group(parent)
+  function curve(points, r, colour) {
+    const path = new T.CatmullRomCurve3(
+      points.map(([y, z]) => new T.Vector3(0, y, z)),
+    )
+    bow.add(
+      new T.Mesh(
+        new T.TubeGeometry(path, 24, r, 7),
+        new T.MeshStandardMaterial({ color: colour }),
+      ),
+    )
+  }
+  curve(
+    [
+      [-0.7, 0.16],
+      [-0.48, 0.015],
+      [0, -0.08],
+      [0.48, 0.015],
+      [0.7, 0.16],
+    ],
+    0.034,
+    0xcb702c,
+  )
+  curve(
+    [
+      [-0.7, 0.16],
+      [0, 0.23],
+      [0.7, 0.16],
+    ],
+    0.006,
+    0xffffff,
+  )
+  curve(
+    [
+      [-0.14, -0.071],
+      [0, -0.08],
+      [0.14, -0.071],
+    ],
+    0.045,
+    0x233759,
+  )
+  for (const side of [-1, 1])
+    curve(
+      [
+        [side * 0.44, -0.001],
+        [side * 0.49, 0.02],
+      ],
+      0.042,
+      0xffcb46,
+    )
+  return batchStatic(bow)
+}
+export function arrowView(parent) {
+  const root = group(parent)
+  mesh(root, new T.BoxGeometry(0.04, 0.04, 0.95), 0xffce51, 0, 0, 0)
+  mesh(
+    root,
+    new T.ConeGeometry(0.085, 0.22, 5),
+    0xbdeeff,
+    0,
+    0,
+    0.53,
+  ).rotation.x = Math.PI / 2
+  root.visible = false
+  const end = new T.Vector3()
+  let last,
+    age = 1
+  return {
+    root,
+    play(shot, dt) {
+      if (shot && shot.at !== last) {
+        last = shot.at
+        age = 0
+      }
+      age += dt
+      root.visible = !!shot && age < 0.38
+      if (!root.visible) return
+      end.set(shot.tx, shot.ty, shot.tz)
+      root.position.set(shot.x, shot.y - 0.14, shot.z).lerp(end, age / 0.38)
+      root.lookAt(end)
+    },
+  }
+}
 export function makeSword(parent) {
   const sword = group(parent)
   cyl(sword, boards[4], 0, 0, 0, 0.038, 0.32)

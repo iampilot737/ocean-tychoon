@@ -64,11 +64,21 @@ export function battleTick(room, p, pose, now, readPose) {
       Object.assign(p, { x, y, z, yaw, pitch })
     } else {
       const step = Math.hypot(p.x - x, p.z - z)
+      if (
+        Number.isSafeInteger(pose.dashId) &&
+        pose.dashId > (p.dashId || 0) &&
+        now >= (p.dashReady || 0)
+      ) {
+        p.dashId = pose.dashId
+        p.dashReady = now + 1500
+        p.dashCredit = 2
+      }
       const reach = 0.5 + 8 * Math.min(2, (now - (p.moved || b.start)) / 1000)
-      if (step > reach) {
+      const credit = now < p.dashReady - 950 ? p.dashCredit : 0
+      if (step > reach + credit) {
         p.x = x
         p.z = z
-      }
+      } else if (step > reach) p.dashCredit -= step - reach
       const radius = Math.hypot(p.x, p.z)
       if (radius > 19) {
         p.x *= 19 / radius

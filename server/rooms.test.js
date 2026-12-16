@@ -637,3 +637,16 @@ test('voice offers are private, acknowledged and cleared after leaving voice', a
   })
   assert.deepEqual((await tick(friend, { session: other })).signals, [])
 })
+
+test('co-op bow shot is shared, respects armour and cannot hit twice on retry', async (t) => {
+  const { host, join, sync } = await room(t)
+  const other = await join()
+  await sync(other, null, { x: 0, y: 2.16, z: -3, hp: 100, armour: true })
+  const pose = { x: 0, y: 2.16, z: 3, yaw: 0, pitch: 0, tool: 'bow', hp: 100 }
+  const command = { type: 'shoot', seq: 1 }
+  assert.equal((await sync(host, command, pose)).result, 10)
+  await sync(host, command, pose)
+  const { crew } = await sync(other)
+  assert.equal(crew.find((p) => p.id === other.id).friendly, 10)
+  assert.equal(crew.find((p) => p.id === host.id).arrow.tz, -3)
+})

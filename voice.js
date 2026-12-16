@@ -239,7 +239,7 @@ export function createVoice(settings, refresh) {
     if (
       e.repeat ||
       bar.hidden ||
-      e.code !== 'KeyM' ||
+      e.code !== 'KeyK' ||
       e.ctrlKey ||
       e.altKey ||
       e.metaKey ||

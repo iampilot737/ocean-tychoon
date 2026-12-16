@@ -242,3 +242,15 @@ test('retired upgrades return all ingredients', async () => {
     4: 1,
   })
 })
+
+test('a bow shot hits the nearest zombie in the crosshair and misses off-axis',async()=>{
+ const {shootArrow}=await import('./raids.js')
+ const p={x:0,y:2.16,z:0,yaw:0,pitch:0}
+ const foe={x:0,z:-9,h:0,hp:40,aboard:true}
+ const r={foes:[{...foe,z:-15},foe],clock:0}
+ assert.equal(shootArrow(r,p,[p],1),20)
+ assert.equal(foe.hp,20)
+ assert.equal(p.arrow.tz,-9)
+ p.yaw=Math.PI/2
+ assert.equal(shootArrow(r,p,[p],2),0)
+})

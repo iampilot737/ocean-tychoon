@@ -1,64 +1,11 @@
 import * as T from 'three'
-import { raft, loot, group, makeSword } from './models'
+import { raft, loot, makeBow, makeSword } from './models'
 import { player, gauntlet, appearance } from './avatar'
 import { turnCamera } from './settings'
 import { t } from './language'
 import { raftCentres, onRaft, salvage, costs } from './battle'
-import { batchStatic } from './batching'
+import { dashState } from './movement.js'
 
-function makeBow(parent) {
-  const bow = group(parent)
-  function curve(points, r, colour) {
-    const path = new T.CatmullRomCurve3(
-      points.map(([y, z]) => new T.Vector3(0, y, z)),
-    )
-    bow.add(
-      new T.Mesh(
-        new T.TubeGeometry(path, 24, r, 7),
-        new T.MeshStandardMaterial({ color: colour }),
-      ),
-    )
-  }
-  curve(
-    [
-      [-0.7, 0.16],
-      [-0.48, 0.015],
-      [0, -0.08],
-      [0.48, 0.015],
-      [0.7, 0.16],
-    ],
-    0.034,
-    0xcb702c,
-  )
-  curve(
-    [
-      [-0.7, 0.16],
-      [0, 0.23],
-      [0.7, 0.16],
-    ],
-    0.006,
-    0xffffff,
-  )
-  curve(
-    [
-      [-0.14, -0.071],
-      [0, -0.08],
-      [0.14, -0.071],
-    ],
-    0.045,
-    0x233759,
-  )
-  for (const side of [-1, 1])
-    curve(
-      [
-        [side * 0.44, -0.001],
-        [side * 0.49, 0.02],
-      ],
-      0.042,
-      0xffcb46,
-    )
-  return batchStatic(bow)
-}
 const $ = (s) => document.querySelector(s)
 export function arena({
   renderer,
@@ -134,7 +81,25 @@ export function arena({
       else if (type === 'craft') toast(t('Crafted'))
     })
   }
+  let dashId = 0
+  const dash = dashState()
+  const shift = new T.Vector3()
   function command(id) {
+    if (id === 'dash') {
+      if (
+        !dead &&
+        elapsed >= 0 &&
+        !get().world.battle.finished &&
+        bag.hidden &&
+        dash.start(
+          stickX + keys.has('KeyD') - keys.has('KeyA'),
+          stickY + keys.has('KeyS') - keys.has('KeyW'),
+          yaw,
+        )
+      )
+        dashId++
+      return
+    }
     if (id === 'bow' || id === 'sword') tool = id
     else if (id === 'menu') {
       bag.hidden = !bag.hidden
@@ -166,6 +131,7 @@ export function arena({
     location.reload()
   }
   const bindings = {
+    KeyQ: 'dash',
     Digit1: 'bow',
     Digit2: 'sword',
     KeyE: 'fetch',
@@ -271,8 +237,14 @@ export function arena({
         (dt *
           (onRaft(pos.x, pos.z) ? (keys.has('ShiftLeft') ? 6 : 4.5) : 3.5)) /
         Math.max(1, Math.hypot(side, forward))
-      pos.x += speed * (side * Math.cos(yaw) - forward * Math.sin(yaw))
-      pos.z += speed * (-side * Math.sin(yaw) - forward * Math.cos(yaw))
+      shift.set(
+        speed * (side * Math.cos(yaw) - forward * Math.sin(yaw)),
+        0,
+        speed * (-side * Math.sin(yaw) - forward * Math.cos(yaw)),
+      )
+      dash.step(dt, shift)
+      pos.add(shift)
+      $('#battleDash').disabled = !dash.ready
       const r = Math.hypot(pos.x, pos.z)
       if (r > 19) {
         pos.x *= 19 / r
@@ -318,7 +290,7 @@ export function arena({
         a.tag.className = 'rival'
         ui.append(a.tag)
         a.labelPoint = new T.Vector3()
-        a.bow = makeBow(a.grip)
+
         a.pos = new T.Vector3(q.x, q.y, q.z)
         a.arrow = new T.Mesh(
           new T.BoxGeometry(0.035, 0.035, 1.2),
@@ -340,7 +312,7 @@ export function arena({
       }
       const moving = Math.hypot(a.pos.x - q.x, a.pos.z - q.z) > 0.08
       a.pos.lerp(q, Math.min(1, dt * 12))
-      a.bow.visible = q.tool === 'bow'
+
       const f = (now - (q.shot?.at || 0)) / 420
       if (q.shot?.bow && f >= 0 && f < 1) {
         const s = q.shot
@@ -400,6 +372,7 @@ export function arena({
   return {
     frame,
     pose: () => ({
+      dashId,
       x: camera.position.x,
       y: camera.position.y,
       z: camera.position.z,

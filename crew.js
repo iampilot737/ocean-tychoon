@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { player } from './avatar'
 import { species } from './pets.js'
-import { makeHook, petPod } from './models'
+import { makeHook, arrowView, petPod } from './models'
 import { t } from './language'
 const up = new T.Vector3(0, 1, 0)
 export function remotePlayers(scene, hud) {
@@ -20,6 +20,7 @@ export function remotePlayers(scene, hud) {
     hook.visible = cable.visible = false
     scene.add(cable)
     return {
+      arrow: arrowView(scene),
       pod: new T.Group(),
       actor,
       tag,
@@ -29,9 +30,9 @@ export function remotePlayers(scene, hud) {
       yaw: p.yaw,
     }
   }
-  function remove({ actor, cable, hook, tag, pod }) {
+  function remove({ actor, cable, hook, tag, pod, arrow }) {
     tag.remove()
-    for (const root of [actor.root, cable, hook, pod]) {
+    for (const root of [actor.root, cable, hook, pod, arrow.root]) {
       root.removeFromParent()
       root.traverse((m) => {
         m.geometry?.dispose()
@@ -79,6 +80,7 @@ export function remotePlayers(scene, hud) {
         const step = 1 - Math.exp(-dt * 10)
         pos.lerp(target, step)
         const s = sailors.get(p.id)
+        s.arrow.play(p.arrow, dt)
         const delta = p.yaw - s.yaw
         s.yaw += step * Math.atan2(Math.sin(delta), Math.cos(delta))
         actor.root.visible = p.hp > 0 && eye.position.distanceTo(pos) > 0.54

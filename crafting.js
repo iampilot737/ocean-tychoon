@@ -101,6 +101,20 @@ export const recipes = [
       'Friendly fire • Hit a nearby crewmate for 20 HP. Armour halves damage.',
   },
   {
+    id: 'bow',
+    name: 'Bow',
+    icon: '🏹',
+    cost: { 1: 5, 4: 2 },
+    detail: 'Includes 10 arrows. Equip to shoot.',
+  },
+  {
+    id: 'arrows',
+    name: 'Arrows',
+    icon: '➶',
+    cost: { 1: 2, 4: 1 },
+    detail: 'Craft 10 arrows for your bow.',
+  },
+  {
     id: 'boat',
     name: 'Treasure boat',
     icon: '⛵',
@@ -111,6 +125,8 @@ export const recipes = [
 
 export function canMake(bag, recipe) {
   return (
+    !(recipe.id === 'bow' && bag[16]) &&
+    !(recipe.id === 'arrows' && !bag[16]) &&
     !(recipe.id === 'boat' && bag[15]) &&
     !(recipe.id === 'armour' && bag[12]) &&
     !(recipe.id === 'sword' && bag[14]) &&
@@ -122,6 +138,13 @@ export function canMake(bag, recipe) {
 export function spend(bag, recipe) {
   if (!canMake(bag, recipe)) return false
   for (const [slot, n] of Object.entries(recipe.cost)) bag[slot] -= n
+  if (recipe.id === 'bow') {
+    bag[14] ??= 0
+    bag[15] ??= 0
+    bag[16] = 1
+    bag[17] = 10
+  }
+  if (recipe.id === 'arrows') bag[17] += 10
   if (recipe.id === 'boat') {
     bag[14] ??= 0
     bag[15] = 1

@@ -1,4 +1,28 @@
 {
+  "Bow": [
+    "弓",
+    "Busur"
+  ],
+  "Arrows": [
+    "箭",
+    "Anak panah"
+  ],
+  "Includes 10 arrows. Equip to shoot.": [
+    "附带10支箭。装备后射击。",
+    "Termasuk 10 anak panah. Pakai untuk menembak."
+  ],
+  "Craft 10 arrows for your bow.": [
+    "制作10支箭。",
+    "Buat 10 anak panah."
+  ],
+  "Shoot": [
+    "射击",
+    "Tembak"
+  ],
+  "Dash": [
+    "冲刺",
+    "Pecut"
+  ],
   "Microphone volume": [
     "麦克风音量",
     "Kelantangan mikrofon"

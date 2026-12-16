@@ -2,7 +2,7 @@ import { batchStatic } from './batching.js'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { t } from './language'
-import { group, makeHook, makeHammer, makeSword } from './models'
+import { group, makeHook, makeHammer, makeBow, makeSword } from './models'
 
 export const treasures = ['Sun crown', 'Pearl circlet', 'Coral horns']
 let unlocked = 0
@@ -240,7 +240,9 @@ export function player(scene) {
   const grip = group(a.arms[1], 0, -0.46, 0)
   const hook = makeHook(grip),
     hammer = makeHammer(grip),
+    bow = makeBow(grip),
     sword = makeSword(grip)
+  bow.visible = false
   hook.scale.setScalar(0.72)
   hook.position.y = -0.04
   const rod = group(grip)
@@ -304,6 +306,7 @@ export function player(scene) {
       a.arms[1].rotation.x = swimming ? 1.45 - Math.sin(time * 5) * 0.68 : arm
       grip.rotation.x = -arm
       hook.visible = tool === 'hook'
+      bow.visible = tool === 'bow'
       sword.visible = tool === 'sword'
       sword.rotation.x = -0.65 - swing * 1.3
       hammer.visible = tool === 'hammer'
