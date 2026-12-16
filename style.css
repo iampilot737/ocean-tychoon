@@ -1627,10 +1627,22 @@ svg.grilled {
 #manualInvite button {
   max-width: 100%;
 }
-#craft #removeMode {
-  width: 100%;
+#buildTools {
+  display: flex;
+  gap: 10px;
   margin: 0 0 14px;
-  font-size: 18px;
+}
+#buildTools button {
+  flex: 1;
+  margin: 0;
+  font-size: clamp(15px, 2.5vh, 18px);
+  padding: .45em .25em;
+}
+#craft #weldMode {
+  background: linear-gradient(#118692, #07516c);
+  border-color: #74ffe1;
+}
+#craft #removeMode {
   background: #903d36;
   border-color: #ffac78;
 }

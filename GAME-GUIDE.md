@@ -36,6 +36,10 @@ Turn your phone sideways for more space. Drag the left joystick to walk or swim 
 
 Press **C** or tap the craft hammer, then choose **Building**. Face the tile you want. Left-click or tap **Place** to build, or right-click or tap **Cancel** to keep your materials. To use something, face it and press **E** or use the on-screen action button.
 
+**Weld a hinge** by placing a door and a support beam on neighbouring tiles on the same deck. Close the door, choose **Building → Weld hinge**, then left-click each highlighted piece in either order. On a touchscreen, use **Select** and **Weld**. The first piece turns gold. Press **E** or tap the door action to swing the beam with the door. Leave room for its arc.
+
+You can also attach stairs, upper floor tiles, windows, chests, fires and purifiers. Each weld joins one piece to a door for free. Repeat with more pieces to move them together. Only selected pieces move. Close the door and select the same pair again to unweld. Removing the door releases its pieces back to their original tiles.
+
 **To build higher**, place an upper floor over the raft and snap stairs beside it. Support beams are optional. Walk up to the landing. Face two clear spaces over your raft, then choose **Stairs** again. The first space holds the next flight and the second holds its landing, marked by a green ring. Turn a corner on each landing to wind the stairs around a small raft. Repeat to add more floors. Remove the highest flight first if you want to take the stairs down.
 
 | Piece | Cost | How to use it |

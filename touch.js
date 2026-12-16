@@ -24,6 +24,8 @@ export function actionLabel({
   reeling,
 }) {
   if (swimming && !(selected >= 5 && selected <= 7)) return 'Climb'
+  if (placing?.weld)
+    return placing.unlink ? 'Unweld' : placing.first ? 'Weld' : 'Select'
   if (placing) return 'Place'
   if (fishing) return castFish ? (castFish.biting ? 'Catch' : 'Wait…') : 'Cast'
   if (selected === 8) return 'Build'

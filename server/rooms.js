@@ -1,3 +1,4 @@
+import { hingeFor, swung, physicalBuilds, setWeld } from '../hinges.js'
 import { visiblePets } from '../pets.js'
 import { syncVoice } from './voice.js'
 import { battleTick, battleAction, equip } from '../battle.js'
@@ -119,7 +120,7 @@ function simulate(room, now) {
   if (room.running && active.length) {
     let deck
     advanceRaids(room.raids, Math.min(elapsed, 3), active, {
-      stations: room.stations,
+      stations: physicalBuilds(room.stations),
       get grid() {
         if (!deck) {
           deck = new Deck()
@@ -293,12 +294,13 @@ function action(room, p, a) {
     return true
   }
   if (a.type === 'upgrade' && a.level === room.level) return ++room.level
-  if (!validTile(a) || distance(a, p) > 8) return false
+  if (!validTile(a)) return false
   const { x, z } = a
   const grid = new Deck()
   for (const tile of room.tiles) grid.build(tile)
   if (
     a.type === 'build' &&
+    distance(a, p) <= 8 &&
     !reserved(room.stations, a) &&
     room.tiles.length < 512 &&
     grid.build({ x, z })
@@ -306,19 +308,33 @@ function action(room, p, a) {
     room.tiles.push({ x, z })
     return true
   }
-  if (!grid.covers(x, z) || distance(a, p) > 4.6) return false
+  if (!grid.covers(x, z)) return false
   const deck = deckOf(a)
   if (!Number.isSafeInteger(deck) || deck < 0) return false
-  if (a.type === 'remove')
-    return removeBuild(
-      room.stations,
-      room.stations.find(
-        (s) => s.id === a.id && s.x === x && s.z === z && deckOf(s) === deck,
-      ),
-    )
+  const byId = a.type === 'remove' || a.type === 'weld'
   const s = room.stations.find(
-    (t) => t.x === x && t.z === z && !floorPiece(t) && deckOf(t) === deck,
+    (t) =>
+      t.x === x &&
+      t.z === z &&
+      deckOf(t) === deck &&
+      (byId ? t.id === a.id : !floorPiece(t)),
   )
+  const target =
+    s && a.type !== 'place' ? swung(s, hingeFor(room.stations, s)) : a
+  if (distance(target, p) > 4.6) return false
+  if (a.type === 'remove') return removeBuild(room.stations, s)
+  if (a.type === 'weld') {
+    if (!s || !a.door || !validTile(a.door) || distance(a.door, p) > 4.6)
+      return false
+    const door = room.stations.find(
+      (d) =>
+        d.id === 'door' &&
+        d.x === a.door.x &&
+        d.z === a.door.z &&
+        deckOf(d) === deck,
+    )
+    return setWeld(room.stations, s, door, a.attach)
+  }
   if (
     a.type === 'place' &&
     fitsGrid(grid, a) &&

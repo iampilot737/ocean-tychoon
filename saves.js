@@ -1,3 +1,4 @@
+import { hingeFor } from './hinges.js'
 import { refund, retired } from './tropics.js'
 import { canPlace, goods, fitsGrid } from './structures.js'
 import { Deck } from './deck.js'
@@ -46,6 +47,8 @@ export function writeSolo(
         remaining,
         elapsed,
         model,
+        rotation,
+        weld,
         deck,
         landing,
         rank,
@@ -67,7 +70,8 @@ export function writeSolo(
         stock,
         remaining,
         elapsed,
-        rotation: model.base.rotation.y,
+        rotation: rotation ?? model.base.rotation.y,
+        weld,
       }),
     )
     const { x, z } = position
@@ -144,6 +148,8 @@ export function readSolo(slot) {
         return null
       placed.push(s)
     }
+    // A missing anchor should never make the rest of a save inaccessible.
+    for (const s of placed) if (s.weld && !hingeFor(placed, s)) delete s.weld
     return save
   } catch {
     return null

@@ -20,9 +20,11 @@ function landingOf(s) {
   if (floorPiece(s)) return s
   return s.id === 'stairs' && s.landing ? stairEnd(s) : null
 }
-export function hasFloor(all, x, z, deck = 1) {
-  return all.some((s) => {
+export function hasFloor(all, x, z, deck = 1, physical = false) {
+  return all.some((build) => {
+    const s = physical ? (build.motion ?? build) : build
     if (deckOf(s) + 1 !== deck) return false
+    if (physical) return movingLanding(s, x, z)
     const tile = landingOf(s)
     return tile && covers(tile, x, z)
   })
@@ -115,7 +117,8 @@ export function canPlace(all, piece) {
   }
   if (deck && !hasFloor(all, x, z, deck)) return false
   if (id === 'beam') return !here.length && !hasFloor(all, x, z, deck + 1)
-  if (!['chest', 'door', 'window', 'zip', 'fire', 'water'].includes(id)) return false
+  if (!['chest', 'door', 'window', 'zip', 'fire', 'water'].includes(id))
+    return false
   if (id === 'zip' && hasFloor(all, x, z, deck + 1)) return false
   return !here.some((s) => s.id !== 'floor')
 }
@@ -143,6 +146,27 @@ export function planStairs(all, grid, x, z, yaw, deck) {
   return null
 }
 
+function footprint(s, x, z) {
+  if (!s.weld) return covers(s, x, z)
+  const dx = x - s.x,
+    dz = z - s.z
+  const c = Math.cos(s.rotation),
+    sn = Math.sin(s.rotation)
+  return (
+    Math.abs(dx * c - dz * sn) <= 1.000001 &&
+    Math.abs(dx * sn + dz * c) <= 1.000001
+  )
+}
+function movingLanding(s, x, z) {
+  if (floorPiece(s)) return footprint(s, x, z)
+  if (s.id !== 'stairs' || !s.landing) return false
+  if (!s.weld) return covers(stairEnd(s), x, z)
+  return footprint(
+    s,
+    x - 2 * Math.sin(s.rotation),
+    z - 2 * Math.cos(s.rotation),
+  )
+}
 function stepHeight(s, x, z) {
   const along =
     (x - s.x) * Math.sin(s.rotation) + (z - s.z) * Math.cos(s.rotation)
@@ -152,32 +176,37 @@ export function foundationHeight(all, x, z, feet) {
   // Several floors may share a column. Choose the highest one within a step
   // of the player's feet, independent of placement order.
   let floor = 0
-  for (const s of all) {
+  for (const build of all) {
+    const s = build.motion ?? build
     const top = (deckOf(s) + 1) * height
     if (top <= floor) continue
-    if (s.id === 'stairs' && covers(s, x, z)) {
+    if (s.id === 'stairs' && footprint(s, x, z)) {
       const y = stepHeight(s, x, z)
       if (y <= feet + 0.5) floor = Math.max(floor, y)
     }
     if (top > feet + 0.4) continue
-    const tile = landingOf(s)
-    if (tile && covers(tile, x, z)) floor = top
+    if (movingLanding(s, x, z)) floor = top
   }
   return floor
 }
-export function obstructed(s, x, z, feet) {
+export function obstructed(build, x, z, feet) {
+  const s = build.motion ?? build
   const dx = x - s.x,
     dz = z - s.z
   if (s.id === 'net' || floorPiece(s) || deckOf(s) !== standingDeck(feet))
     return false
   if (s.id === 'stairs')
-    return covers(s, x, z) && stepHeight(s, x, z) > feet + 0.5
+    return footprint(s, x, z) && stepHeight(s, x, z) > feet + 0.5
   if (s.id === 'door' || s.id === 'window') {
     const across = Math.abs(
       dx * Math.cos(s.rotation) - dz * Math.sin(s.rotation),
     )
     const side = Math.abs(dx * Math.sin(s.rotation) + dz * Math.cos(s.rotation))
-    return side < 0.24 && across < 1.04 && (s.id === 'window' || !s.open || across > 0.68)
+    return (
+      side < 0.24 &&
+      across < 1.04 &&
+      (s.id === 'window' || !s.open || across > 0.68)
+    )
   }
   if (s.id === 'zip') return Math.hypot(dx - 0.73, dz) < 0.26
   return Math.hypot(dx, dz) < 0.87
@@ -246,6 +275,11 @@ export function removeBuild(all, s) {
     if (item === s) continue
     if (!canPlace(rest, item)) return false
     rest.push(item)
+  }
+  if (s.id === 'door') {
+    for (const other of rest)
+      if (other.weld && at(other.weld, s.x, s.z) && deckOf(other) === deckOf(s))
+        delete other.weld
   }
   const mate = s.id === 'zip' && zipPartner(all, s)
   if (mate) {

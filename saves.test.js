@@ -200,7 +200,7 @@ test('removing a multiplayer save clears only that slot and rejects stale confir
 
 test('boat ownership survives solo and multiplayer saves with or without a sword', () => {
   store.clear()
-  rememberRoom({code:'AAA222',tiles:[],level:1},1)
+  rememberRoom({ code: 'AAA222', tiles: [], level: 1 }, 1)
   for (const sword of [0, 1]) {
     const state = run()
     state.bag.push(sword, 1)
@@ -232,4 +232,27 @@ test('solo and co-op keep bow ammunition without a sword or a boat', () => {
   rememberRoom({ code: 'AAA222', tiles: [], level: 1 }, 1)
   assert.ok(writePlayer(1, 'AAA222', state))
   assert.deepEqual(readPlayer(1, 'AAA222').bag, state.bag)
+})
+
+test('open welded builds save closed coordinates and ignore missing anchors', () => {
+  const game = run()
+  const base = { stock: 0, elapsed: 0, remaining: 0, rotation: 0, z: 1 }
+  const beam = {
+    ...base,
+    id: 'beam',
+    x: 3,
+    weld: { x: 1, z: 1 },
+    model: { base: { rotation: { y: -Math.PI / 2 } } },
+    motion: { x: 0.21, z: 3.79 },
+  }
+  game.stations = [beam, { ...base, id: 'door', x: 1, open: true }]
+  assert.ok(writeSolo(1, game))
+  const [part, door] = readSolo(1).stations
+  assert.equal(door.open, true)
+  assert.deepEqual(part.weld, beam.weld)
+  assert.deepEqual([part.x, part.z, part.rotation], [3, 1, 0])
+  assert.equal(part.motion, undefined)
+  game.stations.pop()
+  assert.ok(writeSolo(1, game))
+  assert.equal(readSolo(1).stations[0].weld, undefined)
 })

@@ -1768,5 +1768,73 @@
   "You": [
     "你",
     "Anda"
+  ],
+  "Weld hinge": [
+    "焊接铰链",
+    "Kimpal engsel"
+  ],
+  "Select a closed door and a nearby build": [
+    "选择一扇关上的门和旁边的建筑",
+    "Pilih pintu tertutup dan binaan berdekatan"
+  ],
+  "Select • {0}": [
+    "选择 • {0}",
+    "Pilih • {0}"
+  ],
+  "Aim at a door or build": [
+    "瞄准门或建筑",
+    "Sasarkan pintu atau binaan"
+  ],
+  "Aim at a nearby build": [
+    "瞄准附近的建筑",
+    "Sasarkan binaan berdekatan"
+  ],
+  "Aim at a closed door": [
+    "瞄准一扇关上的门",
+    "Sasarkan pintu tertutup"
+  ],
+  "Unweld • {0}": [
+    "解除焊接 • {0}",
+    "Lerai • {0}"
+  ],
+  "Weld • {0}": [
+    "焊接 • {0}",
+    "Kimpal • {0}"
+  ],
+  "Close the door first": [
+    "请先关门",
+    "Tutup pintu dahulu"
+  ],
+  "Use neighbouring tiles on the same deck": [
+    "请在同一层选择相邻的格子",
+    "Pilih petak bersebelahan pada aras yang sama"
+  ],
+  "Unweld from the other door first": [
+    "请先解除与另一扇门的焊接",
+    "Leraikan sambungan pintu lain dahulu"
+  ],
+  "Weld unavailable • Check both pieces": [
+    "无法焊接 • 请检查两件建筑",
+    "Tidak boleh dikimpal • Semak kedua-dua binaan"
+  ],
+  "Welded • Open the door to move it": [
+    "焊接成功 • 开门即可带动建筑",
+    "Dikimpal • Buka pintu untuk menggerakkannya"
+  ],
+  "Weld removed": [
+    "已解除焊接",
+    "Kimpalan dileraikan"
+  ],
+  "Select": [
+    "选择",
+    "Pilih"
+  ],
+  "Weld": [
+    "焊接",
+    "Kimpal"
+  ],
+  "Unweld": [
+    "解除",
+    "Lerai"
   ]
 }

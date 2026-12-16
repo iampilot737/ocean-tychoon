@@ -741,3 +741,44 @@ test('a lone battle player cannot earn three wins by waiting after a disconnect'
   assert.ok(!stopped.world.battle.winner)
   assert.equal(stopped.crew[0].wins, 0)
 })
+
+test('crew members can weld, swing, reconnect and release a shared beam', async (t) => {
+  const { host, join, sync, leave } = await room(t)
+  const friend = await join()
+  const door = { x: 1, z: 1 }
+  const beam = { id: 'beam', x: 3, z: 1 }
+  const weld = { type: 'weld', ...beam, door, attach: true }
+  await sync(host, { type: 'place', ...beam, seq: 1 })
+  await sync(host, { type: 'place', id: 'door', ...door, seq: 2 })
+  assert.equal(
+    (await sync(host, { ...weld, door: null, seq: 3 })).result,
+    false,
+  )
+  assert.equal((await sync(host, { ...weld, seq: 4 })).result, true)
+  assert.equal((await sync(host, { ...weld, seq: 4 })).result, true)
+  assert.deepEqual((await sync(friend)).world.stations[0].weld, door)
+  assert.ok(
+    (await sync(friend, { type: 'door', ...door, open: true, seq: 1 })).result,
+  )
+  assert.equal(
+    (await sync(host, { ...weld, attach: false, seq: 5 })).result,
+    false,
+  )
+  await leave(host)
+  await leave(friend)
+  const back = await join()
+  assert.deepEqual(back.world.stations[0].weld, door)
+  assert.equal(back.world.stations[1].open, true)
+  await sync(back, { type: 'door', ...door, open: false, seq: 1 })
+  assert.ok((await sync(back, { ...weld, attach: false, seq: 2 })).result)
+  assert.equal((await sync(back)).world.stations[0].weld, undefined)
+  await sync(back, { ...weld, seq: 3 })
+  const removed = await sync(back, {
+    type: 'remove',
+    ...door,
+    id: 'door',
+    seq: 4,
+  })
+  assert.equal(removed.world.stations.length, 1)
+  assert.equal(removed.world.stations[0].weld, undefined)
+})
