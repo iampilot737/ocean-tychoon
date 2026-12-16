@@ -1790,3 +1790,61 @@ svg.grilled {
   pointer-events: none;
   user-select: none;
 }
+
+#voiceBar {
+  color: #bdeaff;
+  text-align: center;
+  font-size: 14px;
+}
+#voiceBar button {
+  display: inline-block;
+  width: auto;
+  padding: 0 10px;
+  height: 40px;
+  margin: 3px;
+  background: #0a4365;
+  color: white;
+  border: 1px solid #82cce6;
+  font-size: 15px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+#voiceBar button.onAir { background: #006b56; border-color: #68ffd1; }
+#voiceBar #voiceState {display:block; font-size:12px; margin: 0;}
+body > #voiceBar {
+  position: fixed;
+  z-index: 81;
+  right: max(8px,env(safe-area-inset-right));
+  bottom: max(8px,env(safe-area-inset-bottom));
+  background: #042746e8;
+  border-radius: 14px;
+  padding: 2px 3px 4px;
+}
+body:not(.touch) > #voiceBar #micButton::after {content:'  [K]';}
+@media(max-width:900px), (max-height:530px){
+ body > #voiceBar button {font-size:12px; height:32px; padding:0 5px; margin:1px;}
+ body > #voiceBar {bottom: max(4px,env(safe-area-inset-bottom));}
+}
+
+/* Keep the speaker badge inside the nameplate, even for truncated names. */
+#nameTag.speaking,
+.sailorTag.speaking,
+#arena .rival.speaking {
+  background: #043c3c;
+  border-color: #56ffbf;
+  box-shadow: 0 0 0 1px #56ffbf, 0 2px 7px #001d3870;
+  z-index: 2;
+}
+.speaking::before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #56ffbf center / 17px 17px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='8' y='2' width='8' height='13' rx='4' fill='%2304373c'/%3E%3Cpath d='M5 10a7 7 0 0 0 14 0M12 17v4M9 21h6' fill='none' stroke='%2304373c' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.speaking:not(:empty)::before {
+  margin-inline-end: 6px;
+}

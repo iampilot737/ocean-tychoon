@@ -196,3 +196,19 @@ Each island chest also awards one egg per game. Open your bag with B or the back
 All three companions can swim alongside your raft at once. They stay with your personal save in solo or co-op. Battle Mode has no pet bonuses.
 
 In co-op, everyone sees your hatched companions swimming around the raft. The icons next to each sailor’s name show which pets belong to them. Their abilities only help their owner.
+
+## Optional room voice chat
+
+Select **Join voice** in the multiplayer lobby or during play and allow the microphone. Everyone who joins voice in that room can hear you, including players who arrive later. Use headphones if you hear an echo. The room server exchanges connection details. Voice audio travels over WebRTC and the game does not record it. Direct connections can expose your network address to other participants.
+
+A green microphone beside a player's name shows who you can hear speaking in co-op and Battle Mode. In third person you can also see your own microphone above your character. The icon responds to audio volume, so loud background sounds may activate it.
+
+Press **K** to join, mute or unmute. **Shift + K** leaves voice. Touch players can use the on-screen buttons. Pausing alone keeps voice active. Switching tabs mutes your microphone. **Settings → Microphone volume** adjusts how loud you sound to others from 0 to 150%. Leave voice to release microphone access.
+
+Installed apps use the same microphone permission as the website on supported devices. If permission is blocked, check your system and browser permissions. Some networks block direct calls. No TURN relay is configured. You can still play if voice cannot connect.
+
+## Bow, dash and zipline
+
+- In solo and co-op, spend 5 wood and 2 scrap to craft a bow with 10 arrows. Craft 10 more for 2 wood and 1 scrap. Press **T** or select the bow in Crafting to equip it. Aim with the crosshair and left-click or tap **Shoot**. Arrows can hit zombies on the raft during raids. Between raids, friendly fire applies in co-op. Select slot 1 to return to the hook.
+- Press **Q** or tap **Dash** to move one foundation tile in your movement direction, or forwards when standing still. Each dash uses 20 stamina and has a 1.5-second cooldown. Battle Mode uses only the cooldown. You can still dash off an edge.
+- Ziplines average twice the normal sprint speed between posts.

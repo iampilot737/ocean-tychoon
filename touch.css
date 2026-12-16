@@ -515,3 +515,11 @@
 @media (display-mode: fullscreen), (display-mode: standalone) {
   body.touch { overscroll-behavior: none }
 }
+
+.touch #thumbActions #dash {
+  right: calc(100% + 15px);
+  bottom: 4px;
+  font-size: 14px;
+  min-width: 56px;
+}
+.touch #dash:disabled { opacity: .55; }

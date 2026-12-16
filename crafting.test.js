@@ -97,3 +97,16 @@ test('a reusable boat costs 20 wood and 10 scrap without granting a sword',()=>{
   bag[4]=10
   assert.equal(spend(bag,boat),false)
 })
+
+test('crafting a bow includes ten arrows and preserves boat and sword slots',()=>{
+ const bag=Array(14).fill(0)
+ bag[1]=10
+ bag[4]=10
+ const bow=recipes.find(r=>r.id==='bow'), arrows=recipes.find(r=>r.id==='arrows')
+ assert.equal(spend(bag,arrows),false)
+ assert.ok(spend(bag,bow))
+ assert.equal(spend(bag,bow),false)
+ assert.deepEqual(bag.slice(14),[0,0,1,10])
+ assert.ok(spend(bag,arrows))
+ assert.deepEqual([bag[1],bag[4],bag[17]],[3,7,20])
+})

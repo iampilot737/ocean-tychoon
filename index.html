@@ -160,6 +160,10 @@
             step="1"
             data-unit="%"
         /></label>
+        <label class="settingRange">
+          <span data-text="Microphone volume"></span><output for="microphone"></output>
+          <input type="range" name="microphone" id="microphone" min="0" max="150" step="5" data-unit="%" />
+        </label>
         <label class="settingToggle"
           ><span data-text="Show FPS"></span
           ><input type="checkbox" name="fps"
@@ -319,6 +323,11 @@
         <button class="copyCode" id="copyCode"></button>
         <small id="copyHint" data-text="Click to copy"></small>
         <p id="crewCount"></p>
+        <div id="voiceBar" hidden>
+          <button id="micButton" type="button"></button>
+          <button id="voiceOff" type="button" hidden></button>
+          <small id="voiceState" role="status"></small>
+        </div>
         <button class="sunny" id="sail" data-text="Set sail"></button>
         <p id="lobbyHint" data-text="Friends can join while you play"></p>
       </div>
@@ -358,6 +367,7 @@
         <div id="stick"><div></div></div>
         <div id="thumbActions">
           <button id="primary"></button>
+          <button id="dash" data-text="Dash"></button>
           <button id="mobileJump"></button>
           <button id="alternate" hidden></button>
           <button id="stationAction" hidden></button>
@@ -434,7 +444,7 @@
 <button id="battleHeal" data-do="heal"></button>
 <button data-do="menu">C 🛠️</button>
 </div>
-<div id="battleMobile"><button data-do="jump">↑</button><button data-do="attack">◎</button></div>
+<div id="battleMobile"><button id="battleDash" data-do="dash" data-text="Dash"></button><button data-do="jump">↑</button><button data-do="attack">◎</button></div>
 <div id="battleHelp" data-text="Click to attack • E to gather • H to heal • C to craft"></div>
 </section></body>
 </html>

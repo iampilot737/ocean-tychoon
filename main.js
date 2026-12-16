@@ -1,3 +1,5 @@
+import { dashState, zipDuration, sprintSpeed } from './movement.js'
+import { createVoice } from './voice.js'
 import { frameCounter } from './fps.js'
 import './pwa.js'
 import { arena } from './arena.js'
@@ -7,6 +9,7 @@ import {
   grantRaidLoot,
   rewardShares,
   defendRaid,
+  shootArrow,
   fixtures as props,
   freshRaids,
   savedRaids,
@@ -95,9 +98,12 @@ import {
   makeHook,
   makeHammer,
   makeSword,
+  makeBow,
+  arrowView,
 } from './models'
 const $ = (s) => document.querySelector(s)
 const preferences = loadSettings()
+const voice = createVoice(preferences, () => connection?.refresh())
 const mobile = !!(
   window.matchMedia?.('(pointer: coarse)').matches ||
   (window.navigator.maxTouchPoints > 0 &&
@@ -127,7 +133,7 @@ const chase = new T.PerspectiveCamera(62, 1, 0.04, 550)
 const avatar = player(scene)
 const cuff = gauntlet(camera)
 setupEditor(avatar)
-const remotes = remotePlayers(scene, $('#hud'))
+const remotes = remotePlayers(scene, $('#hud'), voice.speaking)
 const drawRaid = raidView(scene, mobile, tone)
 let raids = freshRaids(),
   raidDamage = 0,
@@ -167,7 +173,9 @@ function toggleView() {
 function drawWorld() {
   const follow = third && mode !== 'menu'
   const tag = $('#nameTag')
-  tag.hidden = !follow || !tag.textContent
+  const talking = follow && live && voice.speaking()
+  tag.classList.toggle('speaking', talking)
+  tag.hidden = !follow || (!tag.textContent && !talking)
   avatar.root.visible = follow
   camera.visible = !follow
   cuff.visible = mode !== 'menu' && armoured && !follow && !swimming
@@ -280,7 +288,8 @@ document.addEventListener('visibilitychange', () => updateFPS(0, false))
 function frame(now) {
   updateFPS(
     now,
-    preferences.fps && !document.hidden &&
+    preferences.fps &&
+      !document.hidden &&
       (mode === 'play' || mode === 'voyage' || !!match),
   )
   const elapsed = (now - last) / 1000
@@ -369,6 +378,13 @@ const caught = new Set()
 const path = new T.Line3(),
   nearest = new V()
 const hammer = makeHammer(camera)
+const dash = dashState()
+const bow = makeBow(camera),
+  arrow = arrowView(scene)
+let shot = null
+bow.position.set(0.3, -0.18, -0.75)
+bow.rotation.z = -0.32
+bow.visible = false
 const sword = makeSword(camera)
 let friendly = 0,
   nextSwing = 0
@@ -599,6 +615,12 @@ function inventory() {
         `<div class="${selected === i ? 'active' : ''}" title="${t(i === 5 && bag[13] ? 'Cooked fish' : i === 0 && selected === -2 ? 'Sword' : i === 0 && fishing ? 'Fishing rod' : names[i])}"><small>${i + 1}</small>${i === 5 && bag[13] ? $('#mealIcon').innerHTML : i === 0 && selected === -2 ? '⚔️' : i === 0 && fishing ? '🎣' : ic}<strong>${i === 5 && bag[13] ? bag[13] : (bag[i] ?? '')}</strong></div>`,
     )
     .join('')
+  if (selected === -3) {
+    const first = $('#belt').firstElementChild
+    first.classList.add('active')
+    first.title = t('Bow')
+    first.innerHTML = '<small>1</small>🏹<strong>' + bag[17] + '</strong>'
+  }
   $('#money').innerHTML =
     '🪙 ' +
     coins +
@@ -699,13 +721,12 @@ function startRide(from) {
     x,
     z,
     age: 0,
-    duration: Math.max(
-      1.2,
+    duration: zipDuration(
       Math.hypot(
         from.x - to.x,
         from.z - to.z,
         (deckOf(from) - deckOf(to)) * height,
-      ) / 5,
+      ),
     ),
   }
   yaw = Math.atan2(from.x - to.x, from.z - to.z)
@@ -716,17 +737,18 @@ function startRide(from) {
 function rideFrame(dt) {
   const { from, to, cable, x, z, duration } = ride
   ride.age += dt
-  const mount = Math.min(1, ride.age / 0.25)
-  const u = T.MathUtils.clamp((ride.age - 0.25) / duration, 0, 1)
+  const mount = Math.min(1, ride.age / (duration * 0.2))
+  const u = T.MathUtils.clamp(ride.age / duration, 0, 1)
   const f = u * u * (3 - 2 * u)
   const p = camera.position
   p.x = T.MathUtils.lerp(x, from.x, mount) + (to.x - from.x) * f
   p.z = T.MathUtils.lerp(z, from.z, mount) + (to.z - from.z) * f
   elevation =
     height * T.MathUtils.lerp(deckOf(from), deckOf(to), f) +
-    0.57 * Math.min(mount, 1, Math.max(0, (duration + 0.5 - ride.age) / 0.25))
+    0.57 *
+      Math.min(mount, 1, Math.max(0, (duration - ride.age) / (duration * 0.2)))
   cable.slide(from === cable.a ? f : 1 - f)
-  if (ride.age >= duration + 0.5) {
+  if (ride.age >= duration) {
     ride = null
     tone(520)
   }
@@ -909,6 +931,11 @@ function showInventory() {
         `<div><span>${pictures[i]}</span>${t(name)}<strong>${bag[i] ?? 1}</strong></div>`,
     )
     .join('')
+  if (bag[16])
+    $('#supplies').insertAdjacentHTML(
+      'beforeend',
+      '<div>🏹 ' + t('Arrows') + '<strong>' + bag[17] + '</strong></div>',
+    )
   $('#mealCount').textContent = bag[13]
   $('#armourStatus').textContent = t(
     armoured
@@ -1047,19 +1074,28 @@ function renderCraft() {
     .filter(
       (r) =>
         buildingTab ===
-        ['beam', 'stairs', 'floor', 'door', 'window', 'chest', 'zip', 'net'].includes(
-          r.id,
-        ),
+        [
+          'beam',
+          'stairs',
+          'floor',
+          'door',
+          'window',
+          'chest',
+          'zip',
+          'net',
+        ].includes(r.id),
     )
     .map((r) => {
       const owned =
-        r.id === 'boat'
-          ? bag[15]
-          : r.id === 'sword'
-            ? bag[14]
-            : r.id === 'armour'
-              ? bag[12]
-              : r.id === 'rod' && bag[11]
+        r.id === 'bow'
+          ? bag[16]
+          : r.id === 'boat'
+            ? bag[15]
+            : r.id === 'sword'
+              ? bag[14]
+              : r.id === 'armour'
+                ? bag[12]
+                : r.id === 'rod' && bag[11]
       const enabled = canMake(bag, r) || owned
       const cost = Object.entries(r.cost)
         .map(
@@ -1076,7 +1112,9 @@ function renderCraft() {
               ? 'Equip'
               : !enabled
                 ? 'Need items'
-                : !['rope', 'rod', 'sword', 'boat'].includes(r.id)
+                : !['bow', 'arrows', 'rope', 'rod', 'sword', 'boat'].includes(
+                      r.id,
+                    )
                   ? 'Place'
                   : 'Craft'
       return `<button data-id="${r.id}" ${enabled ? '' : 'disabled'}><span class="symbol">${r.icon}</span><span>${t(r.name)}<small>${owned ? t('Crafted') : cost}</small><small>${recipeDetail(r)}</small></span><em>${t(label)}</em></button>`
@@ -1110,6 +1148,12 @@ $('#recipes').onclick = (e) => {
   const button = e.target.closest('button')
   if (!button || button.disabled) return
   const r = recipes.find((item) => item.id === button.dataset.id)
+  if (r.id === 'bow' || r.id === 'arrows') {
+    if (!(r.id === 'bow' && bag[16]) && !spend(bag, r)) return
+    closeCraft()
+    select(-3)
+    return
+  }
   if (r.id === 'boat') {
     if (!bag[15] && !spend(bag, r)) return
     inventory()
@@ -1699,10 +1743,12 @@ function select(i) {
   if (state !== 'idle' || (swimming && i === 8)) return
   cancelPlacement()
   endFishing()
+  bow.visible = i === -3
   sword.visible = i === -2
   selected = i
   inventory()
   showBuild()
+  if (i === -3) return say('🏹 ' + t('Arrows') + ' × ' + bag[17])
   if (i === -2) return say(t('Sword • Left click to swing'))
   if (i === -1) return
   if (i === 8) return say(t('Face the edge where you want to build'), 2)
@@ -1739,6 +1785,9 @@ function reset() {
   bag[11] = 0 // The fishing rod is crafted.
   coins = startingStock
   level = 1
+  dash.reset()
+  shot = null
+  arrow.root.visible = bow.visible = false
   sword.visible = false
   selected = 0
   camera.position.set(0, 2.16, 1.65)
@@ -1890,8 +1939,9 @@ function move(dt) {
   const change = new V(x, 0, z)
     .clampLength(0, 1)
     .applyAxisAngle(up, yaw)
-    .multiplyScalar(dt * (sprint ? 6 : 3))
+    .multiplyScalar(dt * (sprint ? sprintSpeed : 3))
   const p = camera.position
+  dash.step(dt, change)
   if (swimming) change.multiplyScalar(0.62)
   if (ride) rideFrame(dt)
   else {
@@ -1951,17 +2001,19 @@ function move(dt) {
       walking: !!(x || z),
       sprinting: sprint,
       tool:
-        selected === -2
-          ? 'sword'
-          : swimming
-            ? ''
-            : fishing
-              ? 'rod'
-              : selected === 8
-                ? 'hammer'
-                : selected === 0 && ['idle', 'charging'].includes(state)
-                  ? 'hook'
-                  : '',
+        selected === -3
+          ? 'bow'
+          : selected === -2
+            ? 'sword'
+            : swimming
+              ? ''
+              : fishing
+                ? 'rod'
+                : selected === 8
+                  ? 'hammer'
+                  : selected === 0 && ['idle', 'charging'].includes(state)
+                    ? 'hook'
+                    : '',
       swing: Math.sin(Math.PI * swing),
       charge: state === 'charging' ? charge : 0,
       bite: castFish?.biting,
@@ -1989,7 +2041,8 @@ function soloSailor() {
     hp: stats[0],
     swimming,
     armour: armoured,
-    tool: selected === -2 ? 'sword' : '',
+    pitch,
+    tool: selected === -3 ? 'bow' : selected === -2 ? 'sword' : '',
   }
 }
 function update(dt, activeSeconds) {
@@ -2008,6 +2061,7 @@ function update(dt, activeSeconds) {
   drift(dt)
   line(dt)
   survival(dt)
+  arrow.play(shot, dt)
   if (mobile) refreshTouch()
   swing = Math.max(0, swing - 3.5 * dt)
   if (selected === -2) {
@@ -2083,6 +2137,7 @@ function showPreferences() {
   $('#preferences').classList.toggle('muted', !preferences.sound)
 }
 function applyPreferences(graphics) {
+  voice.volume()
   $('#settingsWarning').hidden = saveSettings(preferences)
   showPreferences()
   syncSpeaker()
@@ -2169,6 +2224,9 @@ function renderControls() {
         ['Craft / equip rod', 'C / F'],
         ['Fish / stop line in green', 'Left click'],
         ['Sword', 'G'],
+        ['Bow', 'T'],
+        ['Dash', 'Q'],
+        ['Join voice', 'K'],
         ['Defend against zombies', 'R'],
         ['Use buildings', 'E'],
         ['Inventory', 'B / I'],
@@ -2443,6 +2501,8 @@ window.onkeydown = (e) => {
   }
   if (e.code === 'KeyR' && raids.foes.length) return repel()
   if (e.code === 'KeyC') return openCraft()
+  if (e.code === 'KeyQ') return tryDash()
+  if (e.code === 'KeyT' && bag[16]) return select(selected === -3 ? 0 : -3)
   if (e.code === 'KeyG' && bag[14]) return select(selected === -2 ? 0 : -2)
   if (e.code === 'KeyF') return equipRod()
   if (e.code === 'KeyE') return useStation()
@@ -2484,6 +2544,36 @@ window.onmousemove = (e) => {
 window.oncontextmenu = (e) => e.preventDefault()
 canvas.onmousedown = (e) => {
   if (!mobile) useTool(e.button)
+}
+function tryDash() {
+  if (mode !== 'play' || ride || swimming || stats[3] < 20) return
+  const x = Number(keys.has('KeyD')) - Number(keys.has('KeyA')) + touch.motion.x
+  const z = Number(keys.has('KeyS')) - Number(keys.has('KeyW')) + touch.motion.z
+  if (dash.start(x, z, yaw)) {
+    stats[3] -= 20
+    tone(410)
+  }
+}
+$('#dash').onclick = tryDash
+function fireArrow() {
+  if (time < nextSwing) return
+  if (!bag[17]) return say(t('Craft arrows'))
+  nextSwing = time + 0.75
+  bag[17]--
+  swing = 1
+  tone(490)
+  const p = soloSailor()
+  const loss = shootArrow(live ? null : raids, p, live ? [] : [p], time)
+  shot = p.arrow
+  const hit = (n) => {
+    if (n) say(t('Hit • −{0} HP', n), 0.75)
+  }
+  if (live) connection.action({ type: 'shoot' }, hit)
+  else {
+    hit(loss)
+    if (p.raidWins) coins += grantRaidLoot(bag, rewardShares(p))
+  }
+  inventory()
 }
 function repel() {
   if (mode === 'play' && !swimming && !ride && raids.foes.length)
@@ -2530,6 +2620,7 @@ function useTool(button) {
     return
   }
   if (button !== 0 || state !== 'idle') return
+  if (selected === -3) return fireArrow()
   if (selected === -2) return strike(raids.foes.length ? 'defend' : 'swing')
   if (selected) return use()
   state = 'charging'
@@ -2579,17 +2670,19 @@ function pose() {
     charge: state === 'charging' ? charge : 0,
     swing: Math.sin(Math.PI * swing),
     tool:
-      selected === -2
-        ? 'sword'
-        : swimming
-          ? ''
-          : fishing
-            ? 'rod'
-            : selected === 8
-              ? 'hammer'
-              : selected === 0
-                ? 'hook'
-                : '',
+      selected === -3
+        ? 'bow'
+        : selected === -2
+          ? 'sword'
+          : swimming
+            ? ''
+            : fishing
+              ? 'rod'
+              : selected === 8
+                ? 'hammer'
+                : selected === 0
+                  ? 'hook'
+                  : '',
     line: castFish
       ? gear.float.position.toArray()
       : hook.visible
@@ -2703,6 +2796,7 @@ function roomText() {
   $('#copyInvite').disabled = $('#pauseInvite').disabled = signal === 'expired'
 }
 function startBattle() {
+  voice.play()
   mode = 'battle'
   online.close()
   for (const el of ['#menu', 'footer', 'nav', '#touchDeck']) $(el).hidden = true
@@ -2711,6 +2805,7 @@ function startBattle() {
   renderer.shadowMap.autoUpdate = preferences.quality === 'high'
   renderer.shadowMap.needsUpdate = true
   match = arena({
+    speaking: voice.speaking,
     scene,
     renderer,
     ocean,
@@ -2733,6 +2828,8 @@ function takeSnapshot(data) {
   applyWorld(data)
 }
 function statusChanged(status) {
+  if (status !== 'ok') voice.close()
+  if (status === 'ok' && signal === 'reconnecting') voice.reconnect()
   signal = status
   roomText()
   if (status === 'expired') {
@@ -2778,7 +2875,8 @@ async function enterRoom(op, slot = null, battle = false) {
       : rememberRoom(data.world, slot, data.locker)
     if (!roomSlot) message.textContent = t('Save this code to rejoin later')
     takeSnapshot(data)
-    connection = connect(data, pose, takeSnapshot, statusChanged)
+    voice.lobby()
+    connection = connect(data, pose, takeSnapshot, statusChanged, voice)
     if (roomSlot || data.world.battle) message.textContent = ''
     $('#copyCode').textContent = data.world.code
     $('#roomForm').hidden = true
@@ -2825,6 +2923,7 @@ $('#sail').onclick = () => {
     connection.action({ type: 'ready' }, () => roomText())
     return
   }
+  voice.play()
   live = true
   $('#crewBadge').hidden = false
   online.close()
@@ -2862,6 +2961,7 @@ window.addEventListener('pagehide', () => {
 })
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
+    voice.mute()
     if (mobile) pause()
     autosave()
   }
@@ -2957,21 +3057,24 @@ function touchLabel(selector, key) {
   if (el.textContent !== text) el.textContent = text
 }
 function refreshTouch() {
+  $('#dash').disabled = !dash.ready || stats[3] < 20 || swimming || !!ride
   touchLabel(
     '#primary',
     placing?.remove
       ? 'Remove'
-      : selected === -2
-        ? 'Swing'
-        : actionLabel({
-            state,
-            selected,
-            placing,
-            fishing,
-            castFish,
-            swimming,
-            reeling,
-          }),
+      : selected === -3
+        ? 'Shoot'
+        : selected === -2
+          ? 'Swing'
+          : actionLabel({
+              state,
+              selected,
+              placing,
+              fishing,
+              castFish,
+              swimming,
+              reeling,
+            }),
   )
   touchLabel(
     '#mobileJump',

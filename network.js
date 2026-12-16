@@ -14,7 +14,7 @@ export async function send(payload, leaving = false) {
   return r.json()
 }
 
-export function connect(initial, pose, onSnapshot, onStatus) {
+export function connect(initial, pose, onSnapshot, onStatus, voice) {
   const auth = { token: initial.token, code: initial.world.code }
   let timer,
     closed = false,
@@ -34,10 +34,12 @@ export function connect(initial, pose, onSnapshot, onStatus) {
     let delay = 1000
     try {
       const s = pose()
+      const packet = voice?.packet()
       const reply = await send({
         op: 'sync',
         ...auth,
         pose: s,
+        voice: packet,
         command: first?.command,
       })
       if (closed) return
@@ -50,6 +52,7 @@ export function connect(initial, pose, onSnapshot, onStatus) {
         throw Error(reply.error)
       }
       last = Date.now()
+      voice?.sync(reply, packet)
       onStatus('ok')
       onSnapshot(reply)
       if (first && reply.ack === first.command.seq) {
@@ -100,6 +103,7 @@ export function connect(initial, pose, onSnapshot, onStatus) {
       return !queue.length || closed
     },
     leave() {
+      voice?.close()
       if (closed) return Promise.resolve()
       closed = true
       clearTimeout(timer)

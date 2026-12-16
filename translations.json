@@ -1,4 +1,76 @@
 {
+  "Bow": [
+    "弓",
+    "Busur"
+  ],
+  "Arrows": [
+    "箭",
+    "Anak panah"
+  ],
+  "Includes 10 arrows. Equip to shoot.": [
+    "附带10支箭。装备后射击。",
+    "Termasuk 10 anak panah. Pakai untuk menembak."
+  ],
+  "Craft 10 arrows for your bow.": [
+    "制作10支箭。",
+    "Buat 10 anak panah."
+  ],
+  "Shoot": [
+    "射击",
+    "Tembak"
+  ],
+  "Dash": [
+    "冲刺",
+    "Pecut"
+  ],
+  "Microphone volume": [
+    "麦克风音量",
+    "Kelantangan mikrofon"
+  ],
+  "Join voice": [
+    "加入语音",
+    "Sertai suara"
+  ],
+  "Mute": [
+    "静音",
+    "Senyap"
+  ],
+  "Unmute": [
+    "取消静音",
+    "Buka mikrofon"
+  ],
+  "Leave voice": [
+    "退出语音",
+    "Keluar suara"
+  ],
+  "Mic off": [
+    "麦克风已关闭",
+    "Mikrofon mati"
+  ],
+  "Connected peers": [
+    "语音连接人数",
+    "Rakan tersambung"
+  ],
+  "Voice failed • Rejoin voice": [
+    "语音连接失败，请重新加入",
+    "Sambungan gagal • Sertai semula"
+  ],
+  "Voice unavailable": [
+    "语音不可用",
+    "Suara tidak tersedia"
+  ],
+  "Allow microphone access": [
+    "请允许使用麦克风",
+    "Benarkan mikrofon"
+  ],
+  "Microphone disconnected": [
+    "麦克风已断开",
+    "Mikrofon terputus"
+  ],
+  "Check microphone permission": [
+    "请检查麦克风权限",
+    "Semak kebenaran mikrofon"
+  ],
   "Multiplayer database is not configured": [
     "多人游戏数据库尚未配置",
     "Pangkalan data berbilang pemain belum disediakan"

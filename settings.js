@@ -5,6 +5,7 @@ export const defaults = Object.freeze({
   fps: true,
   fov: 72,
   sound: true,
+  microphone: 100,
   music: 80,
   effects: 80,
   quality: 'auto',
@@ -18,6 +19,7 @@ export function loadSettings() {
     for (const [name, min, max] of [
       ['sensitivity', 25, 250],
       ['fov', 60, 100],
+      ['microphone', 0, 150],
       ['music', 0, 100],
       ['effects', 0, 100],
     ]) {

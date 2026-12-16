@@ -222,3 +222,14 @@ test('solo and crew slots retain independent hatch progress', () => {
   assert.deepEqual(readSolo(1).pets, [1, 0, -1])
   assert.deepEqual(readPlayer(1, 'AAA222').pets, [0, 2, 1])
 })
+
+test('solo and co-op keep bow ammunition without a sword or a boat', () => {
+  store.clear()
+  const state = run()
+  state.bag.push(0, 0, 1, 9)
+  assert.ok(writeSolo(1, state))
+  assert.deepEqual(readSolo(1).bag, state.bag)
+  rememberRoom({ code: 'AAA222', tiles: [], level: 1 }, 1)
+  assert.ok(writePlayer(1, 'AAA222', state))
+  assert.deepEqual(readPlayer(1, 'AAA222').bag, state.bag)
+})

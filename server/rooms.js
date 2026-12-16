@@ -1,4 +1,5 @@
 import { visiblePets } from '../pets.js'
+import { syncVoice } from './voice.js'
 import { battleTick, battleAction, equip } from '../battle.js'
 import { swim, canFetch } from '../dolphin.js'
 import {
@@ -13,7 +14,7 @@ import {
   deckOf,
   fitsGrid,
 } from '../structures.js'
-import { advanceRaids, defendRaid, freshRaids } from '../raids.js'
+import { advanceRaids, defendRaid, shootArrow, freshRaids } from '../raids.js'
 import { retired as obsolete, refund } from '../tropics.js'
 import { Deck } from '../deck.js'
 import { advanceStation } from '../crafting.js'
@@ -80,7 +81,9 @@ function readPose(p, s, now) {
       ? s.look[i]
       : 0,
   )
-  p.tool = ['hammer', 'hook', 'rod', 'sword'].includes(s.tool) ? s.tool : ''
+  p.tool = ['hammer', 'hook', 'rod', 'sword', 'bow'].includes(s.tool)
+    ? s.tool
+    : ''
   p.line =
     Array.isArray(s.line) && s.line.length === 3
       ? s.line.map((n) => bounded(n))
@@ -174,6 +177,23 @@ function action(room, p, a) {
       room.stations = room.stations.filter((s) => !obsolete(s))
     }
     return retired
+  }
+  if (a.type === 'shoot') {
+    if (
+      p.away ||
+      p.swimming ||
+      p.hp <= 0 ||
+      p.tool !== 'bow' ||
+      room.clock < (p.nextSwing || 0)
+    )
+      return false
+    p.nextSwing = room.clock + 700
+    return shootArrow(
+      room.raids,
+      p,
+      room.crew.filter((q) => room.clock - q.seen < 3000),
+      room.clock,
+    )
   }
   if (a.type === 'swing' || a.type === 'defend') {
     if (
@@ -355,10 +375,11 @@ function reply(room, p, admit = false) {
   return {
     world,
     crew: crew.map(
-      ({ locker, token, result, seq, seen, wet, ...visible }) => visible,
+      ({ inbox, locker, token, result, seq, seen, wet, ...visible }) => visible,
     ),
     id: p.id,
     ...(admit ? { token: p.token, locker: p.locker } : {}),
+    signals: Object.values(p.inbox || {}),
     ack: p.seq,
     result: p.result,
   }
@@ -465,6 +486,7 @@ export async function handleRoom(db, input) {
       if (op === 'sync') readPose(p, pose, now)
       simulate(room, now)
     }
+    syncVoice(room, p, op === 'sync' ? input.voice : null, now)
     // A retried packet must return the original result without spending twice.
     if (op === 'sync' && command?.seq === p.seq + 1) {
       p.result = room.battle

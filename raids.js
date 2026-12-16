@@ -354,3 +354,49 @@ export function grantRaidLoot(bag, shares) {
   for (const slot of goods) bag[slot] += amount
   return amount
 }
+
+// Resolve the game hit once, then use the same endpoint for every viewer.
+export function shootArrow(r, p, crew, at) {
+  const dx = -Math.sin(p.yaw) * Math.cos(p.pitch)
+  const dz = -Math.cos(p.yaw) * Math.cos(p.pitch)
+  const dy = Math.sin(p.pitch)
+  let distance = 40,
+    target,
+    zombie = false
+  function consider(q, y, enemy) {
+    const x = q.x - p.x,
+      z = q.z - p.z
+    const along = (x * dx + z * dz) / (dx * dx + dz * dz || 1)
+    if (
+      along < 0 ||
+      along > distance ||
+      Math.hypot(x - along * dx, z - along * dz) > 0.78
+    )
+      return
+    const vertical = p.y + dy * along - y
+    if (vertical < -1.75 || vertical > 0.45) return
+    distance = along
+    target = q
+    zombie = enemy
+  }
+  if (r?.foes.length) {
+    for (const f of r.foes)
+      if (f.aboard || f.leap) consider(f, 2.16 + f.h, true)
+  } else
+    for (const q of crew)
+      if (q !== p && !q.away && q.hp > 0) consider(q, q.y, false)
+  p.arrow = {
+    at,
+    x: p.x,
+    y: p.y,
+    z: p.z,
+    tx: p.x + distance * dx,
+    ty: p.y + distance * dy,
+    tz: p.z + distance * dz,
+  }
+  if (!target) return 0
+  if (zombie) return hurt(r, target, crew, 20)
+  const loss = target.armour ? 10 : 20
+  target.friendly = (target.friendly || 0) + loss
+  return loss
+}

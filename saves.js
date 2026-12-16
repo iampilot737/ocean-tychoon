@@ -195,6 +195,10 @@ function validPlayer(save) {
   if (
     !Array.isArray(save.bag) ||
     !(
+      (save.bag.length === 18 &&
+        [0, 1].includes(save.bag[14]) &&
+        [0, 1].includes(save.bag[15]) &&
+        save.bag[16] === 1) ||
       save.bag.length === 14 ||
       (save.bag.length === 15 && save.bag[14] === 1) ||
       (save.bag.length === 16 &&
