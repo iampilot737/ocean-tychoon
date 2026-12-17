@@ -51,6 +51,10 @@
     "语音连接人数",
     "Rakan tersambung"
   ],
+  "Reconnecting voice…": [
+    "正在重新连接语音…",
+    "Menyambung semula suara…"
+  ],
   "Voice failed • Rejoin voice": [
     "语音连接失败，请重新加入",
     "Sambungan gagal • Sertai semula"

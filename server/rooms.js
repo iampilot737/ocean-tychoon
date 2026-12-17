@@ -375,7 +375,17 @@ function reply(room, p, admit = false) {
   return {
     world,
     crew: crew.map(
-      ({ inbox, locker, token, result, seq, seen, wet, ...visible }) => visible,
+      ({
+        inbox,
+        turnAfter,
+        locker,
+        token,
+        result,
+        seq,
+        seen,
+        wet,
+        ...visible
+      }) => visible,
     ),
     id: p.id,
     ...(admit ? { token: p.token, locker: p.locker } : {}),

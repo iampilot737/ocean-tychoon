@@ -52,7 +52,9 @@ export function connect(initial, pose, onSnapshot, onStatus, voice) {
         throw Error(reply.error)
       }
       last = Date.now()
-      voice?.sync(reply, packet)
+      voice?.sync(reply, packet, () =>
+        send({ op: 'turn', ...auth, session: packet.session }),
+      )
       onStatus('ok')
       onSnapshot(reply)
       if (first && reply.ack === first.command.seq) {

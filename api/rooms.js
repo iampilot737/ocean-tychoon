@@ -36,6 +36,6 @@ export default {
         { status: 503, headers: { 'Cache-Control': 'no-store' } },
       )
     }
-    return serve(request, query)
+    return serve(request, query, process.env)
   },
 }

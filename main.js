@@ -2828,7 +2828,8 @@ function takeSnapshot(data) {
   applyWorld(data)
 }
 function statusChanged(status) {
-  if (status !== 'ok') voice.close()
+  if (status === 'expired') voice.close()
+  if (status === 'reconnecting') voice.suspend()
   if (status === 'ok' && signal === 'reconnecting') voice.reconnect()
   signal = status
   roomText()
