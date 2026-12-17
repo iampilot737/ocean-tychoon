@@ -1,3 +1,4 @@
+import { pinOffset, swingAngle } from './hinges.js'
 import { batchStatic, instancePool } from './batching.js'
 import { height, floorPiece } from './structures.js'
 import * as T from 'three'
@@ -675,7 +676,7 @@ export function building(parent, id) {
     for (const x of [-0.88, 0.88])
       box(base, boards[4], x, 1.08, 0, 0.17, 2.16, 0.19)
     box(base, boards[1], 0, 2.19, 0, 1.99, 0.16, 0.21)
-    const hinge = group(base, -0.79, 0, 0)
+    const hinge = group(base, -pinOffset, 0, 0)
     for (let i = 0; i < 6; i++)
       box(
         hinge,
@@ -694,8 +695,24 @@ export function building(parent, id) {
       cyl(hinge, iron, 0.78, 1.39, z, 0.25, 0.05).rotation.x = pi / 2
       cyl(hinge, 0x81e9ff, 0.78, 1.39, z * 1.35, 0.18, 0.02).rotation.x = pi / 2
     }
-    animate = (_, s) =>
-      (hinge.rotation.y += ((s.open ? -pi / 2 : 0) - hinge.rotation.y) * 0.24)
+    const pin = group(hinge)
+    for (const y of [0.32, 1.77]) {
+      cyl(pin, gold, 0, y, 0, 0.14, 0.29)
+      box(pin, iron, 0.26, y, 0, 0.53, 0.13, 0.22)
+      cyl(pin, gold, 0.43, y, 0, 0.05, 0.26).rotation.x = pi / 2
+    }
+    pin.visible = false
+    return {
+      base,
+      hinge,
+      pin,
+      animate(_, s, raids, dt = 1 / 60) {
+        const target = s.open ? swingAngle : 0
+        const delta = target - hinge.rotation.y
+        hinge.rotation.y +=
+          Math.abs(delta) < 0.0001 ? delta : delta * (1 - Math.exp(-11 * dt))
+      },
+    }
   } else if (id === 'chest') {
     for (let i = 0; i < 3; i++)
       box(base, boards[i], 0, 0.12 + i * 0.19, 0, 1.33, 0.18, 0.79)

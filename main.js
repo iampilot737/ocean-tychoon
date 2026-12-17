@@ -1,3 +1,11 @@
+import {
+  hingeFor,
+  weldable,
+  swung,
+  fitsHinge,
+  setWeld,
+  swingAngle,
+} from './hinges.js'
 import { dashState, zipDuration, sprintSpeed } from './movement.js'
 import { createVoice } from './voice.js'
 import { frameCounter } from './fps.js'
@@ -1014,7 +1022,7 @@ function freeLanding(nearest, y = 0) {
           d = Math.hypot(p.x - x, p.z - z)
         if (
           d < nearest &&
-          (!y || hasFloor(stations, x, z, standingDeck(y))) &&
+          (!y || hasFloor(stations, x, z, standingDeck(y), true)) &&
           !blocked(x, z, y)
         ) {
           nearest = d
@@ -1059,7 +1067,7 @@ function recipeDetail(r) {
   return t(r.detail)
 }
 function renderCraft() {
-  $('#removeMode').hidden = !buildingTab
+  $('#buildTools').hidden = !buildingTab
   $('#buildingTab').setAttribute('aria-pressed', String(buildingTab))
   $('#craftingTab').setAttribute('aria-pressed', String(!buildingTab))
   const slotNames = [...names, 'Rope', 'Raw fish']
@@ -1213,28 +1221,158 @@ $('#recipes').onclick = (e) => {
   placementPreview()
   say(recipeDetail(placing.recipe))
 }
+// The animated door leaf and every attached model share one angle. Keep
+// the grid address intact so saves and room commands never drift off grid.
+const joints = new Map()
+function syncHinges() {
+  for (const [piece, door] of joints) {
+    door.model.pin.visible = false
+    if (!piece.weld || !stations.includes(piece)) {
+      delete piece.motion
+      positionBuild(piece.model, piece)
+      joints.delete(piece)
+    }
+  }
+  for (const piece of stations) {
+    const door = hingeFor(stations, piece)
+    if (!door) continue
+    door.model.pin.visible = true
+    joints.set(piece, door)
+  }
+  moveHinges()
+}
+function moveHinges() {
+  let settled = false
+  for (const [piece, door] of joints) {
+    const angle = door.model.hinge.rotation.y
+    if ((piece.motion ?? piece).rotation === piece.rotation + angle) continue
+    piece.motion = angle ? swung(piece, door, angle) : null
+    positionBuild(piece.model, piece.motion ?? piece)
+    if (angle === 0 || angle === swingAngle) settled = true
+  }
+  // A swinging chest or window can finish its arc on a player.
+  if (settled && mode === 'play') clearSpawn()
+}
+const firstOutline = new T.Box3Helper(new T.Box3(), 0xffcb39)
+firstOutline.visible = false
+scene.add(firstOutline)
 const outline = new T.Box3Helper(new T.Box3(), 0xff4626)
 scene.add(outline)
 outline.visible = false
 $('#removeMode').onclick = () => {
   closeCraft()
   select(-1)
-  placing = { remove: true, model: { base: new T.Group() } }
+  placing = { remove: true }
 }
-function removeTarget() {
+$('#weldMode').onclick = () => {
+  closeCraft()
+  select(-1)
+  placing = { weld: true }
+  say(t('Select a closed door and a nearby build'), 3)
+}
+function weldHint() {
+  const first = placing.first
+  if (first && !stations.includes(first)) {
+    placing.first = null
+    firstOutline.visible = false
+  }
+  const target = buildTarget()
+  placing.unlink = !!(
+    placing.first &&
+    target &&
+    (placing.first.weld || target.weld)
+  )
+  if (target?.open || placing.first?.open) return t('Close the door first')
+  if (!placing.first)
+    return target
+      ? t('Select • {0}', buildName(target))
+      : t('Aim at a door or build')
+  firstOutline.box.setFromObject(placing.first.model.base)
+  if (!target)
+    return t(
+      placing.first.id === 'door'
+        ? 'Aim at a nearby build'
+        : 'Aim at a closed door',
+    )
+  const [door, piece] =
+    placing.first.id === 'door'
+      ? [placing.first, target]
+      : [target, placing.first]
+  if (!fitsHinge(piece, door))
+    return t('Use neighbouring tiles on the same deck')
+  if (piece.weld && hingeFor(stations, piece) !== door)
+    return t('Unweld from the other door first')
+  return t(piece.weld ? 'Unweld • {0}' : 'Weld • {0}', buildName(piece))
+}
+function buildName(s) {
+  return t(recipes.find((r) => r.id === s.id).name)
+}
+function weldBuild() {
+  const target = buildTarget()
+  const first = placing.first
+  if (!target) return say(weldHint())
+  if (target.open || first?.open) {
+    select(0)
+    return say(t('Close the door first'))
+  }
+  if (!first || !stations.includes(first)) {
+    placing.first = target
+    firstOutline.visible = true
+    firstOutline.box.setFromObject(target.model.base)
+    tone(520)
+    return
+  }
+  const [door, piece] = first.id === 'door' ? [first, target] : [target, first]
+  if (!fitsHinge(piece, door))
+    return say(t('Use neighbouring tiles on the same deck'))
+  if (piece.weld && hingeFor(stations, piece) !== door)
+    return say(t('Unweld from the other door first'))
+  const attach = !piece.weld
+  const done = (ok) => {
+    if (!ok) return say(t('Weld unavailable • Check both pieces'))
+    tone(attach ? 740 : 340)
+    say(t(attach ? 'Welded • Open the door to move it' : 'Weld removed'))
+  }
+  select(0)
+  if (live)
+    return connection.action(
+      {
+        type: 'weld',
+        id: piece.id,
+        x: piece.x,
+        z: piece.z,
+        deck: deckOf(piece),
+        door: { x: door.x, z: door.z },
+        attach,
+      },
+      done,
+    )
+  const ok = setWeld(stations, piece, door, attach)
+  syncHinges()
+  autosave()
+  done(ok)
+}
+function buildTarget() {
   const p = camera.position
   let best = null,
     score = Infinity
   for (const s of stations) {
+    if (placing.weld) {
+      const first = placing.first
+      if (s === first || (s.id !== 'door' && !weldable(s))) continue
+      if (first && (first.id === 'door') === (s.id === 'door')) continue
+    }
+    const pose = s.motion ?? s
     const centre =
       deckOf(s) * height +
       (s.id === 'floor'
         ? height
-        : s.id === 'stairs' || s.id === 'beam' || s.id === 'window'
+        : ['stairs', 'beam', 'window', 'door'].includes(s.id)
           ? height / 2
           : 0.6)
-    const targets = [{ x: s.x, z: s.z, y: centre }]
-    if (s.landing) targets.push({ ...stairEnd(s), y: (deckOf(s) + 1) * height })
+    const targets = [{ x: pose.x, z: pose.z, y: centre }]
+    if (s.landing)
+      targets.push({ ...stairEnd(pose), y: (deckOf(s) + 1) * height })
     for (const target of targets) {
       const dx = target.x - p.x,
         dz = target.z - p.z,
@@ -1250,6 +1388,7 @@ function removeTarget() {
       }
     }
   }
+  outline.material.color.setHex(placing.weld ? 0x39ffdf : 0xff4626)
   outline.visible = !!best
   if (best) outline.box.setFromObject(best.model.base)
   return best
@@ -1260,7 +1399,7 @@ function rebuildLines() {
   linkPosts()
 }
 function dismantle() {
-  const s = removeTarget()
+  const s = buildTarget()
   if (!s) return
   const { id, x, z } = s
   select(0)
@@ -1275,13 +1414,15 @@ function dismantle() {
     )
   if (!removeBuild(stations, s)) return done(false)
   s.model.base.removeFromParent()
+  syncHinges()
   rebuildLines()
   autosave()
   done(true)
 }
 function cancelPlacement() {
   outline.visible = false
-  if (placing) placing.model.base.removeFromParent()
+  firstOutline.visible = false
+  placing?.model?.base.removeFromParent()
   placing = null
   spot.visible = false
 }
@@ -1365,6 +1506,7 @@ function placementPreview() {
   return best
 }
 function placeStation() {
+  if (placing.weld) return weldBuild()
   if (placing.remove) return dismantle()
   const tile = placementPreview()
   if (!tile) return say(invalidTarget())
@@ -1497,8 +1639,9 @@ function nearby() {
       deckOf(s) !== standingDeck(elevation)
     )
       continue
-    const dx = s.x - p.x,
-      dz = s.z - p.z,
+    const pose = s.motion ?? s
+    const dx = pose.x - p.x,
+      dz = pose.z - p.z,
       dist = Math.hypot(dx, dz)
     const aim =
       dist < 0.25 ? 1 : (-dx * Math.sin(yaw) - dz * Math.cos(yaw)) / dist
@@ -1611,11 +1754,13 @@ function survival(dt) {
         receiveMeal()
       }
     }
-    s.model.animate(time, s, raids)
+    s.model.animate(time, s, raids, dt)
   }
+  moveHinges()
   let hint = animateFishing(dt)
-  if (placing?.remove) {
-    const s = removeTarget()
+  if (placing?.weld) hint = weldHint()
+  else if (placing?.remove) {
+    const s = buildTarget()
     hint = s
       ? t(
           'Remove {0} • Click to confirm',
@@ -1796,6 +1941,7 @@ function reset() {
   endFishing()
   for (const s of stations) s.model.base.removeFromParent()
   stations.length = 0
+  joints.clear()
   boat.reset()
   swing = 0
   showBuild()
@@ -1968,11 +2114,11 @@ function move(dt) {
       }
       vy -= (15 * dt) / steps
       jump += (vy * dt) / steps
-      if (boat.grid.covers(p.x, p.z)) {
+      if (elevation > 0 || boat.grid.covers(p.x, p.z)) {
         if (jump <= 0) jump = vy = 0
         if (
           jump > 0.62 &&
-          hasFloor(stations, p.x, p.z, standingDeck(elevation) + 1)
+          hasFloor(stations, p.x, p.z, standingDeck(elevation) + 1, true)
         ) {
           jump = 0.62
           vy = Math.min(vy, 0)
@@ -2704,12 +2850,14 @@ function restoreBuildings(world) {
     if (!s) {
       const model = building(boat.deck, remote.id)
       positionBuild(model, remote)
+      if (model.hinge && remote.open) model.hinge.rotation.y = swingAngle
       s = { model }
     }
     updated.push(s)
     const changed =
       s === activeChest &&
       JSON.stringify(s.contents) !== JSON.stringify(remote.contents)
+    if (!remote.weld) delete s.weld
     Object.assign(s, remote)
     if (changed) showChest()
   }
@@ -2718,6 +2866,7 @@ function restoreBuildings(world) {
     s.model.base.removeFromParent()
   }
   stations.splice(0, stations.length, ...updated)
+  syncHinges()
   if (previous.size) rebuildLines()
   else linkPosts()
 }
