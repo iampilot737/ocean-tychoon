@@ -12,8 +12,10 @@ export function localRooms(server) {
       headers: req.headers,
       ...(req.method === 'POST' ? { body: req, duplex: 'half' } : {}),
     })
-    const response = await serve(request, (sql, ...args) =>
-      db.prepare(sql).get(...args),
+    const response = await serve(
+      request,
+      (sql, ...args) => db.prepare(sql).get(...args),
+      process.env,
     )
     res.writeHead(response.status, Object.fromEntries(response.headers))
     res.end(await response.text())

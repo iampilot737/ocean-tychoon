@@ -211,7 +211,17 @@ A green microphone beside a player's name shows who you can hear speaking in co-
 
 Press **K** to join, mute or unmute. **Shift + K** leaves voice. Touch players can use the on-screen buttons. Pausing alone keeps voice active. Switching tabs mutes your microphone. **Settings → Microphone volume** adjusts how loud you sound to others from 0 to 150%. Leave voice to release microphone access.
 
-Installed apps use the same microphone permission as the website on supported devices. If permission is blocked, check your system and browser permissions. Some networks block direct calls. No TURN relay is configured. You can still play if voice cannot connect.
+Installed apps use the same microphone permission as the website on supported devices. If permission is blocked, check your system and browser permissions. If a call drops, keep the game open. **Reconnecting voice…** means the game is retrying that link. You keep your mute setting. After three unsuccessful retries, try a different network and tap **Leave voice**, then **Join voice**. If you see **0/0**, no other crew member has joined voice yet.
+
+### Optional relay for the game owner
+
+Voice defaults to direct connections with free Google and Cloudflare STUN discovery. No provider account is required for automatic retries. Some networks block direct calls. A TURN relay can help in that case. Only enable it if you accept the provider's [usage limits and overage charges](https://developers.cloudflare.com/realtime/turn/faq/). Leave the keys unset to avoid relay charges.
+
+1. In [Cloudflare Realtime → TURN Server](https://dash.cloudflare.com/?to=/:account/realtime/turn), create a TURN key. Save its ID and one-time secret privately.
+2. In the Vercel project, add **TURN_KEY_ID** and **TURN_KEY_API_TOKEN** for Production. Use the TURN key ID for the first value and the TURN secret for the second. Keep both server-side. Never use a VITE_ prefix or commit these values.
+3. Redeploy Production. Close and reopen the game on both devices. Choose **Join voice** in the same room. A failed link can now use a relay during reconnection. No database changes are needed.
+
+The room service issues temporary credentials only to active voice participants with another voice participant present. Public room codes and per-seat cooldowns do not provide a spending cap. Monitor usage and set provider limits if available. Remove the variables and redeploy to stop issuing new credentials. Issued credentials can remain valid for up to two hours.
 
 ## Bow, dash and zipline
 
